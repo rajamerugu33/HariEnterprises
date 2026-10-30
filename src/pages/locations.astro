@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ChennaiLocalities from '../components/ChennaiLocalities.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { chennaiLocations, allChennaiLocalities } from '../data/locations';
+---
+
+<Layout 
+  title="Safety Nets Near Me Chennai | Areas We Serve | Hari Enterprises"
+  description="Hari Enterprises serves all Chennai locations: OMR, Velachery, Anna Nagar, Porur, Tambaram, T Nagar, Adyar & more. Mobile technician at your door in 60 mins!"
+>
+  <!-- Hero Banner in Peach Light Green -->
+  <section class="py-16 sm:py-20 bg-gradient-to-b from-[#eaf5ee] via-[#f2f9f5] to-[#f2f9f5] border-b border-[#cfe6d8] text-center relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e6f6ec] text-[#0b2559] border border-[#cfe6d8] text-xs font-black uppercase tracking-wider mb-4 shadow-xs">
+        <span>📍</span> Chennai Wide Coverage
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black text-[#0b2559] tracking-tight">
+        Safety Nets <span class="text-[#15803d]">Near You in Chennai</span>
+      </h1>
+      <p class="text-[#2e4337] text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed font-medium">
+        With 5 regional dispatch hubs across Chennai, our mobile service units reach any gated community or apartment within 60 minutes for free measurement.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Search and Zones -->
+  <ChennaiLocalities />
+
+  <!-- Detailed Locality Deep-Dive in Peach Light Green -->
+  <section class="py-16 bg-[#eaf5ee]/50 border-t border-[#cfe6d8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-3xl sm:text-4xl font-black text-[#0b2559] tracking-tight">
+          Our Regional Chennai Technician Hubs
+        </h2>
+        <p class="text-[#2e4337] text-sm sm:text-base mt-2">
+          Call or WhatsApp our local technician stationed closest to your neighborhood.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {chennaiLocations.map((loc) => (
+          <div class="p-8 rounded-3xl bg-white border border-[#cfe6d8] shadow-sm hover:shadow-xl hover:border-[#0b2559] transition-all flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-black text-[#0b2559] uppercase tracking-wider mb-1">
+                Regional Hub
+              </div>
+              <h3 class="text-xl font-black text-[#0b2559] mb-3">
+                {loc.zone}
+              </h3>
+              <p class="text-xs sm:text-sm text-[#2e4337] leading-relaxed mb-4 font-medium">
+                {loc.description}
+              </p>
+
+              <div class="text-xs font-black text-[#0b2559] uppercase tracking-wider mb-2">
+                Prominent Landmarks Served:
+              </div>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                {loc.landmarks.map((l) => (
+                  <span class="px-2.5 py-1 rounded-xl bg-[#f8fcf9] text-[11px] font-bold text-[#0b2559] border border-[#cfe6d8]">
+                    {l}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-[#cfe6d8] space-y-2">
+              <a 
+                href="tel:+918220408240" 
+                class="w-full btn-navy-blue text-white py-2.5 px-4 rounded-xl font-black text-xs flex items-center justify-center gap-2 shadow-xs"
+              >
+                <span>Call Local Van (+91 82204 08240)</span>
+              </a>
+              <a 
+                href={`https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20need%20safety%20nets%20installed%20in%20${encodeURIComponent(loc.zone)}.%20Please%20schedule%20a%20free%20visit.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full bg-[#15803d] hover:bg-[#166534] text-white py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>WhatsApp Technician</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Alphabetical List of All 60+ Chennai Localities -->
+  <section class="py-16 bg-[#f2f9f5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h3 class="text-2xl font-black text-[#0b2559]">
+          All 60+ Chennai Localities We Cover Same-Day
+        </h3>
+        <p class="text-xs sm:text-sm text-[#536b5d] mt-1 font-medium">
+          Guaranteed same-day service across every street and gated community in Chennai.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 max-w-5xl mx-auto">
+        {allChennaiLocalities.map((loc) => (
+          <a 
+            href={`https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20need%20safety%20nets%20in%20${encodeURIComponent(loc)},%20Chennai.`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#e6f6ec] text-xs font-bold text-[#0b2559] border border-[#cfe6d8] transition-colors"
+          >
+            {loc}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Form Section on Locations Page -->
+  <section class="py-16 bg-[#eaf5ee]/50" id="quote-section">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <QuoteForm 
+        formId="locations-page-quote"
+        title="Book Free Site Visit In Your Chennai Locality"
+        subtitle="Technician dispatched from your local zonal hub within 60 minutes."
+      />
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import WhyChooseUs from '../components/WhyChooseUs.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+---
+
+<Layout 
+  title="About Us | Hari Enterprises | Chennai's #1 Safety Nets Specialist"
+  description="Learn about Hari Enterprises, Chennai's top safety nets installer with 12+ years experience. 100% genuine Garware materials, ISO certified technicians, and 25,000+ installations."
+>
+  <!-- Hero Banner in Peach Light Green -->
+  <section class="py-16 sm:py-20 bg-gradient-to-b from-[#eaf5ee] via-[#f2f9f5] to-[#f2f9f5] border-b border-[#cfe6d8] text-center relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e6f6ec] text-[#0b2559] border border-[#cfe6d8] text-xs font-black uppercase tracking-wider mb-4 shadow-xs">
+        <span>🏢</span> 12+ Years Protecting Chennai
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black text-[#0b2559] tracking-tight">
+        About <span class="text-[#15803d]">Hari Enterprises</span>
+      </h1>
+      <p class="text-[#2e4337] text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed font-medium">
+        Chennai's most trusted partner for high-rise apartment balcony safety nets, humane anti-bird solutions, and ultra-luxury 316 marine-grade invisible grills.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Story & Mission in Peach Light Green -->
+  <section class="py-16 bg-[#f2f9f5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        
+        <!-- Story Text -->
+        <div class="space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-[#e6f6ec] text-[#0b2559] border border-[#cfe6d8]">
+            Our Chennai Journey
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-black text-[#0b2559] tracking-tight leading-tight">
+            Setting the Gold Standard for <br />
+            <span class="text-[#1d4ed8]">
+              Apartment Safety in Chennai
+            </span>
+          </h2>
+
+          <p class="text-[#2e4337] text-sm sm:text-base leading-relaxed font-medium">
+            Founded over a decade ago in Chennai, <strong class="text-[#0b2559]">Hari Enterprises</strong> started with a singular vision: to eliminate tragic accidental falls from high-rise balconies and liberate urban families from disease-ridden pigeon infestation.
+          </p>
+
+          <p class="text-[#2e4337] text-sm sm:text-base leading-relaxed font-medium">
+            As Chennai expanded vertically along the OMR IT corridor, GST Road, and Porur belts, residential towers rose to 20, 30, and 40 floors. Ordinary nylon ropes degrade quickly under Chennai’s intense solar ultraviolet heat and salty Bay of Bengal sea humidity. Hari Enterprises revolutionized the market by partnering exclusively with <strong class="text-[#0b2559]">Garware Technical Fibres Ltd.</strong>, utilizing IS:5175 certified high-density polymers and Marine Grade 316 stainless steel hardware that never rusts or weakens.
+          </p>
+
+          <div class="grid grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-white border border-[#cfe6d8] shadow-sm">
+              <div class="text-2xl sm:text-3xl font-black text-[#0b2559]">25,000+</div>
+              <div class="text-xs font-bold text-[#0b2559] mt-1">Chennai Homes Secured</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-[#cfe6d8] shadow-sm">
+              <div class="text-2xl sm:text-3xl font-black text-[#15803d]">100%</div>
+              <div class="text-xs font-bold text-[#0b2559] mt-1">Virgin Garware Polymers</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Installation Image Showcase -->
+        <div class="relative">
+          <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-white">
+            <img 
+              src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=80" 
+              alt="Hari Enterprises Balcony Safety Installation in Chennai"
+              class="w-full h-[420px] object-cover"
+            />
+          </div>
+          <!-- Floating Experience Badge -->
+          <div class="absolute -bottom-4 -left-4 bg-gradient-to-r from-[#0b2559] to-[#1d4ed8] text-white p-4 rounded-2xl shadow-lg border-2 border-white max-w-[190px]">
+            <div class="text-2xl font-black">12+ Yrs</div>
+            <div class="text-xs font-semibold mt-0.5">Chennai Safety Pioneer Since 2014</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Form Section on About Page -->
+  <section class="py-16 bg-[#eaf5ee]/50" id="quote-section">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <QuoteForm 
+        formId="about-page-quote"
+        title="Schedule Free On-Site Inspection"
+        subtitle="Speak directly with our Chennai field technician. 100% Free Doorstep Visit."
+      />
+    </div>
+  </section>
+
+  <WhyChooseUs />
+  <ProcessSteps />
+</Layout>

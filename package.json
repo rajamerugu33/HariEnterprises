@@ -1,0 +1,18 @@
+{
+  "name": "hari-enterprises-safety-nets",
+  "version": "1.0.0",
+  "description": "Hari Enterprises - Premium Safety Nets & Invisible Grills in Chennai",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.4.2",
+    "clsx": "^2.1.1",
+    "tailwindcss": "^4.3.3"
+  }
+}

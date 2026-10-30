@@ -1,0 +1,297 @@
+---
+import { servicesData } from '../data/services';
+---
+
+<div class="p-6 sm:p-10 rounded-3xl bg-white border-2 border-pink-200 shadow-2xl shadow-pink-500/15" id="interactive-price-calculator">
+  
+  <div class="text-center max-w-xl mx-auto mb-8">
+    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-pink-100 text-[#e8315e] mb-2">
+      ⚡ 100% Transparent Rates
+    </span>
+    <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+      Instant Chennai Safety Nets <span class="bg-gradient-to-r from-[#e8315e] to-[#ff7f66] bg-clip-text text-transparent">Price Calculator</span>
+    </h3>
+    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+      Enter your balcony measurements below to get a transparent instant price estimate with zero hidden costs.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    
+    <!-- Controls Column (7 cols) -->
+    <div class="lg:col-span-7 space-y-6">
+      
+      <!-- Service Type Choice -->
+      <div>
+        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+          1. Choose Required Service
+        </label>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="calc-service-grid">
+          <button type="button" data-service="balcony" data-rate="14" class="calc-service-btn p-3 rounded-2xl border-2 border-[#ff537a] bg-pink-50 text-slate-900 font-bold text-xs text-left transition-all">
+            <span class="block text-[#e8315e] font-black">Balcony Nets</span>
+            <span class="text-[11px] text-slate-500 font-normal">₹14 - ₹18/sq.ft</span>
+          </button>
+
+          <button type="button" data-service="pigeon" data-rate="12" class="calc-service-btn p-3 rounded-2xl border-2 border-pink-200 bg-white hover:bg-pink-50/50 text-slate-900 font-bold text-xs text-left transition-all">
+            <span class="block text-[#e8315e] font-black">Pigeon Nets</span>
+            <span class="text-[11px] text-slate-500 font-normal">₹12 - ₹16/sq.ft</span>
+          </button>
+
+          <button type="button" data-service="invisible" data-rate="95" class="calc-service-btn p-3 rounded-2xl border-2 border-pink-200 bg-white hover:bg-pink-50/50 text-slate-900 font-bold text-xs text-left transition-all">
+            <span class="block text-[#e8315e] font-black">Invisible Grills</span>
+            <span class="text-[11px] text-slate-500 font-normal">₹95 - ₹125/sq.ft</span>
+          </button>
+
+          <button type="button" data-service="children" data-rate="15" class="calc-service-btn p-3 rounded-2xl border-2 border-pink-200 bg-white hover:bg-pink-50/50 text-slate-900 font-bold text-xs text-left transition-all">
+            <span class="block text-[#e8315e] font-black">Child Safety Nets</span>
+            <span class="text-[11px] text-slate-500 font-normal">₹15 - ₹20/sq.ft</span>
+          </button>
+
+          <button type="button" data-service="cricket" data-rate="16" class="calc-service-btn p-3 rounded-2xl border-2 border-pink-200 bg-white hover:bg-pink-50/50 text-slate-900 font-bold text-xs text-left transition-all">
+            <span class="block text-[#e8315e] font-black">Cricket Nets</span>
+            <span class="text-[11px] text-slate-500 font-normal">₹16 - ₹22/sq.ft</span>
+          </button>
+
+          <button type="button" data-service="duct" data-rate="13" class="calc-service-btn p-3 rounded-2xl border-2 border-pink-200 bg-white hover:bg-pink-50/50 text-slate-900 font-bold text-xs text-left transition-all">
+            <span class="block text-[#e8315e] font-black">Duct Area Nets</span>
+            <span class="text-[11px] text-slate-500 font-normal">₹13 - ₹17/sq.ft</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dimension Inputs -->
+      <div class="space-y-4 bg-pink-50/40 p-5 rounded-2xl border border-pink-100">
+        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+          2. Enter Dimensions or Total Sq. Ft
+        </label>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <span class="block text-[11px] font-semibold text-slate-500 mb-1">Length (Feet)</span>
+            <input 
+              type="number" 
+              id="calc-length" 
+              value="12" 
+              min="1" 
+              max="500" 
+              class="w-full px-3 py-2.5 rounded-xl border border-pink-200 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#ff537a]"
+            />
+          </div>
+
+          <div>
+            <span class="block text-[11px] font-semibold text-slate-500 mb-1">Height (Feet)</span>
+            <input 
+              type="number" 
+              id="calc-height" 
+              value="6" 
+              min="1" 
+              max="100" 
+              class="w-full px-3 py-2.5 rounded-xl border border-pink-200 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#ff537a]"
+            />
+          </div>
+
+          <div>
+            <span class="block text-[11px] font-semibold text-slate-500 mb-1">Total Area (Sq. Ft)</span>
+            <input 
+              type="number" 
+              id="calc-total-sqft" 
+              value="72" 
+              min="10" 
+              max="10000" 
+              class="w-full px-3 py-2.5 rounded-xl border border-pink-200 bg-white text-sm font-black text-[#e8315e] focus:outline-none focus:ring-2 focus:ring-[#ff537a]"
+            />
+          </div>
+        </div>
+
+        <!-- Slider for Total Sq Ft -->
+        <div class="pt-2">
+          <div class="flex justify-between text-xs text-slate-500 font-semibold mb-1">
+            <span>Drag Area Slider:</span>
+            <span id="slider-val-label" class="text-pink-600 font-bold">72 Sq. Ft</span>
+          </div>
+          <input 
+            type="range" 
+            id="calc-range-slider" 
+            min="30" 
+            max="600" 
+            value="72" 
+            class="w-full accent-[#ff537a] cursor-pointer"
+          />
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Live Result Breakdown Card (5 cols) -->
+    <div class="lg:col-span-5 p-7 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 text-white shadow-xl border border-pink-500/30 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-pink-400">Estimate Summary</span>
+          <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/30">
+            GST & Fitting Included
+          </span>
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm text-slate-300">
+          <div class="flex justify-between">
+            <span>Selected Service:</span>
+            <strong id="summary-service" class="text-white">Balcony Safety Nets</strong>
+          </div>
+          <div class="flex justify-between">
+            <span>Measured Area:</span>
+            <strong id="summary-area" class="text-white">72 sq.ft</strong>
+          </div>
+          <div class="flex justify-between">
+            <span>Garware Material + SS Hooks:</span>
+            <strong class="text-emerald-400">Included (Free)</strong>
+          </div>
+          <div class="flex justify-between">
+            <span>Professional Installation:</span>
+            <strong class="text-emerald-400">Included (Free)</strong>
+          </div>
+          <div class="flex justify-between">
+            <span>Warranty Certificate:</span>
+            <strong id="summary-warranty" class="text-[#ffafc0]">5 - 10 Years</strong>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-800">
+          <div class="text-xs uppercase font-bold text-slate-400">Total Estimated Cost</div>
+          <div class="text-3xl sm:text-4xl font-black bg-gradient-to-r from-[#ff537a] via-[#ff7f66] to-[#ffafc0] bg-clip-text text-transparent mt-1" id="summary-total-price">
+            ₹1,008 - ₹1,296
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">
+            *Final price confirmed on-site after technician measurement. No hidden fees.
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-6 space-y-2">
+        <a 
+          href="#quote-section" 
+          class="w-full btn-peach-shimmer text-white py-3 px-4 rounded-xl font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2"
+        >
+          <span>Book Free Inspection for This Estimate</span>
+          <span>→</span>
+        </a>
+
+        <button 
+          type="button" 
+          id="calc-whatsapp-share" 
+          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.288.043.088.072.19.014.305-.058.115-.087.187-.173.289l-.26.305c-.087.087-.178.181-.077.354.101.174.449.741.963 1.199.662.589 1.221.771 1.394.858.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.073.043.419-.101.824z"/>
+          </svg>
+          <span>Share Estimate on WhatsApp</span>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  let currentRateMin = 14;
+  let currentRateMax = 18;
+  let currentServiceName = 'Balcony Safety Nets';
+
+  const serviceButtons = document.querySelectorAll('.calc-service-btn');
+  const lengthInput = document.getElementById('calc-length') as HTMLInputElement | null;
+  const heightInput = document.getElementById('calc-height') as HTMLInputElement | null;
+  const totalSqftInput = document.getElementById('calc-total-sqft') as HTMLInputElement | null;
+  const rangeSlider = document.getElementById('calc-range-slider') as HTMLInputElement | null;
+  const sliderLabel = document.getElementById('slider-val-label');
+
+  const summaryService = document.getElementById('summary-service');
+  const summaryArea = document.getElementById('summary-area');
+  const summaryTotal = document.getElementById('summary-total-price');
+  const summaryWarranty = document.getElementById('summary-warranty');
+  const whatsappShareBtn = document.getElementById('calc-whatsapp-share');
+
+  const ratesTable: Record<string, { min: number; max: number; name: string; warranty: string }> = {
+    'balcony': { min: 14, max: 18, name: 'Balcony Safety Nets', warranty: '5 - 8 Years' },
+    'pigeon': { min: 12, max: 16, name: 'Pigeon Anti-Bird Nets', warranty: '5 Years' },
+    'invisible': { min: 95, max: 125, name: 'Invisible Grills (Grade 316)', warranty: '10 Years' },
+    'children': { min: 15, max: 20, name: 'Children Safety Nets', warranty: '7 Years' },
+    'cricket': { min: 16, max: 22, name: 'Cricket Practice Nets', warranty: '5 Years' },
+    'duct': { min: 13, max: 17, name: 'Duct Area Safety Nets', warranty: '5 - 8 Years' }
+  };
+
+  function recalculate() {
+    const sqft = parseFloat(totalSqftInput?.value || '72') || 72;
+    const minPrice = Math.round(sqft * currentRateMin);
+    const maxPrice = Math.round(sqft * currentRateMax);
+
+    if (sliderLabel) sliderLabel.textContent = `${sqft} Sq. Ft`;
+    if (summaryArea) summaryArea.textContent = `${sqft} sq.ft`;
+    if (summaryService) summaryService.textContent = currentServiceName;
+    if (summaryTotal) {
+      summaryTotal.textContent = `₹${minPrice.toLocaleString('en-IN')} - ₹${maxPrice.toLocaleString('en-IN')}`;
+    }
+  }
+
+  serviceButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sKey = btn.getAttribute('data-service') || 'balcony';
+      const config = ratesTable[sKey] || ratesTable['balcony'];
+      currentRateMin = config.min;
+      currentRateMax = config.max;
+      currentServiceName = config.name;
+
+      serviceButtons.forEach(b => {
+        b.classList.remove('border-[#ff537a]', 'bg-pink-50');
+        b.classList.add('border-pink-200', 'bg-white');
+      });
+      btn.classList.add('border-[#ff537a]', 'bg-pink-50');
+      btn.classList.remove('border-pink-200', 'bg-white');
+
+      if (summaryWarranty) summaryWarranty.textContent = config.warranty;
+      recalculate();
+    });
+  });
+
+  if (lengthInput && heightInput && totalSqftInput && rangeSlider) {
+    function onDimensionsChange() {
+      const l = parseFloat(lengthInput?.value || '12') || 12;
+      const h = parseFloat(heightInput?.value || '6') || 6;
+      const calculatedArea = Math.round(l * h);
+      totalSqftInput.value = calculatedArea.toString();
+      rangeSlider.value = calculatedArea.toString();
+      recalculate();
+    }
+
+    lengthInput.addEventListener('input', onDimensionsChange);
+    heightInput.addEventListener('input', onDimensionsChange);
+
+    totalSqftInput.addEventListener('input', () => {
+      const sqft = parseFloat(totalSqftInput.value) || 0;
+      rangeSlider.value = sqft.toString();
+      recalculate();
+    });
+
+    rangeSlider.addEventListener('input', () => {
+      totalSqftInput.value = rangeSlider.value;
+      recalculate();
+    });
+  }
+
+  if (whatsappShareBtn) {
+    whatsappShareBtn.addEventListener('click', () => {
+      const sqft = totalSqftInput?.value || '72';
+      const minPrice = Math.round(parseFloat(sqft) * currentRateMin);
+      const maxPrice = Math.round(parseFloat(sqft) * currentRateMax);
+
+      const msg = `Hello Hari Enterprises,%0A%0AI used your website price calculator for Safety Nets in Chennai:%0A%0A*Service:* ${encodeURIComponent(currentServiceName)}%0A*Area:* ${encodeURIComponent(sqft)} sq.ft%0A*Estimated Cost:* ₹${minPrice.toLocaleString('en-IN')} - ₹${maxPrice.toLocaleString('en-IN')}%0A%0APlease schedule a free site inspection at my apartment to verify and confirm.`;
+
+      const url = `https://api.whatsapp.com/send?phone=918220408240&text=${msg}`;
+      window.open(url, '_blank');
+    });
+  }
+
+  // Initial calculation
+  recalculate();
+</script>

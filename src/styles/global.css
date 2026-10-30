@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Peach Light Green Background (Clean, calming, matches logo green) */
+    --light-green-bg: #f2f9f5;
+    --light-green-soft: #f8fcf9;
+    --light-green-card: #ffffff;
+    --light-green-ribbon: #e5f4eb;
+    --border-green: #cfe6d8;
+    --border-green-hover: #abd4be;
+
+    /* Navy Blue & Royal Blue Typography (From logo 'H') */
+    --navy-heading: #0b2559;
+    --navy-title: #0f3982;
+    --navy-subheading: #1e3a8a;
+    --navy-royal: #1d4ed8;
+    --text-body: #2e4337;
+    --text-muted: #536b5d;
+
+    /* Safety Net Emerald Green (From logo grid) */
+    --accent-green: #15803d;
+    --accent-green-light: #16a34a;
+    --accent-green-bg: #e6f6ec;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: var(--text-body);
+    background-color: var(--light-green-bg);
+  }
+
+  body {
+    background-color: var(--light-green-bg);
+    color: var(--text-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--navy-heading);
+    font-weight: 800;
+  }
+
+  ::selection {
+    background-color: #0b2559;
+    color: #ffffff;
+  }
+}
+
+/* Custom Animation Utilities */
+@keyframes pulseNavy {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(11, 37, 89, 0.45);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 14px rgba(11, 37, 89, 0);
+  }
+}
+
+@keyframes pulseGreen {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.5);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 14px rgba(21, 128, 61, 0);
+  }
+}
+
+.animate-pulse-navy {
+  animation: pulseNavy 2.5s infinite ease-in-out;
+}
+
+.animate-pulse-green {
+  animation: pulseGreen 2.2s infinite ease-in-out;
+}
+
+/* Primary Navy Blue Gradient Button */
+.btn-navy-blue {
+  background: linear-gradient(135deg, #0b2559 0%, #114290 50%, #1d4ed8 100%);
+  background-size: 200% auto;
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+.btn-navy-blue:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -4px rgba(11, 37, 89, 0.4);
+}
+
+/* Safety Net Emerald Green Button */
+.btn-safety-green {
+  background: linear-gradient(135deg, #15803d 0%, #16a34a 50%, #15803d 100%);
+  background-size: 200% auto;
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+.btn-safety-green:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -4px rgba(21, 128, 61, 0.4);
+}
+
+/* Backwards compatibility aliases */
+.btn-terracotta-warm, .btn-peach-shimmer {
+  background: linear-gradient(135deg, #0b2559 0%, #114290 50%, #1d4ed8 100%);
+  background-size: 200% auto;
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+.btn-terracotta-warm:hover, .btn-peach-shimmer:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -4px rgba(11, 37, 89, 0.4);
+}
+
+/* Custom Scrollbar in Peach Light Green & Navy Blue */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f2f9f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #abd4be;
+  border-radius: 9999px;
+  border: 2px solid #f2f9f5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0b2559;
+}

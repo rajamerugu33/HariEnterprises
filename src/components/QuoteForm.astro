@@ -1,0 +1,280 @@
+---
+import { servicesData } from '../data/services';
+import { allChennaiLocalities } from '../data/locations';
+
+export interface Props {
+  formId?: string;
+  defaultService?: string;
+  title?: string;
+  subtitle?: string;
+  compact?: boolean;
+}
+
+const {
+  formId = 'quote-form-main',
+  defaultService = 'balcony-safety-nets',
+  title = "Book Free Site Inspection & Measurement",
+  subtitle = "Certified Chennai technicians arrive in 60 mins with actual Garware net samples. 100% Free!",
+  compact = false
+} = Astro.props;
+---
+
+<div class={`relative rounded-3xl overflow-hidden ${compact ? 'p-6 bg-[#f8fcf9] border border-[#cfe6d8]' : 'p-6 sm:p-10 bg-white/95 backdrop-blur-xl border border-[#cfe6d8] shadow-xl shadow-blue-950/10'}`} id={`container-${formId}`}>
+  <!-- Decorative Peach Light Green Ambient Orbs -->
+  <div class="absolute -top-16 -right-16 w-48 h-48 bg-[#e6f6ec]/80 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-[#d8f0e2]/60 rounded-full blur-3xl pointer-events-none"></div>
+
+  <!-- Header in Navy Blue -->
+  <div class="relative z-10 mb-6">
+    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wide uppercase bg-[#0b2559] text-white shadow-xs mb-2.5">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+      Instant Chennai Booking
+    </div>
+    <h3 class="text-xl sm:text-2xl font-black text-[#0b2559] tracking-tight">
+      {title}
+    </h3>
+    <p class="text-xs sm:text-sm text-[#2e4337] mt-1 font-medium">
+      {subtitle}
+    </p>
+  </div>
+
+  <!-- Form Body -->
+  <form id={formId} class="relative z-10 space-y-4" data-default-service={defaultService}>
+    
+    <!-- Row: Service Selector -->
+    <div>
+      <label class="block text-xs font-bold text-[#0b2559] uppercase tracking-wider mb-1.5">
+        Select Safety Net Service *
+      </label>
+      <div class="relative">
+        <select 
+          name="service" 
+          id={`${formId}-service`} 
+          required 
+          class="w-full px-4 py-3 rounded-2xl bg-[#f8fcf9] border border-[#cfe6d8] text-[#0b2559] text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-white transition-all shadow-xs appearance-none cursor-pointer"
+        >
+          {servicesData.map((s) => (
+            <option value={s.slug} selected={s.slug === defaultService}>
+              {s.title} ({s.warranty})
+            </option>
+          ))}
+        </select>
+        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-[#0b2559]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row: Customer Name & Phone -->
+    <div class={`grid ${compact ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'} gap-3`}>
+      <div>
+        <label class="block text-xs font-bold text-[#0b2559] uppercase tracking-wider mb-1.5">
+          Your Name *
+        </label>
+        <input 
+          type="text" 
+          name="fullname" 
+          id={`${formId}-name`} 
+          placeholder="e.g. Senthil Kumar" 
+          required 
+          class="w-full px-4 py-3 rounded-2xl bg-[#f8fcf9] border border-[#cfe6d8] text-[#0b2559] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-white transition-all shadow-xs"
+        />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-[#0b2559] uppercase tracking-wider mb-1.5">
+          Phone Number *
+        </label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-xs font-black text-[#0b2559]">
+            +91
+          </span>
+          <input 
+            type="tel" 
+            name="phone" 
+            id={`${formId}-phone`} 
+            placeholder="98400 12345" 
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required 
+            class="w-full pl-12 pr-4 py-3 rounded-2xl bg-[#f8fcf9] border border-[#cfe6d8] text-[#0b2559] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-white transition-all shadow-xs"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Row: Chennai Locality & Apartment/Balcony Size -->
+    <div class={`grid ${compact ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'} gap-3`}>
+      <div>
+        <label class="block text-xs font-bold text-[#0b2559] uppercase tracking-wider mb-1.5">
+          Chennai Locality / Area *
+        </label>
+        <div class="relative">
+          <input 
+            type="text" 
+            name="locality" 
+            id={`${formId}-locality`} 
+            list={`${formId}-localities-list`}
+            placeholder="e.g. Velachery, OMR, Anna Nagar" 
+            required 
+            class="w-full px-4 py-3 rounded-2xl bg-[#f8fcf9] border border-[#cfe6d8] text-[#0b2559] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-white transition-all shadow-xs"
+          />
+          <datalist id={`${formId}-localities-list`}>
+            {allChennaiLocalities.map((loc) => (
+              <option value={loc}>{loc}, Chennai</option>
+            ))}
+          </datalist>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-[#0b2559] uppercase tracking-wider mb-1.5">
+          Balcony Type / Count
+        </label>
+        <select 
+          name="balconyType" 
+          id={`${formId}-type`} 
+          class="w-full px-4 py-3 rounded-2xl bg-[#f8fcf9] border border-[#cfe6d8] text-[#0b2559] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-white transition-all shadow-xs"
+        >
+          <option value="1 Balcony">1 Balcony Area</option>
+          <option value="2 Balconies">2 Balconies</option>
+          <option value="Full 3BHK Apartment">Full 3BHK / Multiple Balconies</option>
+          <option value="Windows & AC Ledges">Windows & AC Ledges Only</option>
+          <option value="Open Terrace / Sports Area">Open Terrace / Sports Area</option>
+          <option value="Invisible Grills Setup">Invisible Grills Custom Measurement</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Zero Fee Guarantee Card in Peach Light Green -->
+    <div class="p-3.5 rounded-2xl bg-[#eaf5ee] border border-[#cfe6d8] flex items-center justify-between">
+      <div>
+        <div class="text-[11px] font-black uppercase tracking-wider text-[#0b2559]">100% Free Doorstep Inspection</div>
+        <div class="text-xs text-[#2e4337] font-semibold mt-0.5">
+          Actual Garware net samples + SS 316 demo + exact millimeter quote
+        </div>
+      </div>
+      <div class="text-right">
+        <span class="inline-flex items-center gap-1 text-[11px] font-black text-emerald-800 bg-white px-2.5 py-1 rounded-xl shadow-2xs border border-emerald-200">
+          ✓ ₹0 Visit Fee
+        </span>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="space-y-2.5 pt-2">
+      <button 
+        type="submit" 
+        class="w-full btn-navy-blue py-3.5 px-6 rounded-2xl font-black text-sm sm:text-base tracking-wide shadow-md shadow-blue-950/20 flex items-center justify-center gap-2 cursor-pointer transition-all"
+      >
+        <span>⚡ Book Free Inspection (60 Mins)</span>
+      </button>
+
+      <button 
+        type="button" 
+        id={`${formId}-whatsapp-btn`} 
+        class="w-full bg-[#15803d] hover:bg-[#166534] text-white py-3 px-6 rounded-2xl font-bold text-sm tracking-wide shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all"
+      >
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.288.043.088.072.19.014.305-.058.115-.087.187-.173.289l-.26.305c-.087.087-.178.181-.077.354.101.174.449.741.963 1.199.662.589 1.221.771 1.394.858.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.073.043.419-.101.824z"/>
+        </svg>
+        <span>Instant Booking on WhatsApp</span>
+      </button>
+    </div>
+
+    <!-- Trust Markers -->
+    <div class="pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[#2e4337] font-bold">
+      <span class="flex items-center gap-1">
+        <svg class="w-3.5 h-3.5 text-[#15803d]" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        Garware IS:5175
+      </span>
+      <span class="flex items-center gap-1">
+        <svg class="w-3.5 h-3.5 text-[#15803d]" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        5-10 Yrs Warranty
+      </span>
+      <span class="flex items-center gap-1">
+        <svg class="w-3.5 h-3.5 text-[#15803d]" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        Same-Day Fitting
+      </span>
+    </div>
+
+    <!-- Success Feedback Modal (Hidden by default) -->
+    <div id={`${formId}-success`} class="hidden absolute inset-0 z-20 bg-white/98 rounded-3xl p-6 flex flex-col items-center justify-center text-center">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mb-3">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h4 class="text-xl font-black text-[#0b2559]">Inspection Request Confirmed!</h4>
+      <p class="text-xs sm:text-sm text-[#2e4337] mt-2 max-w-xs font-medium">
+        Thank you! Our certified technician in your Chennai locality will call you within <strong class="text-[#0b2559]">10 minutes</strong> to confirm site visit time.
+      </p>
+      <div class="mt-4 p-3 bg-[#eaf5ee] rounded-2xl border border-[#cfe6d8] text-xs font-bold text-[#0b2559]">
+        Technician arriving with physical Garware net samples.
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+  function setupQuoteForm(formId: string) {
+    const form = document.getElementById(formId) as HTMLFormElement;
+    const whatsappBtn = document.getElementById(`${formId}-whatsapp-btn`);
+    const successModal = document.getElementById(`${formId}-success`);
+
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      if (successModal) {
+        successModal.classList.remove('hidden');
+      }
+
+      const whatsappText = `Hello Hari Enterprises, I want to book a Free Safety Net Site Visit in Chennai:
+• Name: ${data.fullname}
+• Phone: ${data.phone}
+• Area: ${data.locality}
+• Service: ${data.service}
+• Balcony Type: ${data.balconyType}`;
+
+      setTimeout(() => {
+        window.open(`https://api.whatsapp.com/send?phone=918220408240&text=${encodeURIComponent(whatsappText)}`, '_blank');
+      }, 800);
+    });
+
+    whatsappBtn?.addEventListener('click', () => {
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      const name = data.fullname || 'Chennai Resident';
+      const area = data.locality || 'Chennai';
+      const service = data.service || 'Safety Nets';
+
+      const whatsappText = `Hello Hari Enterprises, I need a Free Site Visit:
+• Name: ${name}
+• Area: ${area}
+• Service: ${service}`;
+
+      window.open(`https://api.whatsapp.com/send?phone=918220408240&text=${encodeURIComponent(whatsappText)}`, '_blank');
+    });
+  }
+
+  // Setup forms
+  setupQuoteForm('quote-form-main');
+  setupQuoteForm('home-quote-form');
+  setupQuoteForm('contact-page-quote');
+  setupQuoteForm('balcony-nets-quote');
+  setupQuoteForm('invisible-grills-quote');
+  setupQuoteForm('gallery-page-quote');
+  setupQuoteForm('measurement-page-quote');
+</script>

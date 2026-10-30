@@ -1,0 +1,84 @@
+---
+---
+
+<!-- Floating Quick Action Buttons (Bottom-Right, Exactly like Ashwini Safety Nets Reference) -->
+<div class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3 select-none" id="floating-actions-container">
+  
+  <!-- Scroll To Top Button (Subtle, Appears when scrolled down) -->
+  <button 
+    id="scroll-to-top" 
+    class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#0b2559] hover:text-[#1d4ed8] flex items-center justify-center shadow-lg border border-[#cfe6d8] transition-all opacity-0 pointer-events-none cursor-pointer hover:scale-105 active:scale-95"
+    aria-label="Scroll to top"
+    title="Back to top"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+    </svg>
+  </button>
+
+  <!-- Direct Call Floating Button (Royal Navy Blue Circle with Phone Icon) -->
+  <div class="relative group flex items-center">
+    <!-- Desktop Tooltip -->
+    <div class="hidden sm:block absolute right-16 pr-2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+      <div class="bg-[#0b2559] text-white text-xs font-bold py-1.5 px-3 rounded-xl shadow-xl whitespace-nowrap border border-white/10">
+        Call Now: +91 82204 08240
+      </div>
+    </div>
+    
+    <a 
+      href="tel:+918220408240" 
+      class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#1d4ed8] hover:bg-[#0b2559] text-white flex items-center justify-center shadow-lg shadow-blue-700/40 animate-pulse-navy hover:scale-110 active:scale-95 transition-all duration-200"
+      aria-label="Direct Phone Call to Hari Enterprises"
+      title="Call +91 82204 08240"
+    >
+      <svg class="w-6 h-6 sm:w-6.5 sm:h-6.5 fill-current" viewBox="0 0 20 20">
+        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- WhatsApp Floating Button (Vibrant WhatsApp Green Circle) -->
+  <div class="relative group flex items-center">
+    <!-- Desktop Tooltip -->
+    <div class="hidden sm:block absolute right-16 pr-2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+      <div class="bg-[#15803d] text-white text-xs font-bold py-1.5 px-3 rounded-xl shadow-xl whitespace-nowrap border border-white/10">
+        Chat on WhatsApp (Instant Reply)
+      </div>
+    </div>
+
+    <a 
+      href="https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20need%20a%20free%20inspection%20for%20Safety%20Nets%20in%20Chennai" 
+      target="_blank" 
+      rel="noopener noreferrer"
+      class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1ebd59] text-white flex items-center justify-center shadow-lg shadow-emerald-700/40 animate-pulse-green hover:scale-110 active:scale-95 transition-all duration-200"
+      aria-label="Chat with Hari Enterprises on WhatsApp"
+      title="Chat on WhatsApp"
+    >
+      <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.288.043.088.072.19.014.305-.058.115-.087.187-.173.289l-.26.305c-.087.087-.178.181-.077.354.101.174.449.741.963 1.199.662.589 1.221.771 1.394.858.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.073.043.419-.101.824z"/>
+      </svg>
+    </a>
+  </div>
+
+</div>
+
+<script>
+  const scrollBtn = document.getElementById('scroll-to-top');
+
+  window.addEventListener('scroll', () => {
+    if (!scrollBtn) return;
+    if (window.scrollY > 350) {
+      scrollBtn.classList.remove('opacity-0', 'pointer-events-none');
+      scrollBtn.classList.add('opacity-100', 'pointer-events-auto');
+    } else {
+      scrollBtn.classList.add('opacity-0', 'pointer-events-none');
+      scrollBtn.classList.remove('opacity-100', 'pointer-events-auto');
+    }
+  });
+
+  if (scrollBtn) {
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+</script>

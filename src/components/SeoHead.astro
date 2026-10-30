@@ -1,0 +1,102 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  image?: string;
+  type?: string;
+  schema?: Record<string, any>;
+}
+
+const {
+  title = "Hari Enterprises | #1 Safety Nets in Chennai | Balcony & Pigeon Nets",
+  description = "Hari Enterprises is Chennai's leading safety nets installer. 100% Garware nylon balcony safety nets, pigeon anti-bird nets & 316 invisible grills. 5-10 yrs warranty. Free same-day inspection!",
+  canonical = Astro.url.href,
+  image = "/images/logo.png",
+  type = "website",
+  schema
+} = Astro.props;
+
+const defaultSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Hari Enterprises - Safety Nets Chennai",
+  "image": "https://harienterpriseschennai.com/images/logo.png",
+  "@id": "https://harienterpriseschennai.com",
+  "url": "https://harienterpriseschennai.com",
+  "telephone": "+918220408240",
+  "email": "harienterprises415@gmail.com",
+  "priceRange": "₹₹",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "No. 24, Velachery Main Road, Near Vijayanagar Bus Terminus",
+    "addressLocality": "Chennai",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "600042",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 12.9815,
+    "longitude": 80.2180
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "07:00",
+      "closes": "21:30"
+    }
+  ],
+  "areaServed": [
+    { "@type": "City", "name": "Chennai" },
+    { "@type": "Place", "name": "OMR Chennai" },
+    { "@type": "Place", "name": "Velachery" },
+    { "@type": "Place", "name": "Anna Nagar" },
+    { "@type": "Place", "name": "Porur" },
+    { "@type": "Place", "name": "Tambaram" },
+    { "@type": "Place", "name": "Adyar" },
+    { "@type": "Place", "name": "T Nagar" }
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "2850",
+    "bestRating": "5",
+    "worstRating": "1"
+  }
+};
+---
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href={canonical} />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:site_name" content="Hari Enterprises Chennai" />
+<meta property="og:locale" content="en_IN" />
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content={canonical} />
+<meta property="twitter:title" content={title} />
+<meta property="twitter:description" content={description} />
+<meta property="twitter:image" content={image} />
+
+<!-- Geo Meta Tags for Chennai Targeting -->
+<meta name="geo.region" content="IN-TN" />
+<meta name="geo.placename" content="Chennai" />
+<meta name="geo.position" content="12.9815;80.2180" />
+<meta name="ICBM" content="12.9815, 80.2180" />
+
+<!-- Structured Data / JSON-LD -->
+<script type="application/ld+json" set:html={JSON.stringify(schema || defaultSchema)} />

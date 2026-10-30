@@ -1,0 +1,353 @@
+---
+const recentInstallations = [
+  {
+    id: 1,
+    title: "Balcony Safety Nets Installation",
+    society: "Casagrand Supremus",
+    location: "OMR, Chennai",
+    badge: "Just Completed",
+    image: "/images/balcony-safety-nets.jpg",
+    desc: "100% Genuine Garware IS:5175 Nylon Mesh with Grade 316 Marine Stainless Steel Fasteners."
+  },
+  {
+    id: 2,
+    title: "Invisible Grills (Grade 316 SS)",
+    society: "Hiranandani Upscale",
+    location: "OMR, Chennai",
+    badge: "Recent Project",
+    image: "/images/invisible-grills.jpg",
+    desc: "Ultra-luxury rust-proof 316 marine steel cables offering unobstructed 180° panoramic sea views."
+  },
+  {
+    id: 3,
+    title: "Pigeon & Anti-Bird Balcony Netting",
+    society: "Appaswamy Trellis",
+    location: "Vadapalani, Chennai",
+    badge: "Bird Protection",
+    image: "/images/pigeon-nets.jpg",
+    desc: "Humane, non-injurious 25mm aperture mesh permanently blocking pigeon nesting on AC ledges."
+  },
+  {
+    id: 4,
+    title: "Children & Pet Railing Safety Nets",
+    society: "Prestige Courtyards",
+    location: "Sholinganallur, Chennai",
+    badge: "Child-Safe 300kg",
+    image: "/images/children-safety-nets.jpg",
+    desc: "Reinforced double-knotted braided polymer netting bridging railing gaps with zero sharp edges."
+  },
+  {
+    id: 5,
+    title: "Box Cricket Net Installation",
+    society: "Radiance Blossom",
+    location: "Porur, Chennai",
+    badge: "Box Cricket Turf",
+    image: "/images/cricket-practice-nets.jpg",
+    desc: "Tournament-grade heavy twisted polyethylene netting with modular GI pipe structural cage tensioning."
+  },
+  {
+    id: 6,
+    title: "High-Rise Building Duct Area Safety Nets",
+    society: "Olympia Opaline",
+    location: "Navalur, Chennai",
+    badge: "Duct Shaft Safety",
+    image: "/images/duct-area-safety-nets.jpg",
+    desc: "Industrial-strength vertical duct shaft nets preventing accidental falls and debris accumulation."
+  },
+  {
+    id: 7,
+    title: "Ceiling Cloth Drying Hangers Installation",
+    society: "Purva Swanlake",
+    location: "Kelambakkam, Chennai",
+    badge: "Cloth Drying Hangers",
+    image: "/images/cloth-drying-hangers.png",
+    desc: "Heavy-duty Grade 304 stainless steel ceiling pulley cloth drying hanger system with individual rope operation."
+  },
+  {
+    id: 8,
+    title: "Staircase & Open Terrace Nets",
+    society: "Prestige Silver Springs",
+    location: "ECR, Chennai",
+    badge: "Terrace & Stairwell",
+    image: "/images/staircase-safety-nets.jpg",
+    desc: "Custom architectural safety netting securing duplex stairwells and wide open rooftop terraces."
+  }
+];
+---
+
+<div class="relative w-full overflow-hidden bg-gradient-to-b from-[#e5f4eb] via-[#f2f9f5] to-[#f2f9f5] py-4 sm:py-6 border-b border-[#cfe6d8]" id="recent-slider-wrapper">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Outer Border Container (Border placed here so inner viewport clientWidth has 0px border offset) -->
+    <div class="rounded-2xl sm:rounded-3xl border-2 border-[#cfe6d8] shadow-lg bg-white overflow-hidden">
+      
+      <!-- Inner Slider Viewport: Exact measurement boundary without internal borders -->
+      <div 
+        id="slider-viewport" 
+        class="relative w-full overflow-hidden select-none"
+      >
+        <!-- Slide Track: Exact pixel-based sliding with GPU acceleration -->
+        <div 
+          id="recent-install-track" 
+          class="relative flex w-full transition-transform duration-500 ease-out will-change-transform"
+        >
+          {recentInstallations.map((item, index) => (
+            <div 
+              class="slide-item w-full min-w-full max-w-full flex-shrink-0 relative h-[360px] sm:h-[450px] lg:h-[500px] overflow-hidden"
+              data-slide-index={index}
+            >
+              <!-- Background Installation Photo (100% Crisp 4K Native Color, Enhanced Clarity) -->
+              <img 
+                src={item.image} 
+                alt={`${item.title} at ${item.society}, ${item.location} - Hari Enterprises`}
+                class="w-full h-full object-cover object-center pointer-events-none transition-transform duration-700 ease-out"
+                style="image-rendering: -webkit-optimize-contrast; filter: contrast(1.02) saturate(1.04);"
+                loading={index === 0 ? "eager" : "lazy"}
+                draggable="false"
+              />
+
+              <!-- Soft Bottom Vignette Fade (Subtle fade for text readability, 75%+ is 100% open photo) -->
+              <div class="absolute inset-x-0 bottom-0 h-36 sm:h-48 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none"></div>
+
+              <!-- Clean & Decent Content Overlay -->
+              <div class="absolute inset-x-0 bottom-0 px-4 sm:px-8 lg:px-12 pt-3 pb-8 sm:pb-9 text-white flex flex-col justify-end pointer-events-none z-10">
+                <div class="max-w-2xl space-y-1.5 sm:space-y-2 pointer-events-auto">
+
+                  <!-- Clean & Decent Heading -->
+                  <h3 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight drop-shadow-md">
+                    {item.title}
+                  </h3>
+
+                  <!-- Clean Subtitle Description -->
+                  <p class="text-xs sm:text-sm text-white/95 font-medium leading-relaxed max-w-xl drop-shadow-sm line-clamp-2">
+                    {item.desc}
+                  </p>
+
+                  <!-- Action Buttons in Website Theme -->
+                  <div class="flex items-center gap-2.5 pt-1.5">
+                    <a 
+                      href="#quote-section" 
+                      class="btn-navy-blue px-4 py-2 sm:px-6 sm:py-2.5 rounded-xl font-black text-xs sm:text-sm shadow-lg inline-flex items-center gap-1.5 active:scale-95 transition-transform"
+                    >
+                      <span>Free Inspection</span>
+                      <span>→</span>
+                    </a>
+                    <a 
+                      href="tel:+918220408240" 
+                      class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md text-white font-bold text-xs sm:text-sm border border-white/35 shadow-md inline-flex items-center gap-1.5 active:scale-95 transition-all"
+                    >
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z"/>
+                      </svg>
+                      <span>Call Now</span>
+                    </a>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Top Right Slide Counter Badge -->
+              <div class="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 bg-black/50 backdrop-blur-md text-white px-3 py-1 rounded-full text-[10px] sm:text-xs font-black shadow-md border border-white/20 pointer-events-none z-20">
+                {index + 1} / {recentInstallations.length}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Desktop Arrow Buttons (Hidden on mobile) -->
+        <button 
+          id="slider-arrow-prev" 
+          class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-[#0b2559] text-[#0b2559] hover:text-white items-center justify-center shadow-md transition-all duration-200 z-10 cursor-pointer"
+          aria-label="Previous Installation Image"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+
+        <button 
+          id="slider-arrow-next" 
+          class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-[#0b2559] text-[#0b2559] hover:text-white items-center justify-center shadow-md transition-all duration-200 z-10 cursor-pointer"
+          aria-label="Next Installation Image"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+        <!-- Bottom Dots Indicator (Positioned with clear clearance below buttons) -->
+        <div class="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-black/45 backdrop-blur-sm px-2.5 py-1 rounded-full pointer-events-auto">
+          {recentInstallations.map((_, i) => (
+            <button 
+              class={`install-dot h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${i === 0 ? 'w-5 sm:w-6 bg-[#15803d]' : 'w-1.5 sm:w-2 bg-white/60 hover:bg-white'}`}
+              data-index={i}
+              aria-label={`Slide to image ${i + 1}`}
+            ></button>
+          ))}
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Quick Highlights Bar Under Slider -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 mt-3.5 text-center">
+      <div class="p-2.5 sm:p-3 rounded-2xl bg-white border border-[#cfe6d8] shadow-xs">
+        <div class="text-sm sm:text-base font-black text-[#0b2559]">100% Garware</div>
+        <div class="text-[10px] sm:text-[11px] font-bold text-[#536b5d]">IS:5175 Certified</div>
+      </div>
+      <div class="p-2.5 sm:p-3 rounded-2xl bg-white border border-[#cfe6d8] shadow-xs">
+        <div class="text-sm sm:text-base font-black text-[#0b2559]">316 Marine SS</div>
+        <div class="text-[10px] sm:text-[11px] font-bold text-[#536b5d]">Rust-Proof Fasteners</div>
+      </div>
+      <div class="p-2.5 sm:p-3 rounded-2xl bg-white border border-[#cfe6d8] shadow-xs">
+        <div class="text-sm sm:text-base font-black text-[#1d4ed8]">60-Min Visit</div>
+        <div class="text-[10px] sm:text-[11px] font-bold text-[#536b5d]">Free Chennai Inspection</div>
+      </div>
+      <div class="p-2.5 sm:p-3 rounded-2xl bg-white border border-[#cfe6d8] shadow-xs">
+        <div class="text-sm sm:text-base font-black text-[#15803d]">10-Yr Warranty</div>
+        <div class="text-[10px] sm:text-[11px] font-bold text-[#536b5d]">Replacement Card</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const viewport = document.getElementById('slider-viewport');
+  const track = document.getElementById('recent-install-track');
+  const prevBtn = document.getElementById('slider-arrow-prev');
+  const nextBtn = document.getElementById('slider-arrow-next');
+  const dots = document.querySelectorAll('.install-dot');
+  const slides = document.querySelectorAll('.slide-item') as NodeListOf<HTMLElement>;
+  const totalSlides = dots.length;
+  let currentIndex = 0;
+  let autoTimer: any = null;
+
+  // Exact inner pixel measurement of each slide (0px border offset, 0px subpixel drift)
+  function getSlideOffset(index: number): number {
+    if (slides && slides[index]) {
+      return slides[index].offsetLeft;
+    }
+    if (viewport) {
+      return index * viewport.clientWidth;
+    }
+    return 0;
+  }
+
+  function updateSlide(index: number) {
+    if (index < 0) index = totalSlides - 1;
+    if (index >= totalSlides) index = 0;
+    currentIndex = index;
+
+    const offset = getSlideOffset(currentIndex);
+    if (track) {
+      track.style.transform = `translateX(-${offset}px)`;
+    }
+
+    dots.forEach((dot, i) => {
+      if (i === currentIndex) {
+        dot.classList.remove('w-1.5', 'sm:w-2', 'bg-white/60');
+        dot.classList.add('w-5', 'sm:w-6', 'bg-[#15803d]');
+      } else {
+        dot.classList.remove('w-5', 'sm:w-6', 'bg-[#15803d]');
+        dot.classList.add('w-1.5', 'sm:w-2', 'bg-white/60');
+      }
+    });
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+    autoTimer = setInterval(() => {
+      updateSlide(currentIndex + 1);
+    }, 2000);
+  }
+
+  function stopAutoSlide() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  // Navigation Click Handlers
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      updateSlide(currentIndex - 1);
+      startAutoSlide();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      updateSlide(currentIndex + 1);
+      startAutoSlide();
+    });
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const idx = parseInt(dot.getAttribute('data-index') || '0', 10);
+      updateSlide(idx);
+      startAutoSlide();
+    });
+  });
+
+  // Mobile Touch Swipe Support
+  let touchStartX = 0;
+  let touchEndX = 0;
+  let isSwiping = false;
+
+  if (viewport) {
+    viewport.addEventListener('touchstart', (e: TouchEvent) => {
+      touchStartX = e.touches[0].clientX;
+      isSwiping = true;
+      stopAutoSlide();
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', (e: TouchEvent) => {
+      if (!isSwiping) return;
+      touchEndX = e.touches[0].clientX;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', () => {
+      if (!isSwiping) return;
+      isSwiping = false;
+      const swipeDistance = touchStartX - touchEndX;
+      // 35px threshold for deliberate swipe
+      if (Math.abs(swipeDistance) > 35) {
+        if (swipeDistance > 0) {
+          // Swiped left -> next slide
+          updateSlide(currentIndex + 1);
+        } else {
+          // Swiped right -> prev slide
+          updateSlide(currentIndex - 1);
+        }
+      }
+      startAutoSlide();
+    });
+
+    // Pause on hover for desktop, resume on leave
+    viewport.addEventListener('mouseenter', stopAutoSlide);
+    viewport.addEventListener('mouseleave', startAutoSlide);
+  }
+
+  // Handle Resize and Orientation Change seamlessly
+  window.addEventListener('resize', () => {
+    updateSlide(currentIndex);
+  });
+
+  // Handle Tab Visibility (Pause timer when user is on another tab)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAutoSlide();
+    } else {
+      updateSlide(currentIndex);
+      startAutoSlide();
+    }
+  });
+
+  // Initial alignment and auto-slide start
+  updateSlide(0);
+  startAutoSlide();
+</script>

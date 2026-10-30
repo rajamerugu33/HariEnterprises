@@ -1,0 +1,84 @@
+---
+const steps = [
+  {
+    step: '01',
+    title: 'Instant Free Site Visit (60 Mins)',
+    desc: 'Call or book our inspection form. Our certified technician arrives at your Chennai flat within 60 minutes with actual Garware net samples.',
+    badge: 'Zero Visit Fee'
+  },
+  {
+    step: '02',
+    title: 'Custom Fabricated Netting',
+    desc: 'Based on your exact balcony geometry, we customize high-density monofilament or Grade 316 stainless steel cable to guarantee zero sag.',
+    badge: 'Millimeter Precision'
+  },
+  {
+    step: '03',
+    title: 'Crack-Free SS 316 Installation',
+    desc: 'Using high-precision rotary hammer drills, we fix rust-proof SS 316 anchor hooks and perimeter wire without cracking tiles or harming plaster.',
+    badge: 'Clean & No Dust'
+  },
+  {
+    step: '04',
+    title: 'Stress Test & 10-Yr Warranty',
+    desc: 'Our technician conducts a load pressure test before handing over your official signed warranty card and safety clearance.',
+    badge: 'Warranty Handover'
+  }
+];
+---
+
+<section class="py-16 bg-[#f2f9f5] relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header in Navy Blue -->
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#e6f6ec] text-[#0b2559] mb-3 border border-[#cfe6d8]">
+        <span>⚙️</span> Fast 4-Step Process
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-black text-[#0b2559] tracking-tight">
+        How We Secure Your Home in <br class="hidden sm:inline" />
+        <span class="text-[#1d4ed8]">
+          Under 3 Hours
+        </span>
+      </h2>
+      <p class="text-[#2e4337] text-sm sm:text-base mt-2">
+        From your first call to complete stress-tested safety netting with zero hassle for you and your family.
+      </p>
+    </div>
+
+    <!-- Steps Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 relative">
+      {steps.map((st, i) => (
+        <div class="relative p-7 rounded-3xl bg-white border border-[#cfe6d8] hover:border-[#0b2559] hover:shadow-xl hover:shadow-blue-950/10 transition-all duration-300 flex flex-col justify-between group">
+          
+          <div>
+            <!-- Step Number Pill & Badge -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-3xl sm:text-4xl font-black text-[#0b2559]">
+                {st.step}
+              </span>
+              <span class="text-[10px] font-black text-[#0b2559] bg-[#e6f6ec] px-2.5 py-0.5 rounded-full border border-[#cfe6d8]">
+                {st.badge}
+              </span>
+            </div>
+
+            <h3 class="text-lg font-black text-[#0b2559] group-hover:text-[#1d4ed8] transition-colors mb-2">
+              {st.title}
+            </h3>
+
+            <p class="text-xs sm:text-sm text-[#2e4337] leading-relaxed">
+              {st.desc}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-3 border-t border-[#cfe6d8] flex items-center justify-between text-xs text-[#536b5d] font-bold">
+            <span>Stage {i + 1} of 4</span>
+            <span class="text-[#15803d] group-hover:translate-x-1 transition-transform">Done Same Day →</span>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
