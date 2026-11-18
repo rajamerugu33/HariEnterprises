@@ -9,12 +9,12 @@ const { limit } = Astro.props;
 const displayFaqs = limit ? faqsData.slice(0, limit) : faqsData;
 ---
 
-<section class="py-16 bg-[#f2f9f5]" id="faqs-section">
+<section class="py-16 bg-[#e8f5ec]" id="faqs-section">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <!-- Header in Navy Blue -->
     <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#e6f6ec] text-[#0b2559] mb-3 border border-[#cfe6d8]">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#ddf2e4] text-[#0b2559] mb-3 border border-[#b5ddc4]">
         <span>❓</span> Frequently Asked Questions
       </div>
       <h2 class="text-3xl sm:text-4xl font-black text-[#0b2559] tracking-tight">
@@ -23,24 +23,24 @@ const displayFaqs = limit ? faqsData.slice(0, limit) : faqsData;
           Safety Nets in Chennai?
         </span>
       </h2>
-      <p class="text-[#2e4337] text-sm sm:text-base mt-2 font-medium">
-        Everything you need to know about materials, warranty, free inspection, and same-day installation across Chennai.
+      <p class="text-[#1a3828] text-sm sm:text-base mt-2 font-medium">
+        Everything you need to know about materials, free inspection, and same-day installation across Chennai.
       </p>
     </div>
 
-    <!-- Accordion List in Peach Light Green -->
+    <!-- Accordion List in Bright Light Green -->
     <div class="space-y-3">
       {displayFaqs.map((faq, index) => (
-        <details class="faq-item group rounded-3xl bg-white border border-[#cfe6d8] p-5 sm:p-6 shadow-xs hover:border-[#0b2559] transition-all duration-300 open:border-[#0b2559] open:bg-[#f8fcf9]" open={index === 0}>
+        <details class="faq-item group rounded-3xl bg-[#f0f8f3] border border-[#b5ddc4] p-5 sm:p-6 shadow-xs hover:border-[#0b2559] transition-all duration-300 open:border-[#0b2559] open:bg-[#e4f3ea]" open={index === 0}>
           <summary class="flex items-center justify-between cursor-pointer list-none select-none text-base sm:text-lg font-black text-[#0b2559] group-hover:text-[#1d4ed8] transition-colors">
             <span class="pr-4">{faq.question}</span>
-            <div class="w-8 h-8 rounded-full bg-[#e6f6ec] text-[#0b2559] flex items-center justify-center flex-shrink-0 group-open:rotate-180 group-open:bg-[#0b2559] group-open:text-white transition-all duration-300">
+            <div class="w-8 h-8 rounded-full bg-[#ddf2e4] text-[#0b2559] flex items-center justify-center flex-shrink-0 group-open:rotate-180 group-open:bg-[#0b2559] group-open:text-white transition-all duration-300">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
               </svg>
             </div>
           </summary>
-          <div class="mt-4 pt-4 border-t border-[#cfe6d8]/60 text-xs sm:text-sm text-[#2e4337] leading-relaxed font-medium">
+          <div class="mt-4 pt-4 border-t border-[#b5ddc4]/60 text-xs sm:text-sm text-[#1a3828] leading-relaxed font-medium">
             {faq.answer}
           </div>
         </details>

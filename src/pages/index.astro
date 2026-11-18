@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import IntroVideo from '../components/IntroVideo.astro';
 import RecentInstallationsSlider from '../components/RecentInstallationsSlider.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import ServiceCard from '../components/ServiceCard.astro';
@@ -10,21 +11,35 @@ import { servicesData } from '../data/services';
   title="Hari Enterprises | #1 Safety Nets in Chennai | Balcony & Pigeon Nets"
   description="Hari Enterprises Chennai: #1 ISO certified safety nets & invisible grills installation. Genuine Garware nylon nets, pigeon anti-bird nets with 5-10 years warranty. Free site inspection in 60 mins!"
 >
+  <!-- Full-Screen Intro Video: Plays on landing, then seamlessly reveals homepage -->
+  <IntroVideo />
+
   <!-- Home Page Top: Horizontally Sliding Recent Installation Images (Auto-slides every 2 seconds) -->
   <RecentInstallationsSlider />
 
   <!-- Core Safety Net Services (Only Needed Highlighted Data) -->
-  <section class="py-14 bg-[#f2f9f5]" id="services-section">
+  <section class="py-14 bg-[#e8f5ec]" id="services-section">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#e6f6ec] text-[#0b2559] mb-2.5 border border-[#cfe6d8]">
-          <span>🛡️</span> Chennai Safety Net Services
+        <div class="flex items-center justify-center gap-2 mb-2.5 flex-wrap">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#ddf2e4] text-[#0b2559] border border-[#b5ddc4]">
+            <span>🛡️</span> Chennai Safety Net Services
+          </div>
+          <button 
+            type="button" 
+            onclick="window.replayHariIntro && window.replayHariIntro()" 
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black text-[#0b2559] bg-[#ddf2e4] hover:bg-[#cdecd6] border border-[#b5ddc4] shadow-xs cursor-pointer transition-all hover:scale-105 active:scale-95"
+            title="Replay Introduction Video"
+          >
+            <span class="text-emerald-700">▶</span>
+            <span>Watch Intro Video</span>
+          </button>
         </div>
         <h2 class="text-3xl sm:text-4xl font-black text-[#0b2559] tracking-tight">
           Our Protection Solutions
         </h2>
-        <p class="text-[#2e4337] text-sm sm:text-base mt-2 font-medium">
+        <p class="text-[#1a3828] text-sm sm:text-base mt-2 font-medium">
           High-grade Garware nylon safety nets and marine 316 invisible grills for residential balconies and apartments across Chennai.
         </p>
       </div>
@@ -40,7 +55,7 @@ import { servicesData } from '../data/services';
   </section>
 
   <!-- Quick Doorstep Inspection Booking Form -->
-  <section class="py-14 bg-[#eaf5ee]/60 border-t border-[#cfe6d8]" id="quote-section">
+  <section class="py-14 bg-[#e8f5ec] border-t border-[#b5ddc4]" id="quote-section">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <QuoteForm 
         formId="home-quote-form" 

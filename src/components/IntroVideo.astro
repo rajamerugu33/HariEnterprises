@@ -1,0 +1,177 @@
+---
+// Intro Video Component for Hari Enterprises
+// Full-screen, edge-to-edge intro video with zero overlays, automatically revealing homepage on completion
+// Seamlessly hides the bottom-right AI watermark with an intelligent adaptive blur patch
+---
+
+<div 
+  id="intro-video-overlay" 
+  class="fixed inset-0 z-[99999] w-full h-[100dvh] bg-black m-0 p-0 overflow-hidden select-none transition-opacity duration-700 ease-out"
+  aria-modal="true"
+  role="dialog"
+  aria-label="Hari Enterprises Intro"
+>
+  <!-- Full Screen Edge-to-Edge Video (Zero gaps, zero borders, fits entire screen) -->
+  <video 
+    id="intro-main-video" 
+    src="/videos/intro.mp4" 
+    class="absolute inset-0 w-full h-full object-cover m-0 p-0 border-0 outline-none pointer-events-none"
+    playsinline 
+    preload="auto"
+    muted
+    autoplay
+  ></video>
+
+  <!-- Intelligent Adaptive Watermark Concealer (Conceals bottom-right star watermark seamlessly) -->
+  <div 
+    id="intro-star-patch" 
+    class="absolute pointer-events-none rounded-full z-10 transition-opacity duration-300"
+    style="backdrop-filter: blur(16px) brightness(0.92); -webkit-backdrop-filter: blur(16px) brightness(0.92); background: radial-gradient(circle, rgba(190, 175, 152, 0.6) 0%, rgba(190, 175, 152, 0.25) 55%, transparent 100%);"
+    aria-hidden="true"
+  ></div>
+</div>
+
+<script>
+  (function () {
+    const overlay = document.getElementById('intro-video-overlay');
+    const mainVideo = document.getElementById('intro-main-video');
+    const starPatch = document.getElementById('intro-star-patch');
+
+    if (!overlay || !mainVideo) return;
+
+    let isFinished = false;
+
+    // Lock page scroll strictly while intro video plays
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    // Pixel-perfect adaptive position calculation for any mobile/desktop viewport
+    function positionStarPatch() {
+      if (!mainVideo || !starPatch) return;
+      const rect = overlay.getBoundingClientRect();
+      const vw = mainVideo.videoWidth || 720;
+      const vh = mainVideo.videoHeight || 1280;
+      const cw = rect.width;
+      const ch = rect.height;
+
+      if (cw === 0 || ch === 0) return;
+
+      // In object-cover mode, calculate exact scale and offsets
+      const scale = Math.max(cw / vw, ch / vh);
+      const renderedWidth = vw * scale;
+      const renderedHeight = vh * scale;
+      const offsetX = (cw - renderedWidth) / 2;
+      const offsetY = (ch - renderedHeight) / 2;
+
+      // Exact pixel coordinates of watermark in 720x1280 video (cx=605, cy=1160)
+      const starVideoX = (605 / 720) * vw;
+      const starVideoY = (1160 / 1280) * vh;
+
+      const screenX = offsetX + starVideoX * scale;
+      const screenY = offsetY + starVideoY * scale;
+
+      // Dynamic patch dimension adapting to scale
+      const patchSize = Math.max(48, Math.round(64 * scale));
+
+      starPatch.style.width = `${patchSize}px`;
+      starPatch.style.height = `${patchSize}px`;
+      starPatch.style.left = `${Math.round(screenX - patchSize / 2)}px`;
+      starPatch.style.top = `${Math.round(screenY - patchSize / 2)}px`;
+    }
+
+    // Finish intro video, reveal homepage, restore page scroll
+    function finishIntro() {
+      if (isFinished) return;
+      isFinished = true;
+
+      // Smooth fade out
+      overlay.classList.add('opacity-0', 'pointer-events-none');
+
+      // Restore site page scrolling immediately
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+
+      setTimeout(() => {
+        try {
+          mainVideo.pause();
+          overlay.style.display = 'none';
+        } catch (e) {}
+        window.dispatchEvent(new CustomEvent('introVideoCompleted'));
+      }, 700);
+    }
+
+    // Automatically transition to homepage when video ends
+    mainVideo.addEventListener('ended', finishIntro);
+
+    // Track metadata loaded and time updates to maintain alignment
+    mainVideo.addEventListener('loadedmetadata', positionStarPatch);
+    mainVideo.addEventListener('timeupdate', () => {
+      // Re-check position occasionally in case of orientation changes
+      positionStarPatch();
+    });
+
+    window.addEventListener('resize', positionStarPatch);
+    window.addEventListener('orientationchange', positionStarPatch);
+
+    // Tap anywhere on the overlay to unmute sound
+    overlay.addEventListener('click', () => {
+      if (mainVideo.muted) {
+        mainVideo.muted = false;
+        mainVideo.volume = 1.0;
+      }
+    });
+
+    // Keyboard support: Escape to skip if needed
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        finishIntro();
+      }
+    });
+
+    // Start video playback immediately on page load
+    const startPlayback = () => {
+      mainVideo.muted = true; // Required by all mobile & desktop browsers for autoplay
+      const playPromise = mainVideo.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            positionStarPatch();
+          })
+          .catch((err) => {
+            console.warn('Autoplay waiting for user touch:', err);
+            const playOnGesture = () => {
+              mainVideo.play().catch(() => {});
+              positionStarPatch();
+              window.removeEventListener('touchstart', playOnGesture);
+              window.removeEventListener('click', playOnGesture);
+            };
+            window.addEventListener('touchstart', playOnGesture, { once: true });
+            window.addEventListener('click', playOnGesture, { once: true });
+          });
+      }
+      positionStarPatch();
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startPlayback);
+    } else {
+      startPlayback();
+    }
+
+    // Initial position trigger
+    setTimeout(positionStarPatch, 100);
+    setTimeout(positionStarPatch, 500);
+
+    // Expose global replay function
+    window.replayHariIntro = function () {
+      isFinished = false;
+      overlay.style.display = 'block';
+      overlay.classList.remove('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+      mainVideo.currentTime = 0;
+      mainVideo.play().catch(() => {});
+      positionStarPatch();
+    };
+  })();
+</script>

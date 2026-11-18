@@ -25,14 +25,14 @@ const navLinks = [
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-50 w-full transition-all duration-300 backdrop-blur-md bg-[#f2f9f5]/95 border-b border-[#cfe6d8] shadow-xs" id="site-header">
+<header class="sticky top-0 z-50 w-full transition-all duration-300 backdrop-blur-md bg-[#e8f5ec]/95 border-b border-[#b5ddc4] shadow-xs" id="site-header">
   <!-- Main Nav Bar -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
       
       <!-- Brand Logo with Authentic Uploaded Logo Image -->
       <a href="/" class="flex items-center gap-3 group">
-        <div class="w-12 h-12 rounded-2xl bg-white p-1 flex items-center justify-center shadow-md shadow-blue-950/10 border border-[#cfe6d8] group-hover:scale-105 transition-transform duration-300">
+        <div class="w-12 h-12 rounded-2xl bg-[#ddf2e4] p-1 flex items-center justify-center shadow-md shadow-blue-950/10 border border-[#b5ddc4] group-hover:scale-105 transition-transform duration-300">
           <img 
             src="/images/logo.png" 
             alt="Hari Enterprises Logo" 
@@ -63,8 +63,8 @@ const currentPath = Astro.url.pathname;
                 href={link.href} 
                 class={`flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-bold transition-all duration-200 ${
                   currentPath.startsWith('/services') 
-                    ? 'text-[#0b2559] bg-[#e6f6ec] font-extrabold' 
-                    : 'text-[#0b2559] hover:text-[#1d4ed8] hover:bg-[#e6f6ec]'
+                    ? 'text-[#0b2559] bg-[#ddf2e4] font-extrabold' 
+                    : 'text-[#0b2559] hover:text-[#1d4ed8] hover:bg-[#ddf2e4]'
                 }`}
               >
                 {link.name}
@@ -74,30 +74,30 @@ const currentPath = Astro.url.pathname;
               </a>
 
               <!-- Services Megamenu / Dropdown -->
-              <div class="absolute left-0 mt-1 w-96 rounded-2xl bg-white p-3.5 shadow-2xl border border-[#cfe6d8] opacity-0 translate-y-3 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50">
-                <div class="text-[11px] font-black text-[#0b2559] px-3 py-1 uppercase tracking-wider border-b border-[#cfe6d8] mb-2">
+              <div class="absolute left-0 mt-1 w-96 rounded-2xl bg-[#f0f8f3] p-3.5 shadow-2xl border border-[#b5ddc4] opacity-0 translate-y-3 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50">
+                <div class="text-[11px] font-black text-[#0b2559] px-3 py-1 uppercase tracking-wider border-b border-[#b5ddc4] mb-2">
                   All Safety Net Services in Chennai
                 </div>
                 <div class="grid grid-cols-1 gap-1">
                   {link.children?.map((child) => (
                     <a 
                       href={child.href} 
-                      class="flex flex-col px-3 py-2 rounded-xl hover:bg-[#f2f9f5] transition-colors group/item"
+                      class="flex flex-col px-3 py-2 rounded-xl hover:bg-[#ddf2e4] transition-colors group/item"
                     >
                       <span class="text-sm font-bold text-[#0b2559] group-hover/item:text-[#1d4ed8] flex items-center justify-between">
                         {child.name}
                         <span class="text-xs text-[#15803d] group-hover/item:translate-x-1 transition-transform">→</span>
                       </span>
-                      <span class="text-xs text-[#536b5d] font-medium mt-0.5">{child.desc}</span>
+                      <span class="text-xs text-[#3a5948] font-medium mt-0.5">{child.desc}</span>
                     </a>
                   ))}
                 </div>
-                <div class="mt-2 pt-2 border-t border-[#cfe6d8] flex items-center justify-between px-3">
+                <div class="mt-2 pt-2 border-t border-[#b5ddc4] flex items-center justify-between px-3">
                   <a href="/services" class="text-xs font-bold text-[#0b2559] hover:text-[#1d4ed8] flex items-center gap-1">
                     Complete Services Catalog
                     <span>→</span>
                   </a>
-                  <span class="text-[10px] text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Garware Certified</span>
+                  <span class="text-[10px] text-emerald-800 font-bold bg-[#ddf2e4] px-2 py-0.5 rounded-full border border-emerald-300">Garware Certified</span>
                 </div>
               </div>
             </div>
@@ -106,8 +106,8 @@ const currentPath = Astro.url.pathname;
               href={link.href} 
               class={`px-3.5 py-2 rounded-xl text-sm font-bold transition-all duration-200 ${
                 currentPath === link.href 
-                  ? 'text-[#0b2559] bg-[#e6f6ec] font-extrabold' 
-                  : 'text-[#0b2559] hover:text-[#1d4ed8] hover:bg-[#e6f6ec]'
+                  ? 'text-[#0b2559] bg-[#ddf2e4] font-extrabold' 
+                  : 'text-[#0b2559] hover:text-[#1d4ed8] hover:bg-[#ddf2e4]'
               }`}
             >
               {link.name}
@@ -116,11 +116,11 @@ const currentPath = Astro.url.pathname;
         ))}
       </nav>
 
-      <!-- Desktop CTA Buttons in Navy Blue & White -->
+      <!-- Desktop CTA Buttons in Navy Blue & Theme -->
       <div class="hidden lg:flex items-center gap-3">
         <a 
           href="tel:+918220408240" 
-          class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#cfe6d8] bg-white text-[#0b2559] font-black text-sm hover:bg-[#e6f6ec] transition-all duration-200 shadow-2xs"
+          class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#b5ddc4] bg-[#ddf2e4] text-[#0b2559] font-black text-sm hover:bg-[#cdecd6] transition-all duration-200 shadow-2xs"
           title="Direct Call to Chennai Technician"
         >
           <span class="relative flex h-2.5 w-2.5">
@@ -146,7 +146,7 @@ const currentPath = Astro.url.pathname;
         <button 
           id="mobile-menu-toggle" 
           type="button" 
-          class="p-2.5 rounded-xl text-[#0b2559] hover:text-[#1d4ed8] hover:bg-[#e6f6ec] focus:outline-none transition-colors cursor-pointer border border-[#cfe6d8]"
+          class="p-2.5 rounded-xl text-[#0b2559] hover:text-[#1d4ed8] hover:bg-[#ddf2e4] focus:outline-none transition-colors cursor-pointer border border-[#b5ddc4]"
           aria-label="Toggle Navigation Menu"
         >
           <svg id="menu-icon-open" class="w-6 h-6 block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -161,21 +161,21 @@ const currentPath = Astro.url.pathname;
     </div>
   </div>
 
-  <!-- Mobile Drawer Menu in Peach Light Green -->
+  <!-- Mobile Drawer Menu in Bright Light Green -->
   <div 
     id="mobile-menu-drawer" 
-    class="hidden lg:hidden border-t border-[#cfe6d8] bg-[#f2f9f5] px-4 pt-3 pb-8 shadow-xl max-h-[85vh] overflow-y-auto"
+    class="hidden lg:hidden border-t border-[#b5ddc4] bg-[#e8f5ec] px-4 pt-3 pb-8 shadow-xl max-h-[85vh] overflow-y-auto"
   >
     <div class="flex flex-col gap-1">
       <a 
         href="/" 
-        class={`px-4 py-2.5 rounded-xl text-base font-bold ${currentPath === '/' ? 'bg-[#e6f6ec] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#e6f6ec]/60'}`}
+        class={`px-4 py-2.5 rounded-xl text-base font-bold ${currentPath === '/' ? 'bg-[#ddf2e4] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#ddf2e4]/70'}`}
       >
         Home
       </a>
       <a 
         href="/about" 
-        class={`px-4 py-2.5 rounded-xl text-base font-bold ${currentPath === '/about' ? 'bg-[#e6f6ec] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#e6f6ec]/60'}`}
+        class={`px-4 py-2.5 rounded-xl text-base font-bold ${currentPath === '/about' ? 'bg-[#ddf2e4] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#ddf2e4]/70'}`}
       >
         About Us
       </a>
@@ -199,28 +199,28 @@ const currentPath = Astro.url.pathname;
 
       <a 
         href="/locations" 
-        class={`px-4 py-2.5 rounded-xl text-base font-bold ${currentPath === '/locations' ? 'bg-[#e6f6ec] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#e6f6ec]/60'}`}
+        class={`px-4 py-2.5 rounded-xl text-base font-bold ${currentPath === '/locations' ? 'bg-[#ddf2e4] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#ddf2e4]/70'}`}
       >
         Chennai Localities
       </a>
       <a 
         href="/gallery" 
-        class={`px-4 py-2.5 rounded-xl text-base font-bold ${currentPath === '/gallery' ? 'bg-[#e6f6ec] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#e6f6ec]/60'}`}
+        class={`px-4 py-2.5 rounded-xl text-base font-bold ${currentPath === '/gallery' ? 'bg-[#ddf2e4] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#ddf2e4]/70'}`}
       >
         Work Gallery
       </a>
       <a 
         href="/contact" 
-        class={`px-4 py-2.5 rounded-xl text-base font-bold ${currentPath === '/contact' ? 'bg-[#e6f6ec] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#e6f6ec]/60'}`}
+        class={`px-4 py-2.5 rounded-xl text-base font-bold ${currentPath === '/contact' ? 'bg-[#ddf2e4] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#ddf2e4]/70'}`}
       >
         Contact & Site Visit
       </a>
 
       <!-- Quick Action Mobile Row -->
-      <div class="mt-4 pt-4 border-t border-[#cfe6d8] flex flex-col gap-2.5 pb-2">
+      <div class="mt-4 pt-4 border-t border-[#b5ddc4] flex flex-col gap-2.5 pb-2">
         <a 
           href="tel:+918220408240" 
-          class="w-full py-3 rounded-xl bg-white text-[#0b2559] border border-[#cfe6d8] font-black text-center text-sm shadow-xs flex items-center justify-center gap-2"
+          class="w-full py-3 rounded-xl bg-[#ddf2e4] text-[#0b2559] border border-[#b5ddc4] font-black text-center text-sm shadow-xs flex items-center justify-center gap-2"
         >
           <svg class="w-4 h-4 text-[#15803d]" fill="currentColor" viewBox="0 0 20 20">
             <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z"/>

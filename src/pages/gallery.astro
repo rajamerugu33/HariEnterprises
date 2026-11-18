@@ -75,22 +75,22 @@ const galleryItems = [
   description="View photos of our completed safety nets and invisible grill installations across Chennai apartments: Casagrand, Hiranandani, Prestige, Appaswamy & more."
 >
   <!-- Hero Banner in Peach Light Green -->
-  <section class="py-16 sm:py-20 bg-gradient-to-b from-[#eaf5ee] via-[#f2f9f5] to-[#f2f9f5] border-b border-[#cfe6d8] text-center relative overflow-hidden">
+  <section class="py-16 sm:py-20 bg-[#e8f5ec] border-b border-[#b5ddc4] text-center relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e6f6ec] text-[#0b2559] border border-[#cfe6d8] text-xs font-black uppercase tracking-wider mb-4 shadow-xs">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ddf2e4] text-[#0b2559] border border-[#b5ddc4] text-xs font-black uppercase tracking-wider mb-4 shadow-xs">
         <span>📸</span> 25,000+ Completed Projects
       </div>
       <h1 class="text-3xl sm:text-5xl font-black text-[#0b2559] tracking-tight">
         Real Work <span class="text-[#15803d]">Gallery</span>
       </h1>
-      <p class="text-[#2e4337] text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed font-medium">
+      <p class="text-[#1a3828] text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed font-medium">
         Browse authentic on-site photos of our safety nets and invisible grills installed in leading high-rise residential towers across Chennai.
       </p>
     </div>
   </section>
 
   <!-- Gallery Controls & Filter Tabs -->
-  <section class="py-12 bg-[#f2f9f5]">
+  <section class="py-12 bg-[#e8f5ec]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Filter Tabs in Peach Light Green & Navy Blue -->
@@ -98,19 +98,19 @@ const galleryItems = [
         <button type="button" data-filter="all" class="filter-tab-btn active px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#0b2559] text-white shadow-sm transition-all cursor-pointer">
           All Installations
         </button>
-        <button type="button" data-filter="balcony" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-white text-[#0b2559] border border-[#cfe6d8] hover:bg-[#e6f6ec] transition-all cursor-pointer">
+        <button type="button" data-filter="balcony" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#f0f8f3] text-[#0b2559] border border-[#b5ddc4] hover:bg-[#ddf2e4] transition-all cursor-pointer">
           Balcony Safety Nets
         </button>
-        <button type="button" data-filter="pigeon" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-white text-[#0b2559] border border-[#cfe6d8] hover:bg-[#e6f6ec] transition-all cursor-pointer">
+        <button type="button" data-filter="pigeon" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#f0f8f3] text-[#0b2559] border border-[#b5ddc4] hover:bg-[#ddf2e4] transition-all cursor-pointer">
           Pigeon Anti-Bird Nets
         </button>
-        <button type="button" data-filter="invisible" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-white text-[#0b2559] border border-[#cfe6d8] hover:bg-[#e6f6ec] transition-all cursor-pointer">
+        <button type="button" data-filter="invisible" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#f0f8f3] text-[#0b2559] border border-[#b5ddc4] hover:bg-[#ddf2e4] transition-all cursor-pointer">
           Invisible Grills (Grade 316)
         </button>
-        <button type="button" data-filter="children" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-white text-[#0b2559] border border-[#cfe6d8] hover:bg-[#e6f6ec] transition-all cursor-pointer">
+        <button type="button" data-filter="children" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#f0f8f3] text-[#0b2559] border border-[#b5ddc4] hover:bg-[#ddf2e4] transition-all cursor-pointer">
           Children & Pet Nets
         </button>
-        <button type="button" data-filter="cricket" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-white text-[#0b2559] border border-[#cfe6d8] hover:bg-[#e6f6ec] transition-all cursor-pointer">
+        <button type="button" data-filter="cricket" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#f0f8f3] text-[#0b2559] border border-[#b5ddc4] hover:bg-[#ddf2e4] transition-all cursor-pointer">
           Cricket & Turf Nets
         </button>
       </div>
@@ -118,7 +118,7 @@ const galleryItems = [
       <!-- Gallery Grid with Hover Effects -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="gallery-grid">
         {galleryItems.map((item) => (
-          <div class="gallery-item group relative rounded-3xl overflow-hidden bg-white border border-[#cfe6d8] shadow-sm hover:shadow-xl hover:shadow-blue-950/10 transition-all duration-300 hover:-translate-y-1.5 flex flex-col" data-cat={item.category}>
+          <div class="gallery-item group relative rounded-3xl overflow-hidden bg-[#f0f8f3] border border-[#b5ddc4] shadow-sm hover:shadow-xl hover:shadow-blue-950/10 transition-all duration-300 hover:-translate-y-1.5 flex flex-col" data-cat={item.category}>
             
             <!-- Image Frame -->
             <div class="relative h-64 overflow-hidden bg-[#e6f4ec]">
@@ -150,12 +150,12 @@ const galleryItems = [
             </div>
 
             <!-- Details Card -->
-            <div class="p-4 bg-white flex-grow flex flex-col justify-between">
-              <p class="text-xs text-[#2e4337] line-clamp-2 font-medium">
+            <div class="p-4 bg-[#f0f8f3] flex-grow flex flex-col justify-between">
+              <p class="text-xs text-[#1a3828] line-clamp-2 font-medium">
                 <strong class="text-[#0b2559]">Specs:</strong> {item.specs}
               </p>
 
-              <div class="mt-4 pt-3 border-t border-[#cfe6d8] flex items-center justify-between">
+              <div class="mt-4 pt-3 border-t border-[#b5ddc4] flex items-center justify-between">
                 <span class="text-[11px] font-bold text-emerald-800">✓ Quality Inspected</span>
                 <a 
                   href={`https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20saw%20your%20work%20at%20${encodeURIComponent(item.location)}%20(${encodeURIComponent(item.title)}).%20I%20want%20a%20similar%20installation%20for%20my%20balcony.`}
@@ -176,7 +176,7 @@ const galleryItems = [
   </section>
 
   <!-- Quotation Form on Gallery Page -->
-  <section class="py-16 bg-[#eaf5ee]/50" id="quote-section">
+  <section class="py-16 bg-[#e8f5ec]/50" id="quote-section">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <QuoteForm 
         formId="gallery-page-quote"
@@ -197,10 +197,10 @@ const galleryItems = [
 
       filterBtns.forEach(b => {
         b.classList.remove('bg-[#0b2559]', 'text-white', 'shadow-sm');
-        b.classList.add('bg-white', 'text-[#0b2559]');
+        b.classList.add('bg-[#f0f8f3]', 'text-[#0b2559]');
       });
       btn.classList.add('bg-[#0b2559]', 'text-white', 'shadow-sm');
-      btn.classList.remove('bg-white', 'text-[#0b2559]');
+      btn.classList.remove('bg-[#f0f8f3]', 'text-[#0b2559]');
 
       items.forEach(item => {
         const cat = item.getAttribute('data-cat');

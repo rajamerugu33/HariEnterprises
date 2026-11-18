@@ -2,12 +2,12 @@
 import { testimonialsData } from '../data/testimonials';
 ---
 
-<section class="py-16 bg-gradient-to-b from-[#f2f9f5] via-[#f8fcf9] to-[#f2f9f5] relative overflow-hidden" id="testimonials-section">
+<section class="py-16 bg-[#e8f5ec] relative overflow-hidden" id="testimonials-section">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     
     <!-- Header in Navy Blue -->
     <div class="text-center max-w-3xl mx-auto mb-12">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#e6f6ec] text-[#0b2559] mb-3 border border-[#cfe6d8]">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#ddf2e4] text-[#0b2559] mb-3 border border-[#b5ddc4]">
         <span>💬</span> Real Chennai Customer Reviews
       </div>
       <h2 class="text-3xl sm:text-4xl font-black text-[#0b2559] tracking-tight">
@@ -16,7 +16,7 @@ import { testimonialsData } from '../data/testimonials';
           Top Chennai Gated Communities
         </span>
       </h2>
-      <p class="text-[#2e4337] text-sm sm:text-base mt-2">
+      <p class="text-[#1a3828] text-sm sm:text-base mt-2">
         See what residents of Casagrand, Hiranandani, Appaswamy, and Prestige say about our quality, speed, and safety standards.
       </p>
     </div>
@@ -24,7 +24,7 @@ import { testimonialsData } from '../data/testimonials';
     <!-- Testimonials Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
       {testimonialsData.map((t) => (
-        <div class="p-7 rounded-3xl bg-white border border-[#cfe6d8] shadow-sm hover:shadow-xl hover:shadow-blue-950/10 transition-all duration-300 flex flex-col justify-between group">
+        <div class="p-7 rounded-3xl bg-[#f0f8f3] border border-[#b5ddc4] shadow-sm hover:shadow-xl hover:shadow-blue-950/10 transition-all duration-300 flex flex-col justify-between group">
           
           <div>
             <!-- Star Ratings & Verified Badge -->
@@ -45,28 +45,28 @@ import { testimonialsData } from '../data/testimonials';
             </div>
 
             <!-- Review Text in Dark Green / Slate -->
-            <p class="text-xs sm:text-sm text-[#2e4337] italic leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#1a3828] italic leading-relaxed">
               "{t.review}"
             </p>
 
             <!-- Service Tag -->
-            <div class="mt-4 inline-block px-2.5 py-1 rounded-lg bg-[#e6f6ec] text-[11px] font-bold text-[#0b2559] border border-[#cfe6d8]">
+            <div class="mt-4 inline-block px-2.5 py-1 rounded-lg bg-[#ddf2e4] text-[11px] font-bold text-[#0b2559] border border-[#b5ddc4]">
               Service: {t.service}
             </div>
           </div>
 
           <!-- Author Info -->
-          <div class="mt-6 pt-4 border-t border-[#cfe6d8] flex items-center gap-3">
+          <div class="mt-6 pt-4 border-t border-[#b5ddc4] flex items-center gap-3">
             <img 
               src={t.avatar} 
               alt={t.name} 
-              class="w-11 h-11 rounded-full object-cover ring-2 ring-[#cfe6d8]"
+              class="w-11 h-11 rounded-full object-cover ring-2 ring-[#b5ddc4]"
               loading="lazy"
             />
             <div>
               <h4 class="text-sm font-black text-[#0b2559]">{t.name}</h4>
               <p class="text-xs font-bold text-[#15803d]">{t.society}</p>
-              <p class="text-[11px] text-[#536b5d] font-medium">{t.locality} • {t.date}</p>
+              <p class="text-[11px] text-[#3a5948] font-medium">{t.locality} • {t.date}</p>
             </div>
           </div>
 
@@ -76,11 +76,11 @@ import { testimonialsData } from '../data/testimonials';
 
     <!-- Rating Summary Pill -->
     <div class="mt-10 text-center">
-      <div class="inline-flex flex-wrap items-center justify-center gap-3 px-6 py-3 rounded-2xl bg-white border border-[#cfe6d8] shadow-sm">
+      <div class="inline-flex flex-wrap items-center justify-center gap-3 px-6 py-3 rounded-2xl bg-[#f0f8f3] border border-[#b5ddc4] shadow-sm">
         <span class="text-sm font-bold text-[#0b2559]">
           Google Rating: <strong class="text-amber-600">4.9 / 5.0</strong> (2,850+ Customer Reviews in Chennai)
         </span>
-        <span class="text-[#cfe6d8]">|</span>
+        <span class="text-[#b5ddc4]">|</span>
         <a href="#quote-section" class="text-xs font-black text-[#1d4ed8] hover:underline">
           Book Free Site Inspection Today →
         </a>

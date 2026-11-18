@@ -1,88 +1,162 @@
 ---
 import { chennaiLocations } from '../data/locations';
+
+const filterCategories = [
+  { id: 'all', label: 'All Zones' },
+  { id: 'omr', label: 'OMR & IT' },
+  { id: 'ecr', label: 'ECR Coast' },
+  { id: 'south', label: 'South Chennai' },
+  { id: 'central', label: 'Central Chennai' },
+  { id: 'west', label: 'West Chennai' },
+  { id: 'gst', label: 'GST & Tambaram' },
+  { id: 'north', label: 'North Chennai' }
+];
 ---
 
-<section class="py-16 bg-[#f2f9f5] relative" id="chennai-localities-section">
+<section class="py-12 sm:py-16 bg-[#e8f5ec] relative" id="chennai-localities-section">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <!-- Section Header in Navy Blue -->
     <div class="text-center max-w-3xl mx-auto mb-10">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#e6f6ec] text-[#0b2559] mb-3 border border-[#cfe6d8]">
-        <span>📍</span> Chennai Coverage
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#ddf2e4] text-[#0b2559] mb-3 border border-[#b5ddc4]">
+        <span>📍</span> Chennai Wide Coverage
       </div>
       <h2 class="text-3xl sm:text-4xl font-black text-[#0b2559] tracking-tight">
-        Rapid Same-Day Service Across <br class="hidden sm:inline" />
-        <span class="text-[#1d4ed8]">
-          All 60+ Chennai Localities
-        </span>
+        Find Your Chennai Neighborhood
       </h2>
-      <p class="text-[#2e4337] text-sm sm:text-base mt-2">
-        Our mobile technician teams are stationed across key Chennai zones. Guaranteed arrival within 60 minutes with free sample nets and transparent measurement.
+      <p class="text-[#1a3828] text-sm sm:text-base mt-2 font-medium">
+        Select your zone or search your locality for free same-day doorstep measurement within 60 minutes.
       </p>
 
       <!-- Instant Locality Search Filter -->
-      <div class="mt-6 max-w-md mx-auto">
+      <div class="mt-6 max-w-lg mx-auto">
         <div class="relative">
           <input 
             type="text" 
             id="locality-search-input" 
-            placeholder="Type your area (e.g., OMR, Velachery, Porur)..."
-            class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border-2 border-[#cfe6d8] text-[#0b2559] placeholder-[#536b5d] text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#0b2559] transition-all shadow-sm"
+            placeholder="Search your area (e.g. Velachery, OMR, Anna Nagar, Porur)..."
+            class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-[#f0f8f3] border-2 border-[#b5ddc4] text-[#0b2559] placeholder-[#3a5948] text-sm font-bold focus:outline-none focus:border-[#0b2559] focus:ring-2 focus:ring-[#0b2559]/20 transition-all shadow-sm"
           />
           <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#0b2559]">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
+          <button 
+            type="button" 
+            id="locality-search-clear" 
+            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#3a5948] hover:text-[#0b2559] hidden cursor-pointer"
+            title="Clear Search"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
       </div>
+
+      <!-- Quick Zonal Category Tabs -->
+      <div class="flex items-center justify-center gap-1.5 sm:gap-2 mt-6 flex-wrap" id="zone-filter-tabs">
+        {filterCategories.map((cat, idx) => (
+          <button
+            type="button"
+            data-category={cat.id}
+            class={`zone-tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
+              idx === 0 
+                ? 'bg-[#0b2559] text-white border-[#0b2559] shadow-xs' 
+                : 'bg-[#f0f8f3] text-[#0b2559] border-[#b5ddc4] hover:bg-[#ddf2e4]'
+            }`}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Active Filter / Search Status -->
+    <div id="search-status-bar" class="hidden text-center mb-6">
+      <span class="text-xs font-bold text-[#0b2559] bg-[#ddf2e4] px-3.5 py-1.5 rounded-full border border-[#b5ddc4] inline-flex items-center gap-1.5">
+        <span id="search-results-count">0</span> zones found matching your search
+      </span>
     </div>
 
     <!-- Zones Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="zones-grid-container">
       {chennaiLocations.map((loc) => (
-        <div class="locality-zone-card p-7 rounded-3xl bg-white border border-[#cfe6d8] shadow-sm hover:shadow-xl hover:shadow-blue-950/10 hover:border-[#0b2559] transition-all duration-300 flex flex-col justify-between">
+        <div 
+          class="locality-zone-card p-6 sm:p-7 rounded-3xl bg-[#f0f8f3] border border-[#b5ddc4] shadow-sm hover:shadow-xl hover:shadow-blue-950/10 hover:border-[#0b2559] transition-all duration-300 flex flex-col justify-between"
+          data-category={loc.category}
+          data-areas={loc.popularAreas.join(', ').toLowerCase()}
+          data-zone={loc.zone.toLowerCase()}
+        >
           <div>
-            <div class="flex items-center gap-2 mb-3">
-              <span class="w-3 h-3 rounded-full bg-[#15803d]"></span>
-              <h3 class="text-lg font-black text-[#0b2559] zone-title">
-                {loc.zone}
-              </h3>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#15803d]"></span>
+                <h3 class="text-lg font-black text-[#0b2559] zone-title">
+                  {loc.zone}
+                </h3>
+              </div>
+              <span class="text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                {loc.popularAreas.length} Areas
+              </span>
             </div>
             
-            <p class="text-xs text-[#2e4337] mb-4 leading-relaxed font-medium">
+            <p class="text-xs sm:text-sm text-[#1a3828] mb-4 leading-relaxed font-medium">
               {loc.description}
             </p>
 
             <div class="text-[11px] font-black text-[#0b2559] uppercase tracking-wider mb-2">
-              Popular Service Areas:
+              Key Localities Covered:
             </div>
             
             <div class="flex flex-wrap gap-1.5 area-tags-container">
               {loc.popularAreas.map((area) => (
-                <span class="area-tag text-xs font-bold px-2.5 py-1 rounded-xl bg-[#f8fcf9] border border-[#cfe6d8] text-[#0b2559] hover:bg-[#e6f6ec] transition-colors">
+                <span class="area-tag text-xs font-bold px-2.5 py-1 rounded-xl bg-[#e4f3ea] border border-[#b5ddc4] text-[#0b2559] transition-colors">
                   {area}
                 </span>
               ))}
             </div>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-[#cfe6d8] flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-800 flex items-center gap-1">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-              Van Available Now
-            </span>
+          <div class="mt-6 pt-4 border-t border-[#b5ddc4] flex items-center justify-between gap-3">
             <a 
-              href={`https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20am%20looking%20for%20Safety%20Nets%20installation%20in%20${encodeURIComponent(loc.zone)}.%20Please%20schedule%20free%20inspection.`}
-              target="_blank"
+              href={`https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20need%20safety%20nets%20installed%20in%20${encodeURIComponent(loc.zone)}.%20Please%20schedule%20a%20free%20inspection.`}
+              target="_blank" 
               rel="noopener noreferrer"
-              class="text-xs font-black text-[#1d4ed8] hover:underline"
+              class="w-full btn-navy-blue text-white py-2.5 px-4 rounded-xl font-black text-xs flex items-center justify-center gap-2 shadow-xs transition-transform hover:scale-[1.02] active:scale-[0.98]"
             >
-              Book in {loc.zone.split(' - ')[0]} →
+              <span>Book Inspection in {loc.shortName}</span>
+              <span>→</span>
             </a>
           </div>
         </div>
       ))}
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="no-locality-found" class="hidden text-center py-12 px-4 rounded-3xl bg-[#f0f8f3] border border-[#b5ddc4] max-w-xl mx-auto shadow-sm mt-4">
+      <div class="text-3xl mb-2">📍</div>
+      <h4 class="text-lg font-black text-[#0b2559]">Area Not Listed?</h4>
+      <p class="text-xs sm:text-sm text-[#3a5948] mt-1 max-w-md mx-auto">
+        We serve <span class="font-bold text-[#0b2559]">every street and apartment across Chennai</span> without exception.
+      </p>
+      <div class="mt-4 flex items-center justify-center gap-3">
+        <a 
+          href="tel:+918220408240"
+          class="btn-navy-blue text-white text-xs font-black py-2.5 px-5 rounded-xl shadow-xs"
+        >
+          Call +91 82204 08240
+        </a>
+        <a 
+          href="https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20need%20safety%20nets%20installation%20in%20Chennai."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold py-2.5 px-5 rounded-xl transition-colors"
+        >
+          WhatsApp Us
+        </a>
+      </div>
     </div>
 
   </div>
@@ -90,20 +164,105 @@ import { chennaiLocations } from '../data/locations';
 
 <script>
   const searchInput = document.getElementById('locality-search-input') as HTMLInputElement | null;
+  const searchClear = document.getElementById('locality-search-clear');
   const cards = document.querySelectorAll('.locality-zone-card');
+  const tabButtons = document.querySelectorAll('.zone-tab-btn');
+  const statusBar = document.getElementById('search-status-bar');
+  const countSpan = document.getElementById('search-results-count');
+  const emptyState = document.getElementById('no-locality-found');
 
-  if (searchInput) {
-    searchInput.addEventListener('input', () => {
-      const query = searchInput.value.toLowerCase().trim();
+  let activeCategory = 'all';
 
-      cards.forEach((card) => {
-        const text = card.textContent?.toLowerCase() || '';
-        if (text.includes(query)) {
-          (card as HTMLElement).style.display = 'flex';
+  function applyFilters() {
+    const query = searchInput?.value.toLowerCase().trim() || '';
+    let visibleCount = 0;
+
+    // Toggle clear button
+    if (searchClear) {
+      if (query.length > 0) {
+        searchClear.classList.remove('hidden');
+      } else {
+        searchClear.classList.add('hidden');
+      }
+    }
+
+    cards.forEach((card) => {
+      const el = card as HTMLElement;
+      const cardCategory = el.getAttribute('data-category') || '';
+      const cardAreas = el.getAttribute('data-areas') || '';
+      const cardZone = el.getAttribute('data-zone') || '';
+
+      const matchesCategory = activeCategory === 'all' || cardCategory === activeCategory;
+      const matchesSearch = !query || cardAreas.includes(query) || cardZone.includes(query);
+
+      // Highlight matched locality tags
+      const areaTags = el.querySelectorAll('.area-tag');
+      areaTags.forEach((tag) => {
+        const tagText = tag.textContent?.toLowerCase() || '';
+        if (query && tagText.includes(query)) {
+          tag.classList.add('bg-[#15803d]', 'text-white', 'border-[#15803d]');
+          tag.classList.remove('bg-[#e4f3ea]', 'text-[#0b2559]');
         } else {
-          (card as HTMLElement).style.display = 'none';
+          tag.classList.remove('bg-[#15803d]', 'text-white', 'border-[#15803d]');
+          tag.classList.add('bg-[#e4f3ea]', 'text-[#0b2559]');
         }
       });
+
+      if (matchesCategory && matchesSearch) {
+        el.style.display = 'flex';
+        visibleCount++;
+      } else {
+        el.style.display = 'none';
+      }
     });
+
+    // Update status bar
+    if (statusBar && countSpan) {
+      if (query.length > 0) {
+        statusBar.classList.remove('hidden');
+        countSpan.textContent = visibleCount.toString();
+      } else {
+        statusBar.classList.add('hidden');
+      }
+    }
+
+    // Toggle empty state
+    if (emptyState) {
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
   }
+
+  // Search input handler
+  searchInput?.addEventListener('input', applyFilters);
+
+  // Clear search button handler
+  searchClear?.addEventListener('click', () => {
+    if (searchInput) {
+      searchInput.value = '';
+      applyFilters();
+      searchInput.focus();
+    }
+  });
+
+  // Tab category buttons handler
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const category = btn.getAttribute('data-category') || 'all';
+      activeCategory = category;
+
+      tabButtons.forEach((b) => {
+        b.classList.remove('bg-[#0b2559]', 'text-white', 'border-[#0b2559]', 'shadow-xs');
+        b.classList.add('bg-[#f0f8f3]', 'text-[#0b2559]', 'border-[#b5ddc4]');
+      });
+
+      btn.classList.add('bg-[#0b2559]', 'text-white', 'border-[#0b2559]', 'shadow-xs');
+      btn.classList.remove('bg-[#f0f8f3]', 'text-[#0b2559]', 'border-[#b5ddc4]');
+
+      applyFilters();
+    });
+  });
 </script>

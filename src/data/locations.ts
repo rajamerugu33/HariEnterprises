@@ -1,131 +1,39 @@
-export interface LocationZone {
-  zone: string;
-  popularAreas: string[];
-  description: string;
-  landmarks: string[];
+// 25-28 Prime Locations Near Velachery & South Chennai
+export interface PrimeLocation {
+  name: string;
+  responseMinutes: string;
+  landmark?: string;
 }
 
-export const chennaiLocations: LocationZone[] = [
-  {
-    zone: 'OMR - IT Corridor & South Coastal',
-    popularAreas: [
-      'Perungudi',
-      'Thoraipakkam',
-      'Sholinganallur',
-      'Navalur',
-      'Siruseri',
-      'Padur',
-      'Kelambakkam',
-      'Kandanchavadi',
-      'Karapakkam',
-      'Semmancheri'
-    ],
-    description: 'Same-day installation across major IT tech parks, Hiranandani Upscale, Olympia Opaline, Casagrand, and high-rise apartments along Rajiv Gandhi Salai (OMR).',
-    landmarks: ['TCS Siruseri', 'Ascendas Tech Park', 'Tidel Park', 'Hiranandani']
-  },
-  {
-    zone: 'ECR - Coastal Beach Road',
-    popularAreas: [
-      'Thiruvanmiyur',
-      'Kottivakkam',
-      'Palavakkam',
-      'Neelankarai',
-      'Injambakkam',
-      'Akkarai',
-      'Uthandi',
-      'Kanathur',
-      'Muttukadu'
-    ],
-    description: 'Marine-grade 316 invisible grills and corrosion-resistant HDPE safety nets for beach villas, sea-facing duplexes, and luxury residential projects along ECR.',
-    landmarks: ['Thiruvanmiyur Beach', 'Mayajaal', 'VGP Golden Beach', 'Prarthana Beach']
-  },
-  {
-    zone: 'South Chennai & Airport Corridor',
-    popularAreas: [
-      'Velachery',
-      'Madipakkam',
-      'Medavakkam',
-      'Guindy',
-      'Adyar',
-      'Besant Nagar',
-      'Mylapore',
-      'Alwarpet',
-      'RA Puram',
-      'Nanganallur',
-      'Keelkattalai',
-      'Kovilambakkam'
-    ],
-    description: 'Fast 60-minute site inspection across Velachery, Phoenix Marketcity surroundings, Adyar river belt, and classic residential neighborhoods.',
-    landmarks: ['Phoenix Marketcity', 'Guindy Race Course', 'Adyar Ananda Bhavan Hub', 'IIT Madras']
-  },
-  {
-    zone: 'Central Chennai & Commercial Hub',
-    popularAreas: [
-      'T. Nagar',
-      'Nungambakkam',
-      'Kodambakkam',
-      'Teynampet',
-      'Chetpet',
-      'Egmore',
-      'Kilpauk',
-      'Choolaimedu',
-      'Triplicane',
-      'Royapettah'
-    ],
-    description: 'High precision pigeon netting and balcony safety solutions for dense urban apartments, commercial high-rises, and heritage bungalows in Central Chennai.',
-    landmarks: ['Panagal Park', 'Express Avenue', 'Apollo Hospitals Greams Road', 'Loyola College']
-  },
-  {
-    zone: 'West Chennai & Porur Belt',
-    popularAreas: [
-      'Anna Nagar',
-      'Mogappair East & West',
-      'Nolambur',
-      'Ambattur',
-      'Porur',
-      'Iyyappanthangal',
-      'Ramapuram',
-      'Koyambedu',
-      'Vadapalani',
-      'Valasaravakkam',
-      'Poonamallee',
-      'Manapakkam'
-    ],
-    description: 'Pigeon protection and child balcony safety nets for premium gated communities, DLF IT SEZ employees, and residential towers in West Chennai.',
-    landmarks: ['Anna Nagar Tower', 'DLF Cybercity Porur', 'Vadapalani Murugan Temple', 'MIOT Hospital']
-  },
-  {
-    zone: 'GST Road & Tambaram Zone',
-    popularAreas: [
-      'Tambaram (East & West)',
-      'Chromepet',
-      'Pallavaram',
-      'Selaiyur',
-      'Hasthinapuram',
-      'Vandalur',
-      'Guduvanchery',
-      'Perungalathur',
-      'Urapakkam',
-      'Camp Road'
-    ],
-    description: 'Reliable safety netting and monkey protection nets for suburban residential layouts, university dorms, and townships along Grand Southern Trunk Road.',
-    landmarks: ['Tambaram Railway Station', 'MEPZ Special Economic Zone', 'Vandalur Zoo', 'SRM University']
-  },
-  {
-    zone: 'North Chennai & Industrial Hub',
-    popularAreas: [
-      'Kolathur',
-      'Madhavaram',
-      'Perambur',
-      'Villivakkam',
-      'Vyasarpadi',
-      'Tiruvottiyur',
-      'Tondiarpet',
-      'Royapuram'
-    ],
-    description: 'Duct area safety nets, pigeon nets, and industrial warehouse fall protection across North Chennai industrial belts and modern townships.',
-    landmarks: ['Perambur Loco Works', 'Madhavaram Milk Colony', 'Kolathur Lake', 'Retteri Junction']
-  }
+export const primeLocationsNearVelachery: PrimeLocation[] = [
+  { name: 'Velachery', responseMinutes: '30 Mins', landmark: 'Phoenix Marketcity / 100ft Road' },
+  { name: 'Madipakkam', responseMinutes: '30 Mins', landmark: 'Madipakkam Koot Road / Lake' },
+  { name: 'Medavakkam', responseMinutes: '35 Mins', landmark: 'Medavakkam Junction' },
+  { name: 'Pallikaranai', responseMinutes: '30 Mins', landmark: 'Marshland / Radial Road' },
+  { name: 'Adyar', responseMinutes: '35 Mins', landmark: 'Adyar Depot / Gandhi Nagar' },
+  { name: 'Besant Nagar', responseMinutes: '40 Mins', landmark: 'Elliot Beach / 6th Avenue' },
+  { name: 'Thiruvanmiyur', responseMinutes: '35 Mins', landmark: 'Tidel Park / Beach Road' },
+  { name: 'Guindy', responseMinutes: '35 Mins', landmark: 'Kathipara / Race Course' },
+  { name: 'Perungudi', responseMinutes: '30 Mins', landmark: 'OMR Toll Gate / SRP Tools' },
+  { name: 'Thoraipakkam', responseMinutes: '35 Mins', landmark: 'OMR 200ft Radial Road' },
+  { name: 'Sholinganallur', responseMinutes: '45 Mins', landmark: 'Sholinganallur Signal / Tech Hub' },
+  { name: 'Nanganallur', responseMinutes: '35 Mins', landmark: 'Anjaneyar Temple / SBI Colony' },
+  { name: 'Alandur', responseMinutes: '35 Mins', landmark: 'Asarkhana / Metro Station' },
+  { name: 'Keelkattalai', responseMinutes: '35 Mins', landmark: 'Keelkattalai Signal' },
+  { name: 'Kovilambakkam', responseMinutes: '35 Mins', landmark: '200ft Radial Road' },
+  { name: 'Kotturpuram', responseMinutes: '40 Mins', landmark: 'Anna Centenary Library' },
+  { name: 'Saidapet', responseMinutes: '40 Mins', landmark: 'Saidapet Court / Anna Salai' },
+  { name: 'Mylapore', responseMinutes: '45 Mins', landmark: 'Kapaleeshwarar Temple / Luz' },
+  { name: 'Alwarpet', responseMinutes: '45 Mins', landmark: 'TTK Road / Eldams Road' },
+  { name: 'RA Puram', responseMinutes: '45 Mins', landmark: 'Greenways Road / Chamiers Road' },
+  { name: 'T. Nagar', responseMinutes: '45 Mins', landmark: 'Panagal Park / Usman Road' },
+  { name: 'Kottivakkam', responseMinutes: '35 Mins', landmark: 'ECR Sea Breeze Enclave' },
+  { name: 'Palavakkam', responseMinutes: '40 Mins', landmark: 'ECR Beach Side' },
+  { name: 'Neelankarai', responseMinutes: '40 Mins', landmark: 'Casagrand / ECR Villas' },
+  { name: 'Karapakkam', responseMinutes: '40 Mins', landmark: 'TCS Karapakkam / OMR' },
+  { name: 'Chromepet', responseMinutes: '45 Mins', landmark: 'MIT Flyover / GST Road' },
+  { name: 'Pallavaram', responseMinutes: '45 Mins', landmark: 'Radial Road / GST' },
+  { name: 'Tambaram', responseMinutes: '50 Mins', landmark: 'East & West Tambaram' }
 ];
 
-export const allChennaiLocalities = chennaiLocations.flatMap(l => l.popularAreas).sort();
+export const allChennaiLocalities = primeLocationsNearVelachery.map(l => l.name).sort();

@@ -2,26 +2,26 @@
 
 @layer base {
   :root {
-    /* Peach Light Green Background (Clean, calming, matches logo green) */
-    --light-green-bg: #f2f9f5;
-    --light-green-soft: #f8fcf9;
-    --light-green-card: #ffffff;
-    --light-green-ribbon: #e5f4eb;
-    --border-green: #cfe6d8;
-    --border-green-hover: #abd4be;
+    /* Brighter, Decent, Clean Light Green Theme */
+    --light-green-bg: #e8f5ec;
+    --light-green-soft: #edf8f1;
+    --light-green-card: #f0f8f3;
+    --light-green-ribbon: #ddf2e4;
+    --border-green: #b5ddc4;
+    --border-green-hover: #91cca8;
 
     /* Navy Blue & Royal Blue Typography (From logo 'H') */
     --navy-heading: #0b2559;
     --navy-title: #0f3982;
     --navy-subheading: #1e3a8a;
     --navy-royal: #1d4ed8;
-    --text-body: #2e4337;
-    --text-muted: #536b5d;
+    --text-body: #1a3828;
+    --text-muted: #3a5948;
 
     /* Safety Net Emerald Green (From logo grid) */
     --accent-green: #15803d;
     --accent-green-light: #16a34a;
-    --accent-green-bg: #e6f6ec;
+    --accent-green-bg: #ddf2e4;
   }
 
   html {
@@ -117,17 +117,17 @@
   box-shadow: 0 10px 24px -4px rgba(11, 37, 89, 0.4);
 }
 
-/* Custom Scrollbar in Peach Light Green & Navy Blue */
+/* Custom Scrollbar in Bright Light Green & Navy Blue */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f2f9f5;
+  background: #e8f5ec;
 }
 ::-webkit-scrollbar-thumb {
-  background: #abd4be;
+  background: #a8dabf;
   border-radius: 9999px;
-  border: 2px solid #f2f9f5;
+  border: 2px solid #e8f5ec;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #0b2559;
