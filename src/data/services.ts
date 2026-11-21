@@ -32,7 +32,7 @@ export const servicesData: ServiceItem[] = [
     ],
     warranty: '5 - 10 Years Warranty',
     material: 'Garware Monofilament 0.8mm - 2.5mm HDPE',
-    image: '/images/balcony-safety-nets.jpg',
+    image: '/images/balcony-safety-nets.webp',
     specifications: [
       { label: 'Mesh Size', value: '25mm / 30mm square aperture' },
       { label: 'Tensile Strength', value: '250 kg load tested' },
@@ -62,7 +62,7 @@ export const servicesData: ServiceItem[] = [
     ],
     warranty: '5 Years Replacement Warranty',
     material: 'UV-Treated Garware High-Density Nylon',
-    image: '/images/pigeon-nets.jpg',
+    image: '/images/pigeon-nets.webp',
     specifications: [
       { label: 'Mesh Aperture', value: '25mm (Stops pigeons & small birds)' },
       { label: 'Mesh Color', value: 'Transparent Pearl / Soft White' },
@@ -92,7 +92,7 @@ export const servicesData: ServiceItem[] = [
     ],
     warranty: '10 Years Replacement Warranty',
     material: '316 Marine Stainless Steel (2.5mm / 3.0mm)',
-    image: '/images/invisible-grills.jpg',
+    image: '/images/invisible-grills.webp',
     specifications: [
       { label: 'Cable Diameter', value: '2.5mm / 3.0mm coated steel' },
       { label: 'Cable Gap', value: '2 inches (50mm) / 3 inches (75mm)' },
@@ -122,7 +122,7 @@ export const servicesData: ServiceItem[] = [
     ],
     warranty: '7 Years Warranty',
     material: 'Multi-strand Braided Virgin Polymer',
-    image: '/images/children-safety-nets.jpg',
+    image: '/images/children-safety-nets.webp',
     specifications: [
       { label: 'Tear Resistance', value: 'Exceeds 300 kg force' },
       { label: 'Border Rope', value: '12mm double-braided perimeter rope' },
@@ -150,7 +150,7 @@ export const servicesData: ServiceItem[] = [
     ],
     warranty: '5 Years Warranty',
     material: 'High-Density Polyethylene Twisted Filament',
-    image: '/images/cricket-practice-nets.jpg',
+    image: '/images/cricket-practice-nets.webp',
     specifications: [
       { label: 'Twine Thickness', value: '2.0mm / 2.5mm / 3.0mm' },
       { label: 'Mesh Pattern', value: 'Square 40mm / 45mm' },
@@ -178,7 +178,7 @@ export const servicesData: ServiceItem[] = [
     ],
     warranty: '5 - 8 Years Warranty',
     material: 'Garware Heavy Industrial Polyamide / HDPE',
-    image: '/images/duct-area-safety-nets.jpg',
+    image: '/images/duct-area-safety-nets.webp',
     specifications: [
       { label: 'Load Rating', value: 'Horizontal fall arrest up to 200 kg' },
       { label: 'Anchor System', value: 'Heavy Duty Expansion Anchor Bolts' },
@@ -206,7 +206,7 @@ export const servicesData: ServiceItem[] = [
     ],
     warranty: '3 - 5 Years Warranty',
     material: 'Grade 304 Stainless Steel & Heavy Duty Nylon Pulleys',
-    image: '/images/cloth-drying-hangers.png',
+    image: '/images/cloth-drying-hangers.webp',
     specifications: [
       { label: 'Pipe Material', value: 'Grade 304 Rust-Proof Stainless Steel' },
       { label: 'Configuration', value: '4 / 6 / 8 Individual Pulley Pipes' },
@@ -236,7 +236,7 @@ export const servicesData: ServiceItem[] = [
     ],
     warranty: '5 Years Warranty',
     material: 'Soft-touch Virgin Nylon Monofilament',
-    image: '/images/staircase-safety-nets.jpg',
+    image: '/images/staircase-safety-nets.webp',
     specifications: [
       { label: 'Impact Absorption', value: '180 kg tested' },
       { label: 'Finish', value: 'Sleek Transparent / Pearl White' },

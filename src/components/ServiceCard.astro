@@ -15,8 +15,11 @@ const { service } = Astro.props;
     <img 
       src={service.image} 
       alt={`${service.title} in Chennai - Hari Enterprises`}
-      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+      width="400"
+      height="224"
       loading="lazy"
+      decoding="async"
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
     />
     
     <!-- Navy Blue Gradient Overlay -->

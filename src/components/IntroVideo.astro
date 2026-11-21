@@ -1,7 +1,7 @@
 ---
 // Intro Video Component for Hari Enterprises
-// Full-screen, edge-to-edge intro video with zero overlays, automatically revealing homepage on completion
-// Seamlessly hides the bottom-right AI watermark with an intelligent adaptive blur patch
+// High-performance, edge-to-edge intro video with instant poster paint, skip button, and zero lag
+// Seamlessly hides bottom-right AI watermark with adaptive blur patch
 ---
 
 <div 
@@ -11,12 +11,42 @@
   role="dialog"
   aria-label="Hari Enterprises Intro"
 >
-  <!-- Full Screen Edge-to-Edge Video (Zero gaps, zero borders, fits entire screen) -->
+  <!-- Sleek Top Progress Bar -->
+  <div class="absolute top-0 inset-x-0 h-1 bg-white/20 z-30 pointer-events-none">
+    <div id="intro-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-[#15803d] w-0 transition-all duration-100 ease-linear"></div>
+  </div>
+
+  <!-- Prominent Mobile-Friendly Skip Button -->
+  <button 
+    id="intro-skip-btn" 
+    type="button" 
+    class="absolute top-4 right-4 sm:top-6 sm:right-6 z-30 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-black/65 hover:bg-[#0b2559] text-white text-xs sm:text-sm font-black border border-white/30 backdrop-blur-md shadow-lg cursor-pointer transition-all active:scale-95 flex items-center gap-1.5"
+    aria-label="Skip Introduction Video"
+  >
+    <span>Skip Intro</span>
+    <span class="text-emerald-400 font-bold">→</span>
+  </button>
+
+  <!-- Sound Toggle Pill -->
+  <button 
+    id="intro-sound-btn" 
+    type="button" 
+    class="absolute bottom-6 left-4 sm:bottom-8 sm:left-6 z-30 px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/85 text-white text-xs font-bold border border-white/25 backdrop-blur-md shadow-md cursor-pointer transition-all flex items-center gap-1.5"
+    aria-label="Toggle Intro Sound"
+  >
+    <span id="sound-icon">🔇</span>
+    <span id="sound-text">Tap for Sound</span>
+  </button>
+
+  <!-- Full Screen Edge-to-Edge Video with Instant-Load Poster -->
   <video 
     id="intro-main-video" 
     src="/videos/intro.mp4" 
+    poster="/images/intro-poster.webp"
     class="absolute inset-0 w-full h-full object-cover m-0 p-0 border-0 outline-none pointer-events-none"
     playsinline 
+    webkit-playsinline="true"
+    x5-video-player-type="h5"
     preload="auto"
     muted
     autoplay
@@ -34,12 +64,24 @@
 <script>
   (function () {
     const overlay = document.getElementById('intro-video-overlay');
-    const mainVideo = document.getElementById('intro-main-video');
+    const mainVideo = document.getElementById('intro-main-video') as HTMLVideoElement | null;
     const starPatch = document.getElementById('intro-star-patch');
+    const skipBtn = document.getElementById('intro-skip-btn');
+    const soundBtn = document.getElementById('intro-sound-btn');
+    const soundIcon = document.getElementById('sound-icon');
+    const soundText = document.getElementById('sound-text');
+    const progressBar = document.getElementById('intro-progress-bar');
 
     if (!overlay || !mainVideo) return;
 
+    const INTRO_SESSION_KEY = 'hari_intro_seen_v1';
     let isFinished = false;
+
+    // If user has already seen the intro during this browser session, skip immediately to homepage
+    if (sessionStorage.getItem(INTRO_SESSION_KEY) === 'true') {
+      overlay.style.display = 'none';
+      return;
+    }
 
     // Lock page scroll strictly while intro video plays
     document.body.style.overflow = 'hidden';
@@ -47,7 +89,7 @@
 
     // Pixel-perfect adaptive position calculation for any mobile/desktop viewport
     function positionStarPatch() {
-      if (!mainVideo || !starPatch) return;
+      if (!mainVideo || !starPatch || !overlay) return;
       const rect = overlay.getBoundingClientRect();
       const vw = mainVideo.videoWidth || 720;
       const vh = mainVideo.videoHeight || 1280;
@@ -84,6 +126,11 @@
       if (isFinished) return;
       isFinished = true;
 
+      // Mark as seen in this session
+      try {
+        sessionStorage.setItem(INTRO_SESSION_KEY, 'true');
+      } catch (e) {}
+
       // Smooth fade out
       overlay.classList.add('opacity-0', 'pointer-events-none');
 
@@ -97,48 +144,81 @@
           overlay.style.display = 'none';
         } catch (e) {}
         window.dispatchEvent(new CustomEvent('introVideoCompleted'));
-      }, 700);
+      }, 500);
     }
+
+    // Skip button click
+    skipBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      finishIntro();
+    });
+
+    // Sound button toggle
+    function toggleSound(e?: Event) {
+      if (e) e.stopPropagation();
+      if (!mainVideo) return;
+      if (mainVideo.muted) {
+        mainVideo.muted = false;
+        mainVideo.volume = 1.0;
+        if (soundIcon) soundIcon.textContent = '🔊';
+        if (soundText) soundText.textContent = 'Sound On';
+      } else {
+        mainVideo.muted = true;
+        if (soundIcon) soundIcon.textContent = '🔇';
+        if (soundText) soundText.textContent = 'Sound Muted';
+      }
+    }
+
+    soundBtn?.addEventListener('click', toggleSound);
+
+    // Tap anywhere on overlay to toggle sound
+    overlay.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement)?.closest('#intro-skip-btn')) return;
+      toggleSound();
+    });
 
     // Automatically transition to homepage when video ends
     mainVideo.addEventListener('ended', finishIntro);
 
-    // Track metadata loaded and time updates to maintain alignment
+    // Track metadata loaded and time updates to maintain alignment & progress
     mainVideo.addEventListener('loadedmetadata', positionStarPatch);
     mainVideo.addEventListener('timeupdate', () => {
-      // Re-check position occasionally in case of orientation changes
       positionStarPatch();
+      if (progressBar && mainVideo.duration) {
+        const pct = Math.min(100, (mainVideo.currentTime / mainVideo.duration) * 100);
+        progressBar.style.width = `${pct}%`;
+      }
     });
 
     window.addEventListener('resize', positionStarPatch);
     window.addEventListener('orientationchange', positionStarPatch);
 
-    // Tap anywhere on the overlay to unmute sound
-    overlay.addEventListener('click', () => {
-      if (mainVideo.muted) {
-        mainVideo.muted = false;
-        mainVideo.volume = 1.0;
-      }
-    });
-
-    // Keyboard support: Escape to skip if needed
+    // Keyboard support: Escape to skip
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         finishIntro();
       }
     });
 
+    // Safety timeout: If video stalls or fails to play within 3.5 seconds, reveal website
+    const safetyTimer = setTimeout(() => {
+      if (!isFinished && mainVideo.currentTime === 0) {
+        finishIntro();
+      }
+    }, 3500);
+
     // Start video playback immediately on page load
     const startPlayback = () => {
-      mainVideo.muted = true; // Required by all mobile & desktop browsers for autoplay
+      mainVideo.muted = true;
       const playPromise = mainVideo.play();
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
+            clearTimeout(safetyTimer);
             positionStarPatch();
           })
           .catch((err) => {
-            console.warn('Autoplay waiting for user touch:', err);
+            console.warn('Autoplay gesture required:', err);
             const playOnGesture = () => {
               mainVideo.play().catch(() => {});
               positionStarPatch();
@@ -158,18 +238,20 @@
       startPlayback();
     }
 
-    // Initial position trigger
     setTimeout(positionStarPatch, 100);
-    setTimeout(positionStarPatch, 500);
+    setTimeout(positionStarPatch, 400);
 
-    // Expose global replay function
-    window.replayHariIntro = function () {
+    // Expose global replay function (used by "Watch Intro Video" button)
+    (window as any).replayHariIntro = function () {
       isFinished = false;
       overlay.style.display = 'block';
       overlay.classList.remove('opacity-0', 'pointer-events-none');
       document.body.style.overflow = 'hidden';
       document.documentElement.style.overflow = 'hidden';
       mainVideo.currentTime = 0;
+      mainVideo.muted = false;
+      if (soundIcon) soundIcon.textContent = '🔊';
+      if (soundText) soundText.textContent = 'Sound On';
       mainVideo.play().catch(() => {});
       positionStarPatch();
     };

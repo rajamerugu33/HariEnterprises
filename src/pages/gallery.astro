@@ -8,7 +8,7 @@ const galleryItems = [
     location: "Casagrand Supremus, Thalambur, OMR",
     category: "balcony",
     categoryName: "Balcony Safety Nets",
-    image: "/images/balcony-safety-nets.jpg",
+    image: "/images/balcony-safety-nets.webp",
     specs: "Garware IS:5175 high tensile nylon with SS 316 anchors"
   },
   {
@@ -16,7 +16,7 @@ const galleryItems = [
     location: "Appaswamy Trellis, Vadapalani",
     category: "pigeon",
     categoryName: "Anti-Pigeon Nets",
-    image: "/images/pigeon-nets.jpg",
+    image: "/images/pigeon-nets.webp",
     specs: "25mm translucent square mesh, UV stabilized polymers"
   },
   {
@@ -24,7 +24,7 @@ const galleryItems = [
     location: "Hiranandani Upscale, Egattur, OMR",
     category: "invisible",
     categoryName: "Invisible Grills",
-    image: "/images/invisible-grills.jpg",
+    image: "/images/invisible-grills.webp",
     specs: "Grade 316 marine stainless steel cables with nano Teflon sleeve"
   },
   {
@@ -32,7 +32,7 @@ const galleryItems = [
     location: "Prestige Courtyards, Sholinganallur",
     category: "children",
     categoryName: "Children Safety Nets",
-    image: "/images/children-safety-nets.jpg",
+    image: "/images/children-safety-nets.webp",
     specs: "300kg tensile load certified double-braided netting"
   },
   {
@@ -40,7 +40,7 @@ const galleryItems = [
     location: "Radiance Blossom, Porur",
     category: "cricket",
     categoryName: "Box Cricket Nets",
-    image: "/images/cricket-practice-nets.jpg",
+    image: "/images/cricket-practice-nets.webp",
     specs: "Heavy twine tournament-grade weather-proof enclosure"
   },
   {
@@ -48,7 +48,7 @@ const galleryItems = [
     location: "Olympia Opaline, Navalur, OMR",
     category: "balcony",
     categoryName: "Duct Area Nets",
-    image: "/images/duct-area-safety-nets.jpg",
+    image: "/images/duct-area-safety-nets.webp",
     specs: "High-rise vertical plumbing shaft fall arrest system"
   },
   {
@@ -56,7 +56,7 @@ const galleryItems = [
     location: "Purva Swanlake, Kelambakkam",
     category: "balcony",
     categoryName: "Cloth Drying Hangers",
-    image: "/images/cloth-drying-hangers.png",
+    image: "/images/cloth-drying-hangers.webp",
     specs: "Grade 304 stainless steel ceiling pulley cloth hanger system"
   },
   {
@@ -64,7 +64,7 @@ const galleryItems = [
     location: "Prestige Silver Springs, ECR",
     category: "children",
     categoryName: "Staircase & Terrace Nets",
-    image: "/images/staircase-safety-nets.jpg",
+    image: "/images/staircase-safety-nets.webp",
     specs: "Architectural tensile netting securing duplex stairs and terraces"
   }
 ];
@@ -125,8 +125,11 @@ const galleryItems = [
               <img 
                 src={item.image} 
                 alt={`${item.title} - ${item.location}`}
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                width="600"
+                height="400"
                 loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
               />
               
               <!-- Navy Blue Gradient Overlay -->
