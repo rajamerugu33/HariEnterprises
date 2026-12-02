@@ -1,119 +1,150 @@
 ---
 // Intro Video Component for Hari Enterprises
-// High-performance, edge-to-edge intro video with instant poster paint, skip button, and zero lag
-// Seamlessly hides bottom-right AI watermark with adaptive blur patch
+// Clean, responsive, fast-loading entrance video with zero text/icons/controls and muted audio.
+// Plays on every homepage load/refresh and seamlessly conceals the bottom-right Gemini diamond logo.
 ---
 
-<div 
-  id="intro-video-overlay" 
-  class="fixed inset-0 z-[99999] w-full h-[100dvh] bg-black m-0 p-0 overflow-hidden select-none transition-opacity duration-700 ease-out"
-  aria-modal="true"
-  role="dialog"
-  aria-label="Hari Enterprises Intro"
+<div
+  id="intro-video-overlay"
+  class="fixed inset-0 z-[99999] w-full h-[100dvh] bg-black m-0 p-0 overflow-hidden select-none transition-opacity duration-500 ease-out"
+  aria-hidden="true"
 >
-  <!-- Sleek Top Progress Bar -->
-  <div class="absolute top-0 inset-x-0 h-1 bg-white/20 z-30 pointer-events-none">
-    <div id="intro-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-[#15803d] w-0 transition-all duration-100 ease-linear"></div>
-  </div>
+  <!-- Ambient blurred backdrop for landscape/desktop screens so vertical video fits cleanly with zero harsh bars -->
+  <img
+    src="/images/intro-poster.webp"
+    alt=""
+    width="478"
+    height="850"
+    decoding="async"
+    class="hidden sm:block absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-45 pointer-events-none select-none"
+    aria-hidden="true"
+  />
 
-  <!-- Prominent Mobile-Friendly Skip Button -->
-  <button 
-    id="intro-skip-btn" 
-    type="button" 
-    class="absolute top-4 right-4 sm:top-6 sm:right-6 z-30 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-black/65 hover:bg-[#0b2559] text-white text-xs sm:text-sm font-black border border-white/30 backdrop-blur-md shadow-lg cursor-pointer transition-all active:scale-95 flex items-center gap-1.5"
-    aria-label="Skip Introduction Video"
-  >
-    <span>Skip Intro</span>
-    <span class="text-emerald-400 font-bold">→</span>
-  </button>
-
-  <!-- Sound Toggle Pill -->
-  <button 
-    id="intro-sound-btn" 
-    type="button" 
-    class="absolute bottom-6 left-4 sm:bottom-8 sm:left-6 z-30 px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/85 text-white text-xs font-bold border border-white/25 backdrop-blur-md shadow-md cursor-pointer transition-all flex items-center gap-1.5"
-    aria-label="Toggle Intro Sound"
-  >
-    <span id="sound-icon">🔇</span>
-    <span id="sound-text">Tap for Sound</span>
-  </button>
-
-  <!-- Full Screen Edge-to-Edge Video with Instant-Load Poster -->
-  <video 
-    id="intro-main-video" 
-    src="/videos/intro.mp4" 
+  <!-- Clean Entrance Video: Zero text, zero icons, zero controls, strictly muted -->
+  <video
+    id="intro-main-video"
+    src="/videos/intro.mp4"
     poster="/images/intro-poster.webp"
-    class="absolute inset-0 w-full h-full object-cover m-0 p-0 border-0 outline-none pointer-events-none"
-    playsinline 
+    class="relative z-[1] w-full h-full object-cover m-0 p-0 border-0 outline-none pointer-events-none select-none"
+    playsinline
     webkit-playsinline="true"
     x5-video-player-type="h5"
     preload="auto"
     muted
     autoplay
+    disablepictureinpicture
+    controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"
   ></video>
 
-  <!-- Intelligent Adaptive Watermark Concealer (Conceals bottom-right star watermark seamlessly) -->
-  <div 
-    id="intro-star-patch" 
-    class="absolute pointer-events-none rounded-full z-10 transition-opacity duration-300"
-    style="backdrop-filter: blur(16px) brightness(0.92); -webkit-backdrop-filter: blur(16px) brightness(0.92); background: radial-gradient(circle, rgba(190, 175, 152, 0.6) 0%, rgba(190, 175, 152, 0.25) 55%, transparent 100%);"
+  <!-- Real-Time Neighbor-Blending Concealer Canvas (Seamlessly hides bottom-right Gemini diamond logo) -->
+  <canvas
+    id="intro-star-patch"
+    width="64"
+    height="64"
+    class="absolute pointer-events-none z-[2] rounded-full"
     aria-hidden="true"
-  ></div>
+  ></canvas>
 </div>
+
+<style>
+  /* Suppress any browser-injected media control overlays on all mobile/desktop engines */
+  #intro-main-video::-webkit-media-controls,
+  #intro-main-video::-webkit-media-controls-enclosure,
+  #intro-main-video::-webkit-media-controls-panel,
+  #intro-main-video::-webkit-media-controls-start-playback-button,
+  #intro-main-video::-webkit-media-controls-play-button,
+  #intro-main-video::-webkit-media-controls-overlay-play-button {
+    display: none !important;
+    -webkit-appearance: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+</style>
 
 <script>
   (function () {
     const overlay = document.getElementById('intro-video-overlay');
     const mainVideo = document.getElementById('intro-main-video') as HTMLVideoElement | null;
-    const starPatch = document.getElementById('intro-star-patch');
-    const skipBtn = document.getElementById('intro-skip-btn');
-    const soundBtn = document.getElementById('intro-sound-btn');
-    const soundIcon = document.getElementById('sound-icon');
-    const soundText = document.getElementById('sound-text');
-    const progressBar = document.getElementById('intro-progress-bar');
+    const starPatch = document.getElementById('intro-star-patch') as HTMLCanvasElement | null;
 
     if (!overlay || !mainVideo) return;
 
-    const INTRO_SESSION_KEY = 'hari_intro_seen_v1';
-    let isFinished = false;
+    const patchCtx = starPatch ? starPatch.getContext('2d') : null;
+    const workCanvas = document.createElement('canvas');
+    workCanvas.width = 64;
+    workCanvas.height = 64;
+    const workCtx = workCanvas.getContext('2d');
 
-    // If user has already seen the intro during this browser session, skip immediately to homepage
-    if (sessionStorage.getItem(INTRO_SESSION_KEY) === 'true') {
-      overlay.style.display = 'none';
-      return;
+    const blurCanvas = document.createElement('canvas');
+    blurCanvas.width = 12;
+    blurCanvas.height = 12;
+    const blurCtx = blurCanvas.getContext('2d');
+
+    let isFinished = false;
+    let rafId: number | null = null;
+    let safetyTimer: ReturnType<typeof setTimeout> | null = null;
+
+    // Enforce muted audio at all times
+    function enforceMute() {
+      if (!mainVideo) return;
+      if (!mainVideo.muted) mainVideo.muted = true;
+      if (mainVideo.volume !== 0) mainVideo.volume = 0;
     }
 
-    // Lock page scroll strictly while intro video plays
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
+    enforceMute();
+    mainVideo.addEventListener('volumechange', enforceMute);
 
-    // Pixel-perfect adaptive position calculation for any mobile/desktop viewport
+    function lockScroll() {
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+    }
+
+    function unlockScroll() {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    }
+
+    lockScroll();
+
+    // Update responsive fit mode & exact pixel alignment for the bottom-right diamond concealer
     function positionStarPatch() {
       if (!mainVideo || !starPatch || !overlay) return;
       const rect = overlay.getBoundingClientRect();
-      const vw = mainVideo.videoWidth || 720;
-      const vh = mainVideo.videoHeight || 1280;
+      const vw = mainVideo.videoWidth || 478;
+      const vh = mainVideo.videoHeight || 850;
       const cw = rect.width;
       const ch = rect.height;
 
       if (cw === 0 || ch === 0) return;
 
-      // In object-cover mode, calculate exact scale and offsets
-      const scale = Math.max(cw / vw, ch / vh);
+      // Use edge-to-edge cover on portrait screens, uncropped full-height contain on landscape screens
+      const isLandscape = cw > ch;
+      if (isLandscape) {
+        mainVideo.classList.remove('object-cover');
+        mainVideo.classList.add('object-contain');
+      } else {
+        mainVideo.classList.remove('object-contain');
+        mainVideo.classList.add('object-cover');
+      }
+
+      const scale = isLandscape
+        ? Math.min(cw / vw, ch / vh)
+        : Math.max(cw / vw, ch / vh);
+
       const renderedWidth = vw * scale;
       const renderedHeight = vh * scale;
       const offsetX = (cw - renderedWidth) / 2;
       const offsetY = (ch - renderedHeight) / 2;
 
-      // Exact pixel coordinates of watermark in 720x1280 video (cx=605, cy=1160)
-      const starVideoX = (605 / 720) * vw;
-      const starVideoY = (1160 / 1280) * vh;
+      // Exact center of Gemini diamond watermark in 478x850 video: cx=398, cy=770
+      const starVideoX = (398 / 478) * vw;
+      const starVideoY = (770 / 850) * vh;
 
       const screenX = offsetX + starVideoX * scale;
       const screenY = offsetY + starVideoY * scale;
 
-      // Dynamic patch dimension adapting to scale
-      const patchSize = Math.max(48, Math.round(64 * scale));
+      // Patch radius r=26 in 478x850 -> diameter 52px in video space
+      const patchSize = Math.max(36, Math.round((52 / 478) * vw * scale));
 
       starPatch.style.width = `${patchSize}px`;
       starPatch.style.height = `${patchSize}px`;
@@ -121,22 +152,75 @@
       starPatch.style.top = `${Math.round(screenY - patchSize / 2)}px`;
     }
 
-    // Finish intro video, reveal homepage, restore page scroll
+    // Live 60fps neighbor-pixel blending to seamlessly conceal the diamond logo on every frame
+    function renderPatchFrame() {
+      if (isFinished || !mainVideo || !patchCtx || !workCtx || !blurCtx || !starPatch) return;
+
+      if (mainVideo.readyState >= 2) {
+        try {
+          const vw = mainVideo.videoWidth || 478;
+          const vh = mainVideo.videoHeight || 850;
+          const cx = (398 / 478) * vw;
+          const cy = (770 / 850) * vh;
+          const r = (26 / 478) * vw;
+
+          // Sample 4 clean strips immediately outside the diamond bounds
+          workCtx.globalAlpha = 1.0;
+          workCtx.drawImage(mainVideo, Math.max(0, cx - 2 * r), Math.max(0, cy - r), r, 2 * r, 0, 0, 64, 64);
+
+          workCtx.globalAlpha = 0.5;
+          workCtx.drawImage(mainVideo, Math.min(vw - r, cx + r), Math.max(0, cy - r), r, 2 * r, 0, 0, 64, 64);
+
+          workCtx.globalAlpha = 0.333;
+          workCtx.drawImage(mainVideo, Math.max(0, cx - r), Math.max(0, cy - 2 * r), 2 * r, r, 0, 0, 64, 64);
+
+          workCtx.globalAlpha = 0.25;
+          workCtx.drawImage(mainVideo, Math.max(0, cx - r), Math.min(vh - r, cy + r), 2 * r, r, 0, 0, 64, 64);
+
+          // Downscale-upscale smooth blur across all browsers (including iOS Safari)
+          blurCtx.clearRect(0, 0, 12, 12);
+          blurCtx.imageSmoothingEnabled = true;
+          blurCtx.drawImage(workCanvas, 0, 0, 12, 12);
+
+          patchCtx.clearRect(0, 0, 64, 64);
+          patchCtx.globalCompositeOperation = 'source-over';
+          patchCtx.imageSmoothingEnabled = true;
+          patchCtx.drawImage(blurCanvas, 0, 0, 64, 64);
+
+          // Soft radial feather mask for invisible edge blending
+          patchCtx.globalCompositeOperation = 'destination-in';
+          const grad = patchCtx.createRadialGradient(32, 32, 10, 32, 32, 32);
+          grad.addColorStop(0, 'rgba(0,0,0,1)');
+          grad.addColorStop(0.55, 'rgba(0,0,0,0.95)');
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          patchCtx.fillStyle = grad;
+          patchCtx.fillRect(0, 0, 64, 64);
+        } catch (e) {
+          // Fail silently without throwing console errors
+        }
+      }
+
+      rafId = requestAnimationFrame(renderPatchFrame);
+    }
+
+    function stopPatchLoop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
     function finishIntro() {
       if (isFinished) return;
       isFinished = true;
+      if (safetyTimer) {
+        clearTimeout(safetyTimer);
+        safetyTimer = null;
+      }
 
-      // Mark as seen in this session
-      try {
-        sessionStorage.setItem(INTRO_SESSION_KEY, 'true');
-      } catch (e) {}
-
-      // Smooth fade out
+      stopPatchLoop();
       overlay.classList.add('opacity-0', 'pointer-events-none');
-
-      // Restore site page scrolling immediately
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
+      unlockScroll();
 
       setTimeout(() => {
         try {
@@ -147,90 +231,64 @@
       }, 500);
     }
 
-    // Skip button click
-    skipBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      finishIntro();
+    mainVideo.addEventListener('ended', finishIntro);
+    mainVideo.addEventListener('error', finishIntro);
+    mainVideo.addEventListener('loadedmetadata', () => {
+      positionStarPatch();
+      renderPatchFrame();
+    });
+    mainVideo.addEventListener('loadeddata', renderPatchFrame);
+
+    window.addEventListener('resize', positionStarPatch, { passive: true });
+    window.addEventListener('orientationchange', positionStarPatch, { passive: true });
+
+    // Keyboard Escape support
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !isFinished) {
+        finishIntro();
+      }
     });
 
-    // Sound button toggle
-    function toggleSound(e?: Event) {
-      if (e) e.stopPropagation();
+    function startPlayback() {
       if (!mainVideo) return;
-      if (mainVideo.muted) {
-        mainVideo.muted = false;
-        mainVideo.volume = 1.0;
-        if (soundIcon) soundIcon.textContent = '🔊';
-        if (soundText) soundText.textContent = 'Sound On';
-      } else {
-        mainVideo.muted = true;
-        if (soundIcon) soundIcon.textContent = '🔇';
-        if (soundText) soundText.textContent = 'Sound Muted';
+      isFinished = false;
+      enforceMute();
+      positionStarPatch();
+      stopPatchLoop();
+      renderPatchFrame();
+
+      if (safetyTimer) clearTimeout(safetyTimer);
+      safetyTimer = setTimeout(() => {
+        if (!isFinished && mainVideo.currentTime === 0) {
+          finishIntro();
+        }
+      }, 4500);
+
+      try {
+        const playPromise = mainVideo.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              if (safetyTimer) {
+                clearTimeout(safetyTimer);
+                safetyTimer = null;
+              }
+              positionStarPatch();
+            })
+            .catch(() => {
+              const playOnGesture = () => {
+                enforceMute();
+                mainVideo.play().catch(() => {});
+                positionStarPatch();
+              };
+              window.addEventListener('touchstart', playOnGesture, { once: true, passive: true });
+              window.addEventListener('click', playOnGesture, { once: true });
+            });
+        }
+      } catch (e) {
+        finishIntro();
       }
     }
-
-    soundBtn?.addEventListener('click', toggleSound);
-
-    // Tap anywhere on overlay to toggle sound
-    overlay.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement)?.closest('#intro-skip-btn')) return;
-      toggleSound();
-    });
-
-    // Automatically transition to homepage when video ends
-    mainVideo.addEventListener('ended', finishIntro);
-
-    // Track metadata loaded and time updates to maintain alignment & progress
-    mainVideo.addEventListener('loadedmetadata', positionStarPatch);
-    mainVideo.addEventListener('timeupdate', () => {
-      positionStarPatch();
-      if (progressBar && mainVideo.duration) {
-        const pct = Math.min(100, (mainVideo.currentTime / mainVideo.duration) * 100);
-        progressBar.style.width = `${pct}%`;
-      }
-    });
-
-    window.addEventListener('resize', positionStarPatch);
-    window.addEventListener('orientationchange', positionStarPatch);
-
-    // Keyboard support: Escape to skip
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        finishIntro();
-      }
-    });
-
-    // Safety timeout: If video stalls or fails to play within 3.5 seconds, reveal website
-    const safetyTimer = setTimeout(() => {
-      if (!isFinished && mainVideo.currentTime === 0) {
-        finishIntro();
-      }
-    }, 3500);
-
-    // Start video playback immediately on page load
-    const startPlayback = () => {
-      mainVideo.muted = true;
-      const playPromise = mainVideo.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            clearTimeout(safetyTimer);
-            positionStarPatch();
-          })
-          .catch((err) => {
-            console.warn('Autoplay gesture required:', err);
-            const playOnGesture = () => {
-              mainVideo.play().catch(() => {});
-              positionStarPatch();
-              window.removeEventListener('touchstart', playOnGesture);
-              window.removeEventListener('click', playOnGesture);
-            };
-            window.addEventListener('touchstart', playOnGesture, { once: true });
-            window.addEventListener('click', playOnGesture, { once: true });
-          });
-      }
-      positionStarPatch();
-    };
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', startPlayback);
@@ -238,22 +296,25 @@
       startPlayback();
     }
 
-    setTimeout(positionStarPatch, 100);
-    setTimeout(positionStarPatch, 400);
+    // Replay cleanly on browser back/forward bfcache restoration to homepage
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        (window as any).replayHariIntro?.();
+      }
+    });
 
-    // Expose global replay function (used by "Watch Intro Video" button)
+    setTimeout(positionStarPatch, 80);
+    setTimeout(positionStarPatch, 300);
+
+    // Global replay helper (strictly muted, zero overlays)
     (window as any).replayHariIntro = function () {
       isFinished = false;
       overlay.style.display = 'block';
       overlay.classList.remove('opacity-0', 'pointer-events-none');
-      document.body.style.overflow = 'hidden';
-      document.documentElement.style.overflow = 'hidden';
+      lockScroll();
+      enforceMute();
       mainVideo.currentTime = 0;
-      mainVideo.muted = false;
-      if (soundIcon) soundIcon.textContent = '🔊';
-      if (soundText) soundText.textContent = 'Sound On';
-      mainVideo.play().catch(() => {});
-      positionStarPatch();
+      startPlayback();
     };
   })();
 </script>
