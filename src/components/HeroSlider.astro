@@ -43,7 +43,7 @@ const slides = [
 ];
 ---
 
-<div class="relative w-full overflow-hidden bg-slate-950 select-none" id="hero-slider-root">
+<div class="relative w-full overflow-hidden bg-[#0b2559] select-none" id="hero-slider-root">
   <!-- Slides Container -->
   <div class="relative h-[560px] sm:h-[620px] lg:h-[700px] w-full">
     {slides.map((slide, index) => (
@@ -57,38 +57,38 @@ const slides = [
           style={`background-image: url('${slide.bgImage}');`}
         ></div>
 
-        <!-- Peach Pink Vibrant Atmospheric Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/80 to-transparent"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
-        <div class="absolute inset-0 bg-radial from-pink-500/20 via-transparent to-transparent pointer-events-none"></div>
+        <!-- Navy Blue & Emerald Atmospheric Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#09204d]/90 via-[#0b2559]/75 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#09204d] via-transparent to-transparent"></div>
+        <div class="absolute inset-0 bg-radial from-emerald-500/15 via-transparent to-transparent pointer-events-none"></div>
 
         <!-- Content Overlay -->
         <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
           <div class="max-w-2xl lg:max-w-3xl space-y-4 sm:space-y-6">
             
             <!-- Tag Badge -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/20 backdrop-blur-md border border-pink-400/40 text-[#ff7b98] text-xs sm:text-sm font-black tracking-widest uppercase">
-              <span class="w-2 h-2 rounded-full bg-[#ff537a] animate-ping"></span>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-black tracking-widest uppercase">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
               {slide.tag}
             </div>
 
             <!-- Slide Title -->
             <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15]">
               {slide.title.split(" ").slice(0, -2).join(" ")}{" "}
-              <span class="bg-gradient-to-r from-[#ff537a] via-[#ff7f66] to-[#ffafc0] bg-clip-text text-transparent">
+              <span class="bg-gradient-to-r from-emerald-300 via-emerald-400 to-green-300 bg-clip-text text-transparent">
                 {slide.title.split(" ").slice(-2).join(" ")}
               </span>
             </h1>
 
             <!-- Subtitle -->
-            <p class="text-base sm:text-xl text-slate-200 font-normal leading-relaxed max-w-xl">
+            <p class="text-base sm:text-xl text-blue-100 font-normal leading-relaxed max-w-xl">
               {slide.subtitle}
             </p>
 
             <!-- Highlights Checklist -->
             <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
               <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15">
-                <svg class="w-4 h-4 text-[#ff537a]" fill="currentColor" viewBox="0 0 20 20">
+                <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                 </svg>
                 {slide.highlight}
@@ -105,7 +105,7 @@ const slides = [
             <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
               <a 
                 href={slide.ctaLink} 
-                class="btn-peach-shimmer text-white px-7 py-4 rounded-2xl font-bold text-sm sm:text-base tracking-wide shadow-xl shadow-pink-500/30 flex items-center gap-2 hover:scale-105 active:scale-95 transition-all"
+                class="btn-safety-green text-white px-7 py-4 rounded-2xl font-bold text-sm sm:text-base tracking-wide shadow-xl shadow-emerald-600/30 flex items-center gap-2 hover:scale-105 active:scale-95 transition-all"
               >
                 <span>{slide.ctaText}</span>
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -115,9 +115,9 @@ const slides = [
 
               <a 
                 href="tel:+918220408240" 
-                class="px-6 py-4 rounded-2xl font-bold text-sm sm:text-base text-white bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 flex items-center gap-2 transition-all hover:border-pink-300"
+                class="px-6 py-4 rounded-2xl font-bold text-sm sm:text-base text-white bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 flex items-center gap-2 transition-all hover:border-emerald-300"
               >
-                <svg class="w-5 h-5 text-pink-400" fill="currentColor" viewBox="0 0 20 20">
+                <svg class="w-5 h-5 text-emerald-300" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z"/>
                 </svg>
                 <span>Call +91 82204 08240</span>
@@ -135,7 +135,7 @@ const slides = [
     <div class="flex flex-col gap-2 pointer-events-auto">
       <button 
         id="slider-prev-btn" 
-        class="w-11 h-11 rounded-2xl bg-white/20 hover:bg-[#ff537a] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
+        class="w-11 h-11 rounded-2xl bg-white/20 hover:bg-[#16a34a] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
         aria-label="Previous Slide"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -145,7 +145,7 @@ const slides = [
 
       <button 
         id="slider-next-btn" 
-        class="w-11 h-11 rounded-2xl bg-white/20 hover:bg-[#ff537a] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
+        class="w-11 h-11 rounded-2xl bg-white/20 hover:bg-[#16a34a] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
         aria-label="Next Slide"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -159,7 +159,7 @@ const slides = [
   <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
     {slides.map((_, i) => (
       <button 
-        class={`slider-dot h-2.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-8 bg-[#ff537a]' : 'w-2.5 bg-white/40 hover:bg-white/80'}`}
+        class={`slider-dot h-2.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-8 bg-[#16a34a]' : 'w-2.5 bg-white/40 hover:bg-white/80'}`}
         data-index={i}
         aria-label={`Go to slide ${i + 1}`}
       ></button>
@@ -167,31 +167,31 @@ const slides = [
   </div>
 
   <!-- Bottom Fast Stats Bar -->
-  <div class="relative z-20 bg-gradient-to-r from-slate-900 via-purple-950/40 to-slate-900 border-t border-pink-500/20 py-4 px-4">
+  <div class="relative z-20 bg-gradient-to-r from-[#09204d] via-[#0b2559] to-[#09204d] border-t border-emerald-400/25 py-4 px-4">
     <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
       <div class="p-2">
-        <div class="text-2xl sm:text-3xl font-black bg-gradient-to-r from-[#ff537a] to-[#ff7f66] bg-clip-text text-transparent">
+        <div class="text-2xl sm:text-3xl font-black text-emerald-300">
           25,000+
         </div>
-        <div class="text-xs font-medium text-slate-300 mt-0.5">Chennai Homes Protected</div>
+        <div class="text-xs font-medium text-blue-100 mt-0.5">Chennai Homes Protected</div>
       </div>
       <div class="p-2">
         <div class="text-2xl sm:text-3xl font-black text-white">
           12+ Years
         </div>
-        <div class="text-xs font-medium text-slate-300 mt-0.5">Chennai Safety Experience</div>
+        <div class="text-xs font-medium text-blue-100 mt-0.5">Chennai Safety Experience</div>
       </div>
       <div class="p-2">
-        <div class="text-2xl sm:text-3xl font-black text-[#ffafc0]">
+        <div class="text-2xl sm:text-3xl font-black text-emerald-300">
           10-Yr Warranty
         </div>
-        <div class="text-xs font-medium text-slate-300 mt-0.5">Garware & Grade 316</div>
+        <div class="text-xs font-medium text-blue-100 mt-0.5">Garware & Grade 316</div>
       </div>
       <div class="p-2">
         <div class="text-2xl sm:text-3xl font-black text-emerald-400">
           60 Mins
         </div>
-        <div class="text-xs font-medium text-slate-300 mt-0.5">Fast Chennai Site Visit</div>
+        <div class="text-xs font-medium text-blue-100 mt-0.5">Fast Chennai Site Visit</div>
       </div>
     </div>
   </div>
@@ -223,9 +223,9 @@ const slides = [
     dots.forEach((dot, i) => {
       if (i === currentSlide) {
         dot.classList.remove('w-2.5', 'bg-white/40');
-        dot.classList.add('w-8', 'bg-[#ff537a]');
+        dot.classList.add('w-8', 'bg-[#16a34a]');
       } else {
-        dot.classList.remove('w-8', 'bg-[#ff537a]');
+        dot.classList.remove('w-8', 'bg-[#16a34a]');
         dot.classList.add('w-2.5', 'bg-white/40');
       }
     });

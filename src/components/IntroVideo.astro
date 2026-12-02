@@ -314,6 +314,7 @@
       lockScroll();
       enforceMute();
       mainVideo.currentTime = 0;
+      window.dispatchEvent(new CustomEvent('introVideoStarted'));
       startPlayback();
     };
   })();

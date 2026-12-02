@@ -19,10 +19,10 @@ const {
 } = Astro.props;
 ---
 
-<div class={`relative rounded-3xl overflow-hidden ${compact ? 'p-6 bg-[#f0f8f3] border border-[#b5ddc4]' : 'p-6 sm:p-10 bg-[#f0f8f3] border-2 border-[#b5ddc4] shadow-xl shadow-green-950/5'}`} id={`container-${formId}`}>
-  <!-- Decorative Light Green Ambient Orbs -->
-  <div class="absolute -top-16 -right-16 w-48 h-48 bg-[#ddf2e4]/70 rounded-full blur-3xl pointer-events-none"></div>
-  <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-[#cdecd6]/50 rounded-full blur-3xl pointer-events-none"></div>
+<div class={`relative rounded-3xl overflow-hidden ${compact ? 'p-6 bg-[#f8fefb] border border-[#a9dfc0]' : 'p-6 sm:p-10 bg-[#f8fefb] border-2 border-[#a9dfc0] shadow-xl shadow-green-950/5 hover:border-[#0b2559]/60 transition-colors duration-300'}`} id={`container-${formId}`}>
+  <!-- Decorative Bright Green Ambient Orbs -->
+  <div class="absolute -top-16 -right-16 w-48 h-48 bg-[#d8f4e2]/80 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-[#c5ecd4]/60 rounded-full blur-3xl pointer-events-none"></div>
 
   <!-- Header in Navy Blue -->
   <div class="relative z-10 mb-6">
@@ -33,7 +33,7 @@ const {
     <h3 class="text-xl sm:text-2xl font-black text-[#0b2559] tracking-tight">
       {title}
     </h3>
-    <p class="text-xs sm:text-sm text-[#1a3828] mt-1 font-medium">
+    <p class="text-xs sm:text-sm text-[#163526] mt-1 font-medium">
       {subtitle}
     </p>
   </div>
@@ -51,7 +51,7 @@ const {
           name="service" 
           id={`${formId}-service`} 
           required 
-          class="w-full px-4 py-3 rounded-2xl bg-[#e2f3e8] border border-[#a8dabf] text-[#0b2559] text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-[#edf8f1] transition-all shadow-xs appearance-none cursor-pointer"
+          class="w-full px-4 py-3 rounded-2xl bg-white border border-[#a9dfc0] hover:border-[#0b2559]/60 text-[#0b2559] text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-white transition-all shadow-xs appearance-none cursor-pointer"
         >
           {servicesData.map((s) => (
             <option value={s.title} selected={s.slug === defaultService}>
@@ -79,7 +79,7 @@ const {
           id={`${formId}-name`} 
           placeholder="e.g. Senthil Kumar" 
           required 
-          class="w-full px-4 py-3 rounded-2xl bg-[#e2f3e8] border border-[#a8dabf] text-[#0b2559] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-[#edf8f1] transition-all shadow-xs placeholder-[#3a5948]/70"
+          class="w-full px-4 py-3 rounded-2xl bg-white border border-[#a9dfc0] hover:border-[#0b2559]/60 text-[#0b2559] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-white transition-all shadow-xs placeholder-[#325846]/70"
         />
       </div>
 
@@ -99,7 +99,7 @@ const {
             pattern="[0-9]{10}"
             maxlength="10"
             required 
-            class="w-full pl-12 pr-4 py-3 rounded-2xl bg-[#e2f3e8] border border-[#a8dabf] text-[#0b2559] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-[#edf8f1] transition-all shadow-xs placeholder-[#3a5948]/70"
+            class="w-full pl-12 pr-4 py-3 rounded-2xl bg-white border border-[#a9dfc0] hover:border-[#0b2559]/60 text-[#0b2559] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-white transition-all shadow-xs placeholder-[#325846]/70"
           />
         </div>
       </div>
@@ -118,7 +118,7 @@ const {
           list={`${formId}-localities-list`}
           placeholder="e.g. Velachery, Madipakkam, OMR, Adyar" 
           required 
-          class="w-full px-4 py-3 rounded-2xl bg-[#e2f3e8] border border-[#a8dabf] text-[#0b2559] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-[#edf8f1] transition-all shadow-xs placeholder-[#3a5948]/70"
+          class="w-full px-4 py-3 rounded-2xl bg-white border border-[#a9dfc0] hover:border-[#0b2559]/60 text-[#0b2559] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-white transition-all shadow-xs placeholder-[#325846]/70"
         />
         <datalist id={`${formId}-localities-list`}>
           {allChennaiLocalities.map((loc) => (
@@ -140,7 +140,7 @@ const {
       <button 
         type="button" 
         id={`${formId}-whatsapp-btn`} 
-        class="w-full bg-[#15803d] hover:bg-[#166534] text-white py-3 px-6 rounded-2xl font-bold text-sm tracking-wide shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01] active:scale-[0.99]"
+        class="w-full btn-safety-green text-white py-3 px-6 rounded-2xl font-bold text-sm tracking-wide shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01] active:scale-[0.99]"
       >
         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
           <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.288.043.088.072.19.014.305-.058.115-.087.187-.173.289l-.26.305c-.087.087-.178.181-.077.354.101.174.449.741.963 1.199.662.589 1.221.771 1.394.858.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.073.043.419-.101.824z"/>

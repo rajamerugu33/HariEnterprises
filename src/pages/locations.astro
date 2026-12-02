@@ -9,10 +9,10 @@ import { primeLocationsNearVelachery } from '../data/locations';
   description="Hari Enterprises serves Velachery and nearby South Chennai areas: Madipakkam, Medavakkam, Adyar, Pallikaranai, Thiruvanmiyur, OMR & more. Free same-day doorstep inspection in 30-60 mins!"
 >
   <!-- Hero Section: Clean, Simple & Welcoming -->
-  <section class="py-14 sm:py-16 bg-[#e8f5ec] border-b border-[#b5ddc4] text-center">
+  <section class="py-14 sm:py-16 bg-[#ebf9f0] border-b border-[#a9dfc0] text-center">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ddf2e4] text-[#0b2559] border border-[#b5ddc4] text-xs font-black uppercase tracking-wider mb-4 shadow-2xs">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#d8f4e2] text-[#0b2559] border border-[#a9dfc0] text-xs font-black uppercase tracking-wider mb-4 shadow-2xs">
         <span>📍</span> Velachery & Nearby Areas • Chennai
       </div>
       
@@ -20,7 +20,7 @@ import { primeLocationsNearVelachery } from '../data/locations';
         Safety Nets <span class="text-[#15803d]">Near Velachery</span>
       </h1>
       
-      <p class="text-[#1a3828] text-sm sm:text-base max-w-xl mx-auto mt-3 font-medium leading-relaxed">
+      <p class="text-[#163526] text-sm sm:text-base max-w-xl mx-auto mt-3 font-medium leading-relaxed">
         Fast same-day doorstep inspection & free measurement across Velachery and nearby residential neighborhoods within 30 to 60 minutes.
       </p>
 
@@ -40,7 +40,7 @@ import { primeLocationsNearVelachery } from '../data/locations';
           href="https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20need%20safety%20nets%20installed%20near%20Velachery.%20Please%20schedule%20a%20free%20inspection." 
           target="_blank" 
           rel="noopener noreferrer"
-          class="bg-[#15803d] hover:bg-[#166534] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-2xl shadow-md flex items-center gap-2 hover:scale-105 active:scale-95 transition-transform"
+          class="btn-safety-green text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-2xl shadow-md flex items-center gap-2 hover:scale-105 active:scale-95 transition-transform"
         >
           <span>Chat on WhatsApp</span>
           <span>→</span>
@@ -51,7 +51,7 @@ import { primeLocationsNearVelachery } from '../data/locations';
   </section>
 
   <!-- Clean Locations Grid with Instant Search -->
-  <section class="py-12 sm:py-16 bg-[#e8f5ec]" id="locations-grid-section">
+  <section class="py-12 sm:py-16 bg-[#ebf9f0]" id="locations-grid-section">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header & Search -->
@@ -59,7 +59,7 @@ import { primeLocationsNearVelachery } from '../data/locations';
         <h2 class="text-2xl sm:text-3xl font-black text-[#0b2559] tracking-tight">
           Select Your Area Near Velachery
         </h2>
-        <p class="text-xs sm:text-sm text-[#1a3828] mt-1.5 font-medium">
+        <p class="text-xs sm:text-sm text-[#163526] mt-1.5 font-medium">
           Showing 28 prime residential locations we serve daily with same-day service.
         </p>
 
@@ -69,7 +69,7 @@ import { primeLocationsNearVelachery } from '../data/locations';
             type="text" 
             id="location-search" 
             placeholder="Type your area (e.g. Madipakkam, Adyar, Medavakkam)..." 
-            class="w-full pl-11 pr-10 py-3 rounded-2xl bg-[#f0f8f3] border-2 border-[#b5ddc4] text-[#0b2559] placeholder-[#3a5948] text-sm font-bold focus:outline-none focus:border-[#0b2559] shadow-xs"
+            class="w-full pl-11 pr-10 py-3 rounded-2xl bg-white border-2 border-[#a9dfc0] hover:border-[#0b2559]/60 text-[#0b2559] placeholder-[#325846] text-sm font-bold focus:outline-none focus:border-[#0b2559] shadow-xs transition-colors"
           />
           <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#0b2559]">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -79,7 +79,7 @@ import { primeLocationsNearVelachery } from '../data/locations';
           <button 
             type="button" 
             id="clear-search" 
-            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#3a5948] hover:text-[#0b2559] hidden cursor-pointer"
+            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#325846] hover:text-[#0b2559] hidden cursor-pointer"
             title="Clear search"
           >
             ✕
@@ -91,21 +91,21 @@ import { primeLocationsNearVelachery } from '../data/locations';
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="locations-list">
         {primeLocationsNearVelachery.map((loc) => (
           <div 
-            class="location-item p-4 sm:p-5 rounded-2xl bg-[#f0f8f3] border border-[#b5ddc4] hover:border-[#0b2559] hover:shadow-md transition-all flex flex-col justify-between"
+            class="location-item group p-4 sm:p-5 rounded-2xl bg-[#f8fefb] hover:bg-white border border-[#a9dfc0] hover:border-[#0b2559] hover:shadow-[0_14px_30px_-10px_rgba(11,37,89,0.18),0_6px_14px_-6px_rgba(22,163,74,0.16)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
             data-name={loc.name.toLowerCase()}
             data-landmark={loc.landmark ? loc.landmark.toLowerCase() : ''}
           >
             <div>
               <div class="flex items-center justify-between gap-1 mb-1.5">
-                <h3 class="text-base font-black text-[#0b2559]">
+                <h3 class="text-base font-black text-[#0b2559] group-hover:text-[#1d4ed8] transition-colors">
                   {loc.name}
                 </h3>
-                <span class="text-[10px] font-bold text-[#0b2559] bg-[#ddf2e4] px-2 py-0.5 rounded-md border border-[#b5ddc4]">
+                <span class="text-[10px] font-bold text-[#0b2559] bg-[#d8f4e2] px-2 py-0.5 rounded-md border border-[#a9dfc0]">
                   {loc.responseMinutes}
                 </span>
               </div>
               {loc.landmark && (
-                <p class="text-[11px] text-[#3a5948] font-medium line-clamp-1 mb-3">
+                <p class="text-[11px] text-[#325846] font-medium line-clamp-1 mb-3">
                   {loc.landmark}
                 </p>
               )}
@@ -115,7 +115,7 @@ import { primeLocationsNearVelachery } from '../data/locations';
               href={`https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20am%20looking%20for%20safety%20nets%20installation%20in%20${encodeURIComponent(loc.name)}.%20Please%20schedule%20a%20free%20visit.`}
               target="_blank" 
               rel="noopener noreferrer"
-              class="w-full py-2 px-3 rounded-xl bg-[#e8f5ec] hover:bg-[#0b2559] text-[#0b2559] hover:text-white border border-[#b5ddc4] hover:border-[#0b2559] text-xs font-bold text-center transition-colors flex items-center justify-center gap-1.5"
+              class="w-full py-2 px-3 rounded-xl bg-[#d8f4e2] hover:bg-[#0b2559] text-[#0b2559] hover:text-white border border-[#a9dfc0] hover:border-[#0b2559] text-xs font-bold text-center transition-all flex items-center justify-center gap-1.5"
             >
               <span>Book in {loc.name}</span>
               <span>→</span>
@@ -125,9 +125,9 @@ import { primeLocationsNearVelachery } from '../data/locations';
       </div>
 
       <!-- No Results State -->
-      <div id="no-results" class="hidden text-center py-10 px-4 bg-[#f0f8f3] rounded-3xl border border-[#b5ddc4] mt-4">
+      <div id="no-results" class="hidden text-center py-10 px-4 bg-[#f8fefb] rounded-3xl border border-[#a9dfc0] mt-4">
         <p class="text-sm font-bold text-[#0b2559]">Don't see your specific street?</p>
-        <p class="text-xs text-[#3a5948] mt-1">We serve all apartment complexes and villas in and around Velachery.</p>
+        <p class="text-xs text-[#325846] mt-1">We serve all apartment complexes and villas in and around Velachery.</p>
         <a 
           href="https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20need%20safety%20nets%20in%20Chennai."
           target="_blank"
@@ -142,7 +142,7 @@ import { primeLocationsNearVelachery } from '../data/locations';
   </section>
 
   <!-- Booking Form: Clean & Simple -->
-  <section class="py-12 sm:py-16 bg-[#e8f5ec]/50 border-t border-[#b5ddc4]" id="quote-section">
+  <section class="py-12 sm:py-16 bg-[#ebf9f0] border-t border-[#a9dfc0]" id="quote-section">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
       <QuoteForm 
         formId="velachery-quote-form"

@@ -75,16 +75,16 @@ const recentInstallations = [
 ];
 ---
 
-<div class="relative w-full overflow-hidden bg-[#e8f5ec] py-4 sm:py-6 border-b border-[#b5ddc4]" id="recent-slider-wrapper">
+<div class="relative w-full overflow-hidden bg-[#ebf9f0] py-4 sm:py-6 border-b border-[#a9dfc0]" id="recent-slider-wrapper">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <!-- Outer Border Container (Border placed here so inner viewport clientWidth has 0px border offset) -->
-    <div class="rounded-2xl sm:rounded-3xl border-2 border-[#b5ddc4] shadow-lg bg-[#e8f5ec] overflow-hidden">
+    <div class="rounded-2xl sm:rounded-3xl border-2 border-[#a9dfc0] hover:border-[#0b2559]/60 shadow-lg bg-[#f8fefb] overflow-hidden transition-colors duration-300">
       
       <!-- Inner Slider Viewport: Exact measurement boundary without internal borders -->
       <div 
         id="slider-viewport" 
-        class="relative w-full overflow-hidden select-none"
+        class="relative w-full overflow-hidden select-none cursor-grab active:cursor-grabbing touch-pan-y"
       >
         <!-- Slide Track: Exact pixel-based sliding with GPU acceleration -->
         <div 
@@ -157,23 +157,25 @@ const recentInstallations = [
           ))}
         </div>
 
-        <!-- Desktop Arrow Buttons (Hidden on mobile) -->
+        <!-- Left & Right Navigation Arrow Icons (Visible on all devices: mobile, tablet & desktop) -->
         <button 
           id="slider-arrow-prev" 
-          class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-[#0b2559] text-[#0b2559] hover:text-white items-center justify-center shadow-md transition-all duration-200 z-10 cursor-pointer"
+          type="button"
+          class="flex absolute left-2 sm:left-3 top-[38%] sm:top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-[#0b2559] text-[#0b2559] hover:text-white border border-[#a9dfc0] hover:border-[#0b2559] items-center justify-center shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-110 active:scale-95 z-20 cursor-pointer"
           aria-label="Previous Installation Image"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
           </svg>
         </button>
 
         <button 
           id="slider-arrow-next" 
-          class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-[#0b2559] text-[#0b2559] hover:text-white items-center justify-center shadow-md transition-all duration-200 z-10 cursor-pointer"
+          type="button"
+          class="flex absolute right-2 sm:right-3 top-[38%] sm:top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-[#0b2559] text-[#0b2559] hover:text-white border border-[#a9dfc0] hover:border-[#0b2559] items-center justify-center shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-110 active:scale-95 z-20 cursor-pointer"
           aria-label="Next Installation Image"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
           </svg>
         </button>
@@ -195,21 +197,21 @@ const recentInstallations = [
 
     <!-- Quick Highlights Bar Under Slider -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 mt-3.5 text-center">
-      <div class="p-2.5 sm:p-3 rounded-2xl bg-[#ddf2e4] border border-[#a8dabf] shadow-xs">
+      <div class="p-2.5 sm:p-3 rounded-2xl bg-[#f8fefb] hover:bg-white border border-[#a9dfc0] hover:border-[#0b2559] shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-250">
         <div class="text-sm sm:text-base font-black text-[#0b2559]">100% Garware</div>
-        <div class="text-[10px] sm:text-[11px] font-bold text-[#3a5948]">IS:5175 Certified</div>
+        <div class="text-[10px] sm:text-[11px] font-bold text-[#325846]">IS:5175 Certified</div>
       </div>
-      <div class="p-2.5 sm:p-3 rounded-2xl bg-[#ddf2e4] border border-[#a8dabf] shadow-xs">
+      <div class="p-2.5 sm:p-3 rounded-2xl bg-[#f8fefb] hover:bg-white border border-[#a9dfc0] hover:border-[#0b2559] shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-250">
         <div class="text-sm sm:text-base font-black text-[#0b2559]">316 Marine SS</div>
-        <div class="text-[10px] sm:text-[11px] font-bold text-[#3a5948]">Rust-Proof Fasteners</div>
+        <div class="text-[10px] sm:text-[11px] font-bold text-[#325846]">Rust-Proof Fasteners</div>
       </div>
-      <div class="p-2.5 sm:p-3 rounded-2xl bg-[#ddf2e4] border border-[#a8dabf] shadow-xs">
+      <div class="p-2.5 sm:p-3 rounded-2xl bg-[#f8fefb] hover:bg-white border border-[#a9dfc0] hover:border-[#1d4ed8] shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-250">
         <div class="text-sm sm:text-base font-black text-[#1d4ed8]">60-Min Visit</div>
-        <div class="text-[10px] sm:text-[11px] font-bold text-[#3a5948]">Free Chennai Inspection</div>
+        <div class="text-[10px] sm:text-[11px] font-bold text-[#325846]">Free Chennai Inspection</div>
       </div>
-      <div class="p-2.5 sm:p-3 rounded-2xl bg-[#ddf2e4] border border-[#a8dabf] shadow-xs">
+      <div class="p-2.5 sm:p-3 rounded-2xl bg-[#f8fefb] hover:bg-white border border-[#a9dfc0] hover:border-[#16a34a] shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-250">
         <div class="text-sm sm:text-base font-black text-[#15803d]">Trained Experts</div>
-        <div class="text-[10px] sm:text-[11px] font-bold text-[#3a5948]">ISO Certified Fitting</div>
+        <div class="text-[10px] sm:text-[11px] font-bold text-[#325846]">ISO Certified Fitting</div>
       </div>
     </div>
 
@@ -222,30 +224,28 @@ const recentInstallations = [
   const prevBtn = document.getElementById('slider-arrow-prev');
   const nextBtn = document.getElementById('slider-arrow-next');
   const dots = document.querySelectorAll('.install-dot');
-  const slides = document.querySelectorAll('.slide-item') as NodeListOf<HTMLElement>;
   const totalSlides = dots.length;
   let currentIndex = 0;
-  let autoTimer: any = null;
+  let autoTimer: ReturnType<typeof setInterval> | null = null;
 
-  // Exact inner pixel measurement of each slide (0px border offset, 0px subpixel drift)
-  function getSlideOffset(index: number): number {
-    if (slides && slides[index]) {
-      return slides[index].offsetLeft;
-    }
-    if (viewport) {
-      return index * viewport.clientWidth;
-    }
-    return 0;
+  function isIntroActive(): boolean {
+    const introOverlay = document.getElementById('intro-video-overlay');
+    return Boolean(
+      introOverlay &&
+      introOverlay.style.display !== 'none' &&
+      !introOverlay.classList.contains('opacity-0')
+    );
   }
 
-  function updateSlide(index: number) {
+  function updateSlide(index: number, animate = true) {
+    if (totalSlides === 0) return;
     if (index < 0) index = totalSlides - 1;
     if (index >= totalSlides) index = 0;
     currentIndex = index;
 
-    const offset = getSlideOffset(currentIndex);
     if (track) {
-      track.style.transform = `translateX(-${offset}px)`;
+      track.style.transition = animate ? '' : 'none';
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
     }
 
     dots.forEach((dot, i) => {
@@ -261,9 +261,10 @@ const recentInstallations = [
 
   function startAutoSlide() {
     stopAutoSlide();
+    if (isIntroActive() || document.hidden) return;
     autoTimer = setInterval(() => {
       updateSlide(currentIndex + 1);
-    }, 2000);
+    }, 2500);
   }
 
   function stopAutoSlide() {
@@ -275,61 +276,120 @@ const recentInstallations = [
 
   // Navigation Click Handlers
   if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
+    prevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       updateSlide(currentIndex - 1);
       startAutoSlide();
     });
   }
 
   if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
+    nextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       updateSlide(currentIndex + 1);
       startAutoSlide();
     });
   }
 
-  dots.forEach(dot => {
-    dot.addEventListener('click', () => {
+  dots.forEach((dot) => {
+    dot.addEventListener('click', (e) => {
+      e.stopPropagation();
       const idx = parseInt(dot.getAttribute('data-index') || '0', 10);
       updateSlide(idx);
       startAutoSlide();
     });
   });
 
-  // Mobile Touch Swipe Support
+  // Touch Swipe + Live Drag Support (Mobile & Tablet)
   let touchStartX = 0;
-  let touchEndX = 0;
-  let isSwiping = false;
+  let touchCurrentX = 0;
+  let isTouchSwiping = false;
 
-  if (viewport) {
+  // Mouse Drag Support (Desktop)
+  let mouseStartX = 0;
+  let mouseCurrentX = 0;
+  let isMouseDragging = false;
+  let wheelCooldown = false;
+
+  if (viewport && track) {
     viewport.addEventListener('touchstart', (e: TouchEvent) => {
       touchStartX = e.touches[0].clientX;
-      touchEndX = touchStartX;
-      isSwiping = true;
+      touchCurrentX = touchStartX;
+      isTouchSwiping = true;
       stopAutoSlide();
+      track.style.transition = 'none';
     }, { passive: true });
 
     viewport.addEventListener('touchmove', (e: TouchEvent) => {
-      if (!isSwiping) return;
-      touchEndX = e.touches[0].clientX;
+      if (!isTouchSwiping) return;
+      touchCurrentX = e.touches[0].clientX;
+      const deltaX = touchCurrentX - touchStartX;
+      const width = viewport.clientWidth || 1;
+      const pctOffset = (-currentIndex * 100) + (deltaX / width) * 100;
+      track.style.transform = `translateX(${pctOffset}%)`;
     }, { passive: true });
 
     viewport.addEventListener('touchend', () => {
-      if (!isSwiping) return;
-      isSwiping = false;
-      const swipeDistance = touchStartX - touchEndX;
-      // 35px threshold for deliberate swipe
+      if (!isTouchSwiping) return;
+      isTouchSwiping = false;
+      const swipeDistance = touchStartX - touchCurrentX;
       if (Math.abs(swipeDistance) > 35) {
-        if (swipeDistance > 0) {
-          // Swiped left -> next slide
-          updateSlide(currentIndex + 1);
-        } else {
-          // Swiped right -> prev slide
-          updateSlide(currentIndex - 1);
-        }
+        updateSlide(swipeDistance > 0 ? currentIndex + 1 : currentIndex - 1, true);
+      } else {
+        updateSlide(currentIndex, true);
       }
       startAutoSlide();
     });
+
+    viewport.addEventListener('touchcancel', () => {
+      if (!isTouchSwiping) return;
+      isTouchSwiping = false;
+      updateSlide(currentIndex, true);
+      startAutoSlide();
+    });
+
+    // Mouse drag slide support
+    viewport.addEventListener('mousedown', (e: MouseEvent) => {
+      if ((e.target as HTMLElement)?.closest('a, button')) return;
+      mouseStartX = e.clientX;
+      mouseCurrentX = mouseStartX;
+      isMouseDragging = true;
+      stopAutoSlide();
+      track.style.transition = 'none';
+    });
+
+    window.addEventListener('mousemove', (e: MouseEvent) => {
+      if (!isMouseDragging) return;
+      mouseCurrentX = e.clientX;
+      const deltaX = mouseCurrentX - mouseStartX;
+      const width = viewport.clientWidth || 1;
+      const pctOffset = (-currentIndex * 100) + (deltaX / width) * 100;
+      track.style.transform = `translateX(${pctOffset}%)`;
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isMouseDragging) return;
+      isMouseDragging = false;
+      const dragDistance = mouseStartX - mouseCurrentX;
+      if (Math.abs(dragDistance) > 40) {
+        updateSlide(dragDistance > 0 ? currentIndex + 1 : currentIndex - 1, true);
+      } else {
+        updateSlide(currentIndex, true);
+      }
+      startAutoSlide();
+    });
+
+    // Trackpad / horizontal wheel scroll support
+    viewport.addEventListener('wheel', (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 20) {
+        e.preventDefault();
+        if (wheelCooldown) return;
+        wheelCooldown = true;
+        updateSlide(e.deltaX > 0 ? currentIndex + 1 : currentIndex - 1);
+        startAutoSlide();
+        setTimeout(() => { wheelCooldown = false; }, 450);
+      }
+    }, { passive: false });
 
     // Pause on hover for desktop, resume on leave
     viewport.addEventListener('mouseenter', stopAutoSlide);
@@ -338,8 +398,8 @@ const recentInstallations = [
 
   // Handle Resize and Orientation Change seamlessly
   window.addEventListener('resize', () => {
-    updateSlide(currentIndex);
-  });
+    updateSlide(currentIndex, false);
+  }, { passive: true });
 
   // Handle Tab Visibility (Pause timer when user is on another tab)
   document.addEventListener('visibilitychange', () => {
@@ -351,7 +411,20 @@ const recentInstallations = [
     }
   });
 
-  // Initial alignment and auto-slide start
-  updateSlide(0);
-  startAutoSlide();
+  // Always lock to Slide 1 (index 0) while entrance video plays, then start cleanly from Slide 1
+  updateSlide(0, false);
+
+  window.addEventListener('introVideoCompleted', () => {
+    updateSlide(0, false);
+    startAutoSlide();
+  });
+
+  window.addEventListener('introVideoStarted', () => {
+    stopAutoSlide();
+    updateSlide(0, false);
+  });
+
+  if (!isIntroActive()) {
+    startAutoSlide();
+  }
 </script>

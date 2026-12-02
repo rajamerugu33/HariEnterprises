@@ -27,12 +27,12 @@ const steps = [
 ];
 ---
 
-<section class="py-16 bg-[#e8f5ec] relative">
+<section class="py-16 bg-[#ebf9f0] relative">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <!-- Section Header in Navy Blue -->
     <div class="text-center max-w-3xl mx-auto mb-12">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#ddf2e4] text-[#0b2559] mb-3 border border-[#b5ddc4]">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#d8f4e2] text-[#0b2559] mb-3 border border-[#a9dfc0] shadow-2xs">
         <span>⚙️</span> Fast 4-Step Process
       </div>
       <h2 class="text-3xl sm:text-4xl font-black text-[#0b2559] tracking-tight">
@@ -41,7 +41,7 @@ const steps = [
           Under 3 Hours
         </span>
       </h2>
-      <p class="text-[#1a3828] text-sm sm:text-base mt-2 font-medium">
+      <p class="text-[#163526] text-sm sm:text-base mt-2 font-medium">
         From your first call to complete stress-tested safety netting with zero hassle for you and your family.
       </p>
     </div>
@@ -49,15 +49,15 @@ const steps = [
     <!-- Steps Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 relative">
       {steps.map((st, i) => (
-        <div class="relative p-7 rounded-3xl bg-[#f0f8f3] border border-[#b5ddc4] hover:border-[#0b2559] hover:shadow-xl hover:shadow-blue-950/10 transition-all duration-300 flex flex-col justify-between group">
+        <div class="relative p-7 rounded-3xl bg-[#f8fefb] hover:bg-white border border-[#a9dfc0] hover:border-[#0b2559] hover:shadow-[0_18px_36px_-12px_rgba(11,37,89,0.2),0_8px_18px_-8px_rgba(22,163,74,0.18)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
           
           <div>
             <!-- Step Number Pill & Badge -->
             <div class="flex items-center justify-between mb-4">
-              <span class="text-3xl sm:text-4xl font-black text-[#0b2559]">
+              <span class="text-3xl sm:text-4xl font-black text-[#0b2559] group-hover:text-[#1d4ed8] transition-colors">
                 {st.step}
               </span>
-              <span class="text-[10px] font-black text-[#0b2559] bg-[#ddf2e4] px-2.5 py-0.5 rounded-full border border-[#b5ddc4]">
+              <span class="text-[10px] font-black text-[#0b2559] bg-[#d8f4e2] px-2.5 py-0.5 rounded-full border border-[#a9dfc0]">
                 {st.badge}
               </span>
             </div>
@@ -66,12 +66,12 @@ const steps = [
               {st.title}
             </h3>
 
-            <p class="text-xs sm:text-sm text-[#1a3828] leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#163526] leading-relaxed">
               {st.desc}
             </p>
           </div>
 
-          <div class="mt-6 pt-3 border-t border-[#b5ddc4] flex items-center justify-between text-xs text-[#3a5948] font-bold">
+          <div class="mt-6 pt-3 border-t border-[#a9dfc0] flex items-center justify-between text-xs text-[#325846] font-bold">
             <span>Stage {i + 1} of 4</span>
             <span class="text-[#15803d] group-hover:translate-x-1 transition-transform">Done Same Day →</span>
           </div>

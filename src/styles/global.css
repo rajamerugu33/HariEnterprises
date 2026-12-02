@@ -2,26 +2,26 @@
 
 @layer base {
   :root {
-    /* Brighter, Decent, Clean Light Green Theme */
-    --light-green-bg: #e8f5ec;
-    --light-green-soft: #edf8f1;
-    --light-green-card: #f0f8f3;
-    --light-green-ribbon: #ddf2e4;
-    --border-green: #b5ddc4;
-    --border-green-hover: #91cca8;
+    /* Bright, Crisp, Clean Logo-Matched Light Green & Navy Blue Theme */
+    --light-green-bg: #ebf9f0;
+    --light-green-soft: #f3fcf6;
+    --light-green-card: #f8fefb;
+    --light-green-ribbon: #d8f4e2;
+    --border-green: #a9dfc0;
+    --border-green-hover: #16a34a;
 
-    /* Navy Blue & Royal Blue Typography (From logo 'H') */
+    /* Navy Blue & Royal Blue Typography (Matched to Logo 'H') */
     --navy-heading: #0b2559;
     --navy-title: #0f3982;
     --navy-subheading: #1e3a8a;
     --navy-royal: #1d4ed8;
-    --text-body: #1a3828;
-    --text-muted: #3a5948;
+    --text-body: #163526;
+    --text-muted: #325846;
 
-    /* Safety Net Emerald Green (From logo grid) */
+    /* Safety Net Emerald Green (Matched to Logo Grid) */
     --accent-green: #15803d;
     --accent-green-light: #16a34a;
-    --accent-green-bg: #ddf2e4;
+    --accent-green-bg: #d8f4e2;
   }
 
   html {
@@ -77,11 +77,11 @@
 @keyframes pulseGreen {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.5);
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
   }
   50% {
     transform: scale(1.04);
-    box-shadow: 0 0 0 14px rgba(21, 128, 61, 0);
+    box-shadow: 0 0 0 14px rgba(22, 163, 74, 0);
   }
 }
 
@@ -93,56 +93,70 @@
   animation: pulseGreen 2.2s infinite ease-in-out;
 }
 
-/* Primary Navy Blue Gradient Button */
+/* Primary Navy Blue Gradient Button (Matched to Logo 'H') */
 .btn-navy-blue {
-  background: linear-gradient(135deg, #0b2559 0%, #114290 50%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #0b2559 0%, #13489e 50%, #1d4ed8 100%);
   background-size: 200% auto;
   color: #ffffff;
-  transition: all 0.3s ease;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-navy-blue:hover {
   background-position: right center;
+  filter: brightness(1.08);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -4px rgba(11, 37, 89, 0.4);
+  box-shadow: 0 12px 26px -6px rgba(11, 37, 89, 0.42), 0 4px 12px -2px rgba(29, 78, 216, 0.28);
 }
 
-/* Safety Net Emerald Green Button */
+/* Safety Net Emerald Green Button (Matched to Logo Net Grid) */
 .btn-safety-green {
-  background: linear-gradient(135deg, #15803d 0%, #16a34a 50%, #15803d 100%);
+  background: linear-gradient(135deg, #15803d 0%, #16a34a 50%, #22c55e 100%);
   background-size: 200% auto;
   color: #ffffff;
-  transition: all 0.3s ease;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-safety-green:hover {
   background-position: right center;
+  filter: brightness(1.06);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -4px rgba(21, 128, 61, 0.4);
+  box-shadow: 0 12px 26px -6px rgba(21, 128, 61, 0.42), 0 4px 12px -2px rgba(34, 197, 94, 0.28);
 }
 
-/* Backwards compatibility aliases */
+/* Unified Backwards Compatibility Button Classes (Logo Navy Blue) */
 .btn-terracotta-warm, .btn-peach-shimmer {
-  background: linear-gradient(135deg, #0b2559 0%, #114290 50%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #0b2559 0%, #13489e 50%, #1d4ed8 100%);
   background-size: 200% auto;
   color: #ffffff;
-  transition: all 0.3s ease;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-terracotta-warm:hover, .btn-peach-shimmer:hover {
   background-position: right center;
+  filter: brightness(1.08);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -4px rgba(11, 37, 89, 0.4);
+  box-shadow: 0 12px 26px -6px rgba(11, 37, 89, 0.42), 0 4px 12px -2px rgba(29, 78, 216, 0.28);
 }
 
-/* Custom Scrollbar in Bright Light Green & Navy Blue */
+/* Unified Bright Card Hover Glow (Logo Navy Blue + Safety Green) */
+.hover-bright-card {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hover-bright-card:hover {
+  background-color: #ffffff;
+  border-color: #0b2559;
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px -12px rgba(11, 37, 89, 0.2), 0 8px 18px -8px rgba(22, 163, 74, 0.18);
+}
+
+/* Custom Scrollbar in Bright Light Green & Logo Navy Blue */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #e8f5ec;
+  background: #ebf9f0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #a8dabf;
+  background: #96d9b3;
   border-radius: 9999px;
-  border: 2px solid #e8f5ec;
+  border: 2px solid #ebf9f0;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #0b2559;
