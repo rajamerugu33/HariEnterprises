@@ -1,0 +1,434 @@
+---
+// Recent Real Installation Videos — Unique Card-Swipe Deck
+// Features only the 2 uploaded real installation videos, strictly muted, one-by-one playback,
+// touch/mouse swipe + arrow navigation + pause/resume controls.
+const installationVideos = [
+  {
+    id: 1,
+    src: "/videos/recent-installation-1.mp4",
+    poster: "/images/recent-installation-1-poster.webp",
+    label: "Recent Installation 1"
+  },
+  {
+    id: 2,
+    src: "/videos/recent-installation-2.mp4",
+    poster: "/images/recent-installation-2-poster.webp",
+    label: "Recent Installation 2"
+  }
+];
+---
+
+<section class="py-12 sm:py-16 bg-[#ebf9f0] border-b border-[#a9dfc0] overflow-hidden" id="recent-videos-section">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Section Header -->
+    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#d8f4e2] text-[#0b2559] border border-[#a9dfc0] shadow-2xs mb-2.5">
+        <span class="w-2 h-2 rounded-full bg-[#16a34a] animate-ping"></span>
+        <span>Recent Installations</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-black text-[#0b2559] tracking-tight">
+        Real On-Site <span class="text-[#15803d]">Installation Videos</span>
+      </h2>
+      <p class="text-[#163526] text-xs sm:text-sm mt-2 font-medium">
+        Swipe cards or use arrows to watch one by one. Tap video or Pause button anytime.
+      </p>
+    </div>
+
+    <!-- Unique Card-Swipe Deck Container -->
+    <div class="relative flex items-center justify-center">
+
+      <!-- Left Swipe Button -->
+      <button
+        id="video-deck-prev"
+        type="button"
+        class="flex absolute left-0 sm:left-4 md:left-12 lg:left-24 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-[#0b2559] text-[#0b2559] hover:text-white border-2 border-[#a9dfc0] hover:border-[#0b2559] items-center justify-center shadow-lg hover:shadow-xl transition-all duration-250 hover:scale-110 active:scale-95 cursor-pointer"
+        aria-label="Previous Installation Video"
+      >
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- Card Stack Viewport -->
+      <div
+        id="video-deck-viewport"
+        class="relative w-full max-w-[290px] sm:max-w-[330px] h-[470px] sm:h-[530px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing touch-pan-y"
+      >
+        {installationVideos.map((vid, idx) => (
+          <div
+            class={`video-deck-card absolute inset-0 rounded-[2rem] overflow-hidden border-2 bg-[#0b2559] shadow-2xl transition-all duration-500 ease-out will-change-transform ${
+              idx === 0
+                ? 'z-20 translate-x-0 scale-100 rotate-0 opacity-100 border-[#0b2559]'
+                : 'z-10 translate-x-[30%] sm:translate-x-[55%] scale-[0.86] rotate-3 opacity-65 border-[#a9dfc0] cursor-pointer'
+            }`}
+            data-video-index={idx}
+          >
+            <!-- Muted Portrait Installation Video -->
+            <video
+              class="deck-video w-full h-full object-cover pointer-events-none select-none"
+              src={vid.src}
+              poster={vid.poster}
+              preload="metadata"
+              playsinline
+              webkit-playsinline="true"
+              muted
+              loop
+              disablepictureinpicture
+              controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"
+            ></video>
+
+            <!-- Subtle Top & Bottom Gradient Scrim -->
+            <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#09204d]/70 to-transparent pointer-events-none"></div>
+            <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#09204d]/85 via-[#09204d]/35 to-transparent pointer-events-none"></div>
+
+            <!-- Top Row: Clean Badge + Counter -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2 pointer-events-none z-10">
+              <span class="px-3 py-1 rounded-full bg-[#16a34a] text-white text-[11px] font-black tracking-wide shadow-md">
+                Recent Installation
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md text-white text-[11px] font-black border border-white/25">
+                {idx + 1} / {installationVideos.length}
+              </span>
+            </div>
+
+            <!-- Center Paused Indicator (Visible only when paused) -->
+            <div class="video-paused-badge hidden absolute inset-0 items-center justify-center pointer-events-none z-10">
+              <div class="w-16 h-16 rounded-full bg-[#0b2559]/85 backdrop-blur-md border-2 border-white/80 text-white flex items-center justify-center shadow-2xl">
+                <svg class="w-7 h-7 translate-x-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Bottom Card Bar: Pause / Resume Toggle -->
+            <div class="absolute bottom-3.5 inset-x-3.5 flex items-center justify-between gap-2 z-20">
+              <span class="text-xs font-extrabold text-white/95 drop-shadow-sm truncate">
+                {vid.label}
+              </span>
+
+              <button
+                type="button"
+                class="card-play-pause-btn px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-[#16a34a] text-[#0b2559] hover:text-white text-xs font-black shadow-lg border border-[#a9dfc0] flex items-center gap-1.5 transition-all duration-200 active:scale-95 cursor-pointer"
+                aria-label="Pause or Resume Video"
+              >
+                <span class="btn-icon-pause flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                    <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+                  </svg>
+                  <span>Pause</span>
+                </span>
+                <span class="btn-icon-play hidden items-center gap-1">
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <span>Resume</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Right Swipe Button -->
+      <button
+        id="video-deck-next"
+        type="button"
+        class="flex absolute right-0 sm:right-4 md:right-12 lg:right-24 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-[#0b2559] text-[#0b2559] hover:text-white border-2 border-[#a9dfc0] hover:border-[#0b2559] items-center justify-center shadow-lg hover:shadow-xl transition-all duration-250 hover:scale-110 active:scale-95 cursor-pointer"
+        aria-label="Next Installation Video"
+      >
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- Bottom Card Selector Pills -->
+    <div class="mt-6 flex items-center justify-center gap-2.5">
+      {installationVideos.map((_, idx) => (
+        <button
+          type="button"
+          class={`video-deck-pill px-4 py-1.5 rounded-full text-xs font-black transition-all duration-300 cursor-pointer border ${
+            idx === 0
+              ? 'bg-[#0b2559] text-white border-[#0b2559] shadow-md'
+              : 'bg-[#f8fefb] text-[#0b2559] border-[#a9dfc0] hover:bg-[#d8f4e2] hover:border-[#0b2559]'
+          }`}
+          data-pill-index={idx}
+        >
+          Installation {idx + 1}
+        </button>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  (function () {
+    const section = document.getElementById('recent-videos-section');
+    const viewport = document.getElementById('video-deck-viewport');
+    const cards = Array.from(document.querySelectorAll('.video-deck-card')) as HTMLElement[];
+    const pills = Array.from(document.querySelectorAll('.video-deck-pill')) as HTMLElement[];
+    const prevBtn = document.getElementById('video-deck-prev');
+    const nextBtn = document.getElementById('video-deck-next');
+
+    if (!viewport || cards.length === 0) return;
+
+    let activeIndex = 0;
+    let isSectionVisible = false;
+    const manuallyPaused = cards.map(() => false);
+
+    function isIntroActive(): boolean {
+      const introOverlay = document.getElementById('intro-video-overlay');
+      return Boolean(
+        introOverlay &&
+        introOverlay.style.display !== 'none' &&
+        !introOverlay.classList.contains('opacity-0')
+      );
+    }
+
+    function enforceVideoMute(video: HTMLVideoElement) {
+      if (!video.muted) video.muted = true;
+      if (video.volume !== 0) video.volume = 0;
+    }
+
+    function syncCardUI(idx: number) {
+      const card = cards[idx];
+      const video = card.querySelector('.deck-video') as HTMLVideoElement | null;
+      const pausedBadge = card.querySelector('.video-paused-badge') as HTMLElement | null;
+      const pauseSpan = card.querySelector('.btn-icon-pause') as HTMLElement | null;
+      const playSpan = card.querySelector('.btn-icon-play') as HTMLElement | null;
+      if (!video) return;
+
+      const isPaused = video.paused;
+      if (pausedBadge) {
+        pausedBadge.classList.toggle('hidden', !isPaused);
+        pausedBadge.classList.toggle('flex', isPaused);
+      }
+      if (pauseSpan && playSpan) {
+        pauseSpan.classList.toggle('hidden', isPaused);
+        pauseSpan.classList.toggle('flex', !isPaused);
+        playSpan.classList.toggle('hidden', !isPaused);
+        playSpan.classList.toggle('flex', isPaused);
+      }
+    }
+
+    function playActiveVideoIfAllowed() {
+      if (isIntroActive() || !isSectionVisible || document.hidden) return;
+      const activeCard = cards[activeIndex];
+      const video = activeCard?.querySelector('.deck-video') as HTMLVideoElement | null;
+      if (!video) return;
+      enforceVideoMute(video);
+      if (!manuallyPaused[activeIndex] && video.paused) {
+        video.play().catch(() => {});
+      }
+    }
+
+    function setActiveCard(nextIdx: number) {
+      if (nextIdx < 0) nextIdx = cards.length - 1;
+      if (nextIdx >= cards.length) nextIdx = 0;
+      activeIndex = nextIdx;
+
+      cards.forEach((card, idx) => {
+        const video = card.querySelector('.deck-video') as HTMLVideoElement | null;
+        if (idx === activeIndex) {
+          card.classList.remove(
+            'z-10', 'translate-x-[30%]', 'sm:translate-x-[55%]',
+            '-translate-x-[30%]', 'sm:-translate-x-[55%]',
+            'scale-[0.86]', 'rotate-3', '-rotate-3', 'opacity-65',
+            'border-[#a9dfc0]', 'cursor-pointer'
+          );
+          card.classList.add('z-20', 'translate-x-0', 'scale-100', 'rotate-0', 'opacity-100', 'border-[#0b2559]');
+          if (video) {
+            enforceVideoMute(video);
+            if (!isIntroActive() && isSectionVisible && !manuallyPaused[idx]) {
+              video.play().catch(() => {});
+            }
+          }
+        } else {
+          // Pause inactive video immediately so only one video plays at a time
+          if (video && !video.paused) {
+            video.pause();
+          }
+          card.classList.remove('z-20', 'translate-x-0', 'scale-100', 'rotate-0', 'opacity-100', 'border-[#0b2559]');
+          const isToRight = idx > activeIndex || (activeIndex === cards.length - 1 && idx === 0 && cards.length > 2);
+          card.classList.remove(
+            'translate-x-[30%]', 'sm:translate-x-[55%]', 'rotate-3',
+            '-translate-x-[30%]', 'sm:-translate-x-[55%]', '-rotate-3'
+          );
+          if (isToRight) {
+            card.classList.add('z-10', 'translate-x-[30%]', 'sm:translate-x-[55%]', 'scale-[0.86]', 'rotate-3', 'opacity-65', 'border-[#a9dfc0]', 'cursor-pointer');
+          } else {
+            card.classList.add('z-10', '-translate-x-[30%]', 'sm:-translate-x-[55%]', 'scale-[0.86]', '-rotate-3', 'opacity-65', 'border-[#a9dfc0]', 'cursor-pointer');
+          }
+        }
+        syncCardUI(idx);
+      });
+
+      pills.forEach((pill, idx) => {
+        if (idx === activeIndex) {
+          pill.classList.add('bg-[#0b2559]', 'text-white', 'border-[#0b2559]', 'shadow-md');
+          pill.classList.remove('bg-[#f8fefb]', 'text-[#0b2559]', 'border-[#a9dfc0]');
+        } else {
+          pill.classList.remove('bg-[#0b2559]', 'text-white', 'border-[#0b2559]', 'shadow-md');
+          pill.classList.add('bg-[#f8fefb]', 'text-[#0b2559]', 'border-[#a9dfc0]');
+        }
+      });
+    }
+
+    function togglePlayPause(idx: number) {
+      const card = cards[idx];
+      const video = card?.querySelector('.deck-video') as HTMLVideoElement | null;
+      if (!video) return;
+      enforceVideoMute(video);
+
+      if (video.paused) {
+        manuallyPaused[idx] = false;
+        video.play().catch(() => {});
+      } else {
+        manuallyPaused[idx] = true;
+        video.pause();
+      }
+      syncCardUI(idx);
+    }
+
+    // Bind video listeners & card interactions
+    cards.forEach((card, idx) => {
+      const video = card.querySelector('.deck-video') as HTMLVideoElement | null;
+      const playPauseBtn = card.querySelector('.card-play-pause-btn');
+
+      if (video) {
+        enforceVideoMute(video);
+        video.addEventListener('volumechange', () => enforceVideoMute(video));
+        video.addEventListener('play', () => syncCardUI(idx));
+        video.addEventListener('pause', () => syncCardUI(idx));
+      }
+
+      playPauseBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (idx !== activeIndex) {
+          setActiveCard(idx);
+        } else {
+          togglePlayPause(idx);
+        }
+      });
+
+      card.addEventListener('click', (e) => {
+        if (didDrag) return;
+        if ((e.target as HTMLElement)?.closest('.card-play-pause-btn')) return;
+        if (idx !== activeIndex) {
+          setActiveCard(idx);
+        } else {
+          togglePlayPause(idx);
+        }
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => setActiveCard(activeIndex - 1));
+    nextBtn?.addEventListener('click', () => setActiveCard(activeIndex + 1));
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const idx = parseInt(pill.getAttribute('data-pill-index') || '0', 10);
+        setActiveCard(idx);
+      });
+    });
+
+    // Touch & Mouse Swipe Gestures
+    let startX = 0;
+    let currentX = 0;
+    let isPointerDown = false;
+    let didDrag = false;
+
+    viewport.addEventListener('touchstart', (e: TouchEvent) => {
+      startX = e.touches[0].clientX;
+      currentX = startX;
+      isPointerDown = true;
+      didDrag = false;
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', (e: TouchEvent) => {
+      if (!isPointerDown) return;
+      currentX = e.touches[0].clientX;
+      if (Math.abs(currentX - startX) > 10) didDrag = true;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', () => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      const diff = startX - currentX;
+      if (Math.abs(diff) > 35) {
+        setActiveCard(diff > 0 ? activeIndex + 1 : activeIndex - 1);
+      }
+    });
+
+    viewport.addEventListener('mousedown', (e: MouseEvent) => {
+      if ((e.target as HTMLElement)?.closest('button')) return;
+      startX = e.clientX;
+      currentX = startX;
+      isPointerDown = true;
+      didDrag = false;
+    });
+
+    window.addEventListener('mousemove', (e: MouseEvent) => {
+      if (!isPointerDown) return;
+      currentX = e.clientX;
+      if (Math.abs(currentX - startX) > 10) didDrag = true;
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      const diff = startX - currentX;
+      if (Math.abs(diff) > 40) {
+        setActiveCard(diff > 0 ? activeIndex + 1 : activeIndex - 1);
+      }
+      setTimeout(() => { didDrag = false; }, 50);
+    });
+
+    // Viewport visibility: auto-play only active card when visible, pause when off-screen
+    if (section && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          isSectionVisible = entry.isIntersecting;
+          const activeVideo = cards[activeIndex]?.querySelector('.deck-video') as HTMLVideoElement | null;
+          if (isSectionVisible) {
+            playActiveVideoIfAllowed();
+          } else if (activeVideo && !activeVideo.paused) {
+            activeVideo.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+      observer.observe(section);
+    } else {
+      isSectionVisible = true;
+    }
+
+    // Coordinate cleanly with IntroVideo
+    window.addEventListener('introVideoCompleted', () => {
+      playActiveVideoIfAllowed();
+    });
+
+    window.addEventListener('introVideoStarted', () => {
+      cards.forEach((c) => {
+        const v = c.querySelector('.deck-video') as HTMLVideoElement | null;
+        if (v && !v.paused) v.pause();
+      });
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cards.forEach((c) => {
+          const v = c.querySelector('.deck-video') as HTMLVideoElement | null;
+          if (v && !v.paused) v.pause();
+        });
+      } else {
+        playActiveVideoIfAllowed();
+      }
+    });
+
+    // Initialize Card 1 cleanly
+    setActiveCard(0);
+  })();
+</script>

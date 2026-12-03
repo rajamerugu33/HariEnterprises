@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import IntroVideo from '../components/IntroVideo.astro';
 import RecentInstallationsSlider from '../components/RecentInstallationsSlider.astro';
+import RecentInstallationsVideos from '../components/RecentInstallationsVideos.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import { servicesData } from '../data/services';
@@ -20,6 +21,9 @@ import { servicesData } from '../data/services';
 
   <!-- Home Page Top: Horizontally Sliding Recent Installation Images (Auto-slides every 2 seconds) -->
   <RecentInstallationsSlider />
+
+  <!-- Real Installation Video Card Deck (Swipe one by one, muted, pause/resume) -->
+  <RecentInstallationsVideos />
 
   <!-- Core Safety Net Services (Only Needed Highlighted Data) -->
   <section class="py-14 bg-[#ebf9f0]" id="services-section">
