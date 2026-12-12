@@ -179,15 +179,6 @@ const installationVideos = [
     let isSectionVisible = false;
     const manuallyPaused = cards.map(() => false);
 
-    function isIntroActive(): boolean {
-      const introOverlay = document.getElementById('intro-video-overlay');
-      return Boolean(
-        introOverlay &&
-        introOverlay.style.display !== 'none' &&
-        !introOverlay.classList.contains('opacity-0')
-      );
-    }
-
     function enforceVideoMute(video: HTMLVideoElement) {
       if (!video.muted) video.muted = true;
       if (video.volume !== 0) video.volume = 0;
@@ -215,7 +206,7 @@ const installationVideos = [
     }
 
     function playActiveVideoIfAllowed() {
-      if (isIntroActive() || !isSectionVisible || document.hidden) return;
+      if (!isSectionVisible || document.hidden) return;
       const activeCard = cards[activeIndex];
       const video = activeCard?.querySelector('.deck-video') as HTMLVideoElement | null;
       if (!video) return;
@@ -242,7 +233,7 @@ const installationVideos = [
           card.classList.add('z-20', 'translate-x-0', 'scale-100', 'rotate-0', 'opacity-100', 'border-[#0b2559]');
           if (video) {
             enforceVideoMute(video);
-            if (!isIntroActive() && isSectionVisible && !manuallyPaused[idx]) {
+            if (isSectionVisible && !manuallyPaused[idx]) {
               video.play().catch(() => {});
             }
           }
@@ -404,18 +395,6 @@ const installationVideos = [
     } else {
       isSectionVisible = true;
     }
-
-    // Coordinate cleanly with IntroVideo
-    window.addEventListener('introVideoCompleted', () => {
-      playActiveVideoIfAllowed();
-    });
-
-    window.addEventListener('introVideoStarted', () => {
-      cards.forEach((c) => {
-        const v = c.querySelector('.deck-video') as HTMLVideoElement | null;
-        if (v && !v.paused) v.pause();
-      });
-    });
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {

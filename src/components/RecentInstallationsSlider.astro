@@ -228,15 +228,6 @@ const recentInstallations = [
   let currentIndex = 0;
   let autoTimer: ReturnType<typeof setInterval> | null = null;
 
-  function isIntroActive(): boolean {
-    const introOverlay = document.getElementById('intro-video-overlay');
-    return Boolean(
-      introOverlay &&
-      introOverlay.style.display !== 'none' &&
-      !introOverlay.classList.contains('opacity-0')
-    );
-  }
-
   function updateSlide(index: number, animate = true) {
     if (totalSlides === 0) return;
     if (index < 0) index = totalSlides - 1;
@@ -261,7 +252,7 @@ const recentInstallations = [
 
   function startAutoSlide() {
     stopAutoSlide();
-    if (isIntroActive() || document.hidden) return;
+    if (document.hidden) return;
     autoTimer = setInterval(() => {
       updateSlide(currentIndex + 1);
     }, 2500);
@@ -411,20 +402,7 @@ const recentInstallations = [
     }
   });
 
-  // Always lock to Slide 1 (index 0) while entrance video plays, then start cleanly from Slide 1
+  // Initialize cleanly at Slide 1 (index 0) and start auto-slide
   updateSlide(0, false);
-
-  window.addEventListener('introVideoCompleted', () => {
-    updateSlide(0, false);
-    startAutoSlide();
-  });
-
-  window.addEventListener('introVideoStarted', () => {
-    stopAutoSlide();
-    updateSlide(0, false);
-  });
-
-  if (!isIntroActive()) {
-    startAutoSlide();
-  }
+  startAutoSlide();
 </script>

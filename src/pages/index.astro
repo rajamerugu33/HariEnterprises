@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import IntroVideo from '../components/IntroVideo.astro';
 import RecentInstallationsSlider from '../components/RecentInstallationsSlider.astro';
 import RecentInstallationsVideos from '../components/RecentInstallationsVideos.astro';
 import QuoteForm from '../components/QuoteForm.astro';
@@ -12,13 +11,9 @@ import { servicesData } from '../data/services';
   title="Hari Enterprises | #1 Safety Nets in Chennai | Balcony & Pigeon Nets"
   description="Hari Enterprises Chennai: #1 ISO certified safety nets & invisible grills installation. Genuine Garware nylon nets, pigeon anti-bird nets with 5-10 years warranty. Free site inspection in 60 mins!"
   preloadImages={[
-    { href: "/images/intro-poster.webp", as: "image", type: "image/webp" },
     { href: "/images/balcony-safety-nets.webp", as: "image", type: "image/webp" }
   ]}
 >
-  <!-- Full-Screen Intro Video: Plays on landing, then seamlessly reveals homepage -->
-  <IntroVideo />
-
   <!-- Home Page Top: Horizontally Sliding Recent Installation Images (Auto-slides every 2 seconds) -->
   <RecentInstallationsSlider />
 
@@ -30,19 +25,8 @@ import { servicesData } from '../data/services';
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <div class="flex items-center justify-center gap-2 mb-2.5 flex-wrap">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#d8f4e2] text-[#0b2559] border border-[#a9dfc0] shadow-2xs">
-            <span>🛡️</span> Chennai Safety Net Services
-          </div>
-          <button 
-            type="button" 
-            onclick="window.replayHariIntro && window.replayHariIntro()" 
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black text-[#0b2559] bg-[#f8fefb] hover:bg-[#d8f4e2] border border-[#a9dfc0] hover:border-[#0b2559] shadow-xs cursor-pointer transition-all hover:scale-105 active:scale-95"
-            title="Replay Introduction Video"
-          >
-            <span class="text-[#16a34a]">▶</span>
-            <span>Watch Intro Video</span>
-          </button>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#d8f4e2] text-[#0b2559] border border-[#a9dfc0] shadow-2xs mb-2.5">
+          <span>🛡️</span> Chennai Safety Net Services
         </div>
         <h1 class="text-3xl sm:text-4xl font-black text-[#0b2559] tracking-tight">
           Our Protection Solutions
