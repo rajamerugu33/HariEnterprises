@@ -13,8 +13,8 @@
   <img
     src="/images/intro-poster.webp"
     alt=""
-    width="478"
-    height="850"
+    width="608"
+    height="1080"
     decoding="async"
     class="hidden sm:block absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-45 pointer-events-none select-none"
     aria-hidden="true"
@@ -110,8 +110,8 @@
     function positionStarPatch() {
       if (!mainVideo || !starPatch || !overlay) return;
       const rect = overlay.getBoundingClientRect();
-      const vw = mainVideo.videoWidth || 478;
-      const vh = mainVideo.videoHeight || 850;
+      const vw = mainVideo.videoWidth || 608;
+      const vh = mainVideo.videoHeight || 1080;
       const cw = rect.width;
       const ch = rect.height;
 
@@ -136,15 +136,15 @@
       const offsetX = (cw - renderedWidth) / 2;
       const offsetY = (ch - renderedHeight) / 2;
 
-      // Exact center of Gemini diamond watermark in 478x850 video: cx=398, cy=770
-      const starVideoX = (398 / 478) * vw;
-      const starVideoY = (770 / 850) * vh;
+      // Exact center of Gemini diamond watermark in 608x1080 video: cx=506, cy=978.5
+      const starVideoX = (506 / 608) * vw;
+      const starVideoY = (978.5 / 1080) * vh;
 
       const screenX = offsetX + starVideoX * scale;
       const screenY = offsetY + starVideoY * scale;
 
-      // Patch radius r=26 in 478x850 -> diameter 52px in video space
-      const patchSize = Math.max(36, Math.round((52 / 478) * vw * scale));
+      // Patch radius r=28 in 608x1080 -> diameter 56px in video space
+      const patchSize = Math.max(36, Math.round((56 / 608) * vw * scale));
 
       starPatch.style.width = `${patchSize}px`;
       starPatch.style.height = `${patchSize}px`;
@@ -158,11 +158,11 @@
 
       if (mainVideo.readyState >= 2) {
         try {
-          const vw = mainVideo.videoWidth || 478;
-          const vh = mainVideo.videoHeight || 850;
-          const cx = (398 / 478) * vw;
-          const cy = (770 / 850) * vh;
-          const r = (26 / 478) * vw;
+          const vw = mainVideo.videoWidth || 608;
+          const vh = mainVideo.videoHeight || 1080;
+          const cx = (506 / 608) * vw;
+          const cy = (978.5 / 1080) * vh;
+          const r = (28 / 608) * vw;
 
           // Sample 4 clean strips immediately outside the diamond bounds
           workCtx.globalAlpha = 1.0;
