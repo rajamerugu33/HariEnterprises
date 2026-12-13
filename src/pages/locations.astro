@@ -4,150 +4,142 @@ import QuoteForm from '../components/QuoteForm.astro';
 import { primeLocationsNearVelachery } from '../data/locations';
 ---
 
-<Layout 
-  title="Safety Nets in Velachery & Nearby Locations | Hari Enterprises Chennai"
-  description="Hari Enterprises serves Velachery and nearby South Chennai areas: Madipakkam, Medavakkam, Adyar, Pallikaranai, Thiruvanmiyur, OMR & more. Free same-day doorstep inspection in 30-60 mins!"
+<Layout
+  title="Safety Nets in OMR Chennai, Velachery & Nearby Areas | Hari Enterprises"
+  description="Hari Enterprises serves OMR Chennai, Navalur, Sholinganallur, Thoraipakkam, Perungudi, Velachery, Madipakkam, Adyar, and nearby areas. Book free doorstep inspection."
 >
-  <!-- Hero Section: Clean, Simple & Welcoming -->
-  <section class="py-14 sm:py-16 bg-[#ebf9f0] border-b border-[#a9dfc0] text-center">
+  <section class="hero-sage-gradient py-14 sm:py-20 border-b border-[#C9DDCD] text-center">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#d8f4e2] text-[#0b2559] border border-[#a9dfc0] text-xs font-black uppercase tracking-wider mb-4 shadow-2xs">
-        <span>📍</span> Velachery & Nearby Areas • Chennai
+
+      <div class="text-xs font-semibold uppercase tracking-[0.16em] text-[#2F8F5B] mb-3">
+        OMR Chennai, Velachery &amp; Nearby Service Areas
       </div>
-      
-      <h1 class="text-3xl sm:text-5xl font-black text-[#0b2559] tracking-tight">
-        Safety Nets <span class="text-[#15803d]">Near Velachery</span>
+
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F4D36] tracking-tight">
+        Safety Nets Across OMR &amp; Chennai
       </h1>
-      
-      <p class="text-[#163526] text-sm sm:text-base max-w-xl mx-auto mt-3 font-medium leading-relaxed">
-        Fast same-day doorstep inspection & free measurement across Velachery and nearby residential neighborhoods within 30 to 60 minutes.
+
+      <p class="text-[#3F5E4C] text-sm sm:text-base max-w-xl mx-auto mt-4 leading-relaxed">
+        Prompt doorstep inspection and custom balcony measurement across OMR Chennai, Velachery, and surrounding residential neighborhoods.
       </p>
 
-      <!-- Clean Action Buttons -->
-      <div class="mt-6 flex items-center justify-center gap-3 sm:gap-4 flex-wrap">
-        <a 
-          href="tel:+918220408240" 
-          class="btn-navy-blue text-white font-black text-xs sm:text-sm px-6 py-3 rounded-2xl shadow-md flex items-center gap-2 hover:scale-105 active:scale-95 transition-transform"
+      <div class="mt-7 flex items-center justify-center gap-3 flex-wrap">
+        <a
+          href="tel:+918220408240"
+          class="btn-primary-sage font-semibold text-sm px-6 py-3 inline-flex items-center gap-2"
         >
-          <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z"/>
-          </svg>
-          <span>Call: +91 82204 08240</span>
+          <span>Call Now: +91 82204 08240</span>
         </a>
 
-        <a 
-          href="https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20need%20safety%20nets%20installed%20near%20Velachery.%20Please%20schedule%20a%20free%20inspection." 
-          target="_blank" 
+        <a
+          href="https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20need%20safety%20nets%20installed%20near%20Velachery.%20Please%20schedule%20a%20free%20inspection."
+          target="_blank"
           rel="noopener noreferrer"
-          class="btn-safety-green text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-2xl shadow-md flex items-center gap-2 hover:scale-105 active:scale-95 transition-transform"
+          class="btn-whatsapp-official font-semibold text-sm px-6 py-3 inline-flex items-center gap-2"
         >
-          <span>Chat on WhatsApp</span>
-          <span>→</span>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.288.043.088.072.19.014.305-.058.115-.087.187-.173.289l-.26.305c-.087.087-.178.181-.077.354.101.174.449.741.963 1.199.662.589 1.221.771 1.394.858.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.073.043.419-.101.824z" />
+          </svg>
+          <span>WhatsApp Enquiry</span>
         </a>
       </div>
 
     </div>
   </section>
 
-  <!-- Clean Locations Grid with Instant Search -->
-  <section class="py-12 sm:py-16 bg-[#ebf9f0]" id="locations-grid-section">
+  <section class="py-12 sm:py-16 bg-[#E1EEE4] border-b border-[#C9DDCD]" id="locations-grid-section">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Section Header & Search -->
-      <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10">
-        <h2 class="text-2xl sm:text-3xl font-black text-[#0b2559] tracking-tight">
-          Select Your Area Near Velachery
+
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#1F4D36] tracking-tight">
+          Select Your Neighborhood
         </h2>
-        <p class="text-xs sm:text-sm text-[#163526] mt-1.5 font-medium">
-          Showing 28 prime residential locations we serve daily with same-day service.
+        <p class="text-xs sm:text-sm text-[#3F5E4C] mt-2">
+          Showing {primeLocationsNearVelachery.length} residential localities served daily across OMR Chennai, Velachery, and nearby areas.
         </p>
 
-        <!-- Clean Real-Time Search Bar -->
         <div class="mt-5 relative">
-          <input 
-            type="text" 
-            id="location-search" 
-            placeholder="Type your area (e.g. Madipakkam, Adyar, Medavakkam)..." 
-            class="w-full pl-11 pr-10 py-3 rounded-2xl bg-white border-2 border-[#a9dfc0] hover:border-[#0b2559]/60 text-[#0b2559] placeholder-[#325846] text-sm font-bold focus:outline-none focus:border-[#0b2559] shadow-xs transition-colors"
+          <label for="location-search" class="sr-only">Search Chennai neighborhood</label>
+          <input
+            type="text"
+            id="location-search"
+            placeholder="Search your area (e.g. OMR Chennai, Navalur, Velachery, Adyar)..."
+            class="w-full pl-11 pr-10 py-3 rounded-[12px] bg-[#F5FAF6] border border-[#C9DDCD] text-[#1F4D36] placeholder-[#6F8C7A] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#2F8F5B] transition-colors"
           />
-          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#0b2559]">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#3F5E4C]" aria-hidden="true">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
-          <button 
-            type="button" 
-            id="clear-search" 
-            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#325846] hover:text-[#0b2559] hidden cursor-pointer"
-            title="Clear search"
+          <button
+            type="button"
+            id="clear-search"
+            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#6F8C7A] hover:text-[#1F4D36] hidden cursor-pointer"
+            aria-label="Clear search"
           >
             ✕
           </button>
         </div>
       </div>
 
-      <!-- Prime Locations Cards Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="locations-list">
         {primeLocationsNearVelachery.map((loc) => (
-          <div 
-            class="location-item group p-4 sm:p-5 rounded-2xl bg-[#f8fefb] hover:bg-white border border-[#a9dfc0] hover:border-[#0b2559] hover:shadow-[0_14px_30px_-10px_rgba(11,37,89,0.18),0_6px_14px_-6px_rgba(22,163,74,0.16)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+          <div
+            class="location-item sage-card p-5 flex flex-col justify-between"
             data-name={loc.name.toLowerCase()}
             data-landmark={loc.landmark ? loc.landmark.toLowerCase() : ''}
           >
             <div>
-              <div class="flex items-center justify-between gap-1 mb-1.5">
-                <h3 class="text-base font-black text-[#0b2559] group-hover:text-[#1d4ed8] transition-colors">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <h3 class="text-base font-bold text-[#1F4D36]">
                   {loc.name}
                 </h3>
-                <span class="text-[10px] font-bold text-[#0b2559] bg-[#d8f4e2] px-2 py-0.5 rounded-md border border-[#a9dfc0]">
+                <span class="text-[11px] font-medium text-[#1F4D36] bg-[#E1EEE4] px-2 py-0.5 rounded-[10px] border border-[#C9DDCD] whitespace-nowrap">
                   {loc.responseMinutes}
                 </span>
               </div>
               {loc.landmark && (
-                <p class="text-[11px] text-[#325846] font-medium line-clamp-1 mb-3">
+                <p class="text-xs text-[#6F8C7A] line-clamp-1 mb-4">
                   {loc.landmark}
                 </p>
               )}
             </div>
 
-            <a 
+            <a
               href={`https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20am%20looking%20for%20safety%20nets%20installation%20in%20${encodeURIComponent(loc.name)}.%20Please%20schedule%20a%20free%20visit.`}
-              target="_blank" 
+              target="_blank"
               rel="noopener noreferrer"
-              class="w-full py-2 px-3 rounded-xl bg-[#d8f4e2] hover:bg-[#0b2559] text-[#0b2559] hover:text-white border border-[#a9dfc0] hover:border-[#0b2559] text-xs font-bold text-center transition-all flex items-center justify-center gap-1.5"
+              class="btn-secondary-sage w-full py-2 px-3 text-xs font-semibold text-center flex items-center justify-center gap-1"
             >
               <span>Book in {loc.name}</span>
-              <span>→</span>
+              <span aria-hidden="true">→</span>
             </a>
           </div>
         ))}
       </div>
 
-      <!-- No Results State -->
-      <div id="no-results" class="hidden text-center py-10 px-4 bg-[#f8fefb] rounded-3xl border border-[#a9dfc0] mt-4">
-        <p class="text-sm font-bold text-[#0b2559]">Don't see your specific street?</p>
-        <p class="text-xs text-[#325846] mt-1">We serve all apartment complexes and villas in and around Velachery.</p>
-        <a 
+      <div id="no-results" class="hidden text-center py-10 px-4 bg-[#F5FAF6] rounded-[14px] border border-[#C9DDCD] mt-4">
+        <p class="text-sm font-semibold text-[#1F4D36]">Don&apos;t see your specific street?</p>
+        <p class="text-xs text-[#3F5E4C] mt-1">We serve apartment complexes and villas throughout OMR, Velachery, and neighboring Chennai areas.</p>
+        <a
           href="https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20need%20safety%20nets%20in%20Chennai."
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-block mt-3 px-5 py-2 rounded-xl btn-navy-blue text-white text-xs font-bold"
+          class="btn-primary-sage inline-block mt-4 px-5 py-2.5 text-xs font-semibold"
         >
-          WhatsApp Your Address Directly →
+          Message Your Area on WhatsApp →
         </a>
       </div>
 
     </div>
   </section>
 
-  <!-- Booking Form: Clean & Simple -->
-  <section class="py-12 sm:py-16 bg-[#ebf9f0] border-t border-[#a9dfc0]" id="quote-section">
+  <section class="py-16 sm:py-20 bg-[#EEF5EF]" id="quote-section">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-      <QuoteForm 
+      <QuoteForm
         formId="velachery-quote-form"
-        title="Schedule Free Inspection Near Velachery"
-        subtitle="Technician reaches your flat within 30-60 minutes with actual Garware net samples."
+        title="Schedule Free Inspection in Chennai &amp; OMR"
+        subtitle="Our technician visits your residence with physical Garware net and steel hardware samples."
       />
     </div>
   </section>
@@ -164,33 +156,19 @@ import { primeLocationsNearVelachery } from '../data/locations';
     let matches = 0;
 
     if (clearBtn) {
-      if (q.length > 0) {
-        clearBtn.classList.remove('hidden');
-      } else {
-        clearBtn.classList.add('hidden');
-      }
+      clearBtn.classList.toggle('hidden', q.length === 0);
     }
 
     items.forEach((item) => {
       const el = item as HTMLElement;
       const name = el.getAttribute('data-name') || '';
       const landmark = el.getAttribute('data-landmark') || '';
-
-      if (!q || name.includes(q) || landmark.includes(q)) {
-        el.style.display = 'flex';
-        matches++;
-      } else {
-        el.style.display = 'none';
-      }
+      const isMatch = !q || name.includes(q) || landmark.includes(q);
+      el.style.display = isMatch ? 'flex' : 'none';
+      if (isMatch) matches++;
     });
 
-    if (noResults) {
-      if (matches === 0) {
-        noResults.classList.remove('hidden');
-      } else {
-        noResults.classList.add('hidden');
-      }
-    }
+    noResults?.classList.toggle('hidden', matches > 0);
   }
 
   searchInput?.addEventListener('input', filterLocations);

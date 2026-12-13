@@ -1,128 +1,135 @@
 ---
-// Recent Real Installation Videos — Unique Card-Swipe Deck
-// Features only the 2 uploaded real installation videos, strictly muted, one-by-one playback,
-// touch/mouse swipe + arrow navigation + pause/resume controls.
+// Recent Real Installation Videos — Lazy-Loaded Card Deck (Soft Sage Theme)
+export interface Props {
+  bgVariant?: 'base' | 'alt';
+}
+
+const { bgVariant = 'base' } = Astro.props;
+const sectionBg = bgVariant === 'alt' ? 'bg-[#E1EEE4]' : 'bg-[#EEF5EF]';
+
 const installationVideos = [
   {
     id: 1,
     src: "/videos/recent-installation-1.mp4",
     poster: "/images/recent-installation-1-poster.webp",
-    label: "Recent Installation 1"
+    label: "Balcony & Pigeon Net Fitting"
   },
   {
     id: 2,
     src: "/videos/recent-installation-2.mp4",
     poster: "/images/recent-installation-2-poster.webp",
-    label: "Recent Installation 2"
+    label: "Apartment Balcony Safety Fitting"
   }
 ];
 ---
 
-<section class="py-12 sm:py-16 bg-[#ebf9f0] border-b border-[#a9dfc0] overflow-hidden" id="recent-videos-section">
+<section class={`py-16 sm:py-20 ${sectionBg} border-b border-[#C9DDCD] overflow-hidden`} id="recent-videos-section">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Section Header -->
-    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#d8f4e2] text-[#0b2559] border border-[#a9dfc0] shadow-2xs mb-2.5">
-        <span class="w-2 h-2 rounded-full bg-[#16a34a] animate-ping"></span>
-        <span>Recent Installations</span>
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+      <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#2F8F5B] mb-2">
+        <span>On-Site Craftsmanship</span>
       </div>
-      <h2 class="text-2xl sm:text-4xl font-black text-[#0b2559] tracking-tight">
-        Real On-Site <span class="text-[#15803d]">Installation Videos</span>
+      <h2 class="text-2xl sm:text-4xl font-bold text-[#1F4D36] tracking-tight">
+        Recent Installation Videos
       </h2>
-      <p class="text-[#163526] text-xs sm:text-sm mt-2 font-medium">
-        Swipe cards or use arrows to watch one by one. Tap video or Pause button anytime.
+      <p class="text-[#3F5E4C] text-sm sm:text-base mt-2.5">
+        Inspect completed balcony fittings directly from Chennai residential sites. Swipe or use the controls to pause and review each installation.
       </p>
     </div>
 
-    <!-- Unique Card-Swipe Deck Container -->
+    <!-- Card-Swipe Deck -->
     <div class="relative flex items-center justify-center">
 
-      <!-- Left Swipe Button -->
       <button
         id="video-deck-prev"
         type="button"
-        class="flex absolute left-0 sm:left-4 md:left-12 lg:left-24 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-[#0b2559] text-[#0b2559] hover:text-white border-2 border-[#a9dfc0] hover:border-[#0b2559] items-center justify-center shadow-lg hover:shadow-xl transition-all duration-250 hover:scale-110 active:scale-95 cursor-pointer"
-        aria-label="Previous Installation Video"
+        class="flex absolute left-0 sm:left-4 md:left-12 lg:left-24 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#F5FAF6] hover:bg-[#2F8F5B] text-[#1F4D36] hover:text-[#F5FAF6] border border-[#C9DDCD] items-center justify-center shadow-[0_6px_24px_rgba(47,143,91,0.10)] transition-colors cursor-pointer"
+        aria-label="Previous installation video"
       >
-        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
       </button>
 
-      <!-- Card Stack Viewport -->
       <div
         id="video-deck-viewport"
         class="relative w-full max-w-[290px] sm:max-w-[330px] h-[470px] sm:h-[530px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing touch-pan-y"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Real installation video showcase"
       >
         {installationVideos.map((vid, idx) => (
           <div
-            class={`video-deck-card absolute inset-0 rounded-[2rem] overflow-hidden border-2 bg-[#0b2559] shadow-2xl transition-all duration-500 ease-out will-change-transform ${
+            class={`video-deck-card absolute inset-0 rounded-[14px] overflow-hidden border bg-[#E1EEE4] shadow-[0_6px_24px_rgba(47,143,91,0.10)] transition-all duration-500 ease-out will-change-transform ${
               idx === 0
-                ? 'z-20 translate-x-0 scale-100 rotate-0 opacity-100 border-[#0b2559]'
-                : 'z-10 translate-x-[30%] sm:translate-x-[55%] scale-[0.86] rotate-3 opacity-65 border-[#a9dfc0] cursor-pointer'
+                ? 'z-20 translate-x-0 scale-100 rotate-0 opacity-100 border-[#2F8F5B]'
+                : 'z-10 translate-x-[28%] sm:translate-x-[52%] scale-[0.88] rotate-2 opacity-75 border-[#C9DDCD] cursor-pointer'
             }`}
             data-video-index={idx}
           >
-            <!-- Muted Portrait Installation Video -->
             <video
               class="deck-video w-full h-full object-cover pointer-events-none select-none"
-              src={vid.src}
+              data-src={vid.src}
               poster={vid.poster}
-              preload="metadata"
+              width="478"
+              height="850"
+              preload="none"
               playsinline
               webkit-playsinline="true"
               muted
               loop
               disablepictureinpicture
               controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"
+              aria-label={vid.label}
             ></video>
 
-            <!-- Subtle Top & Bottom Gradient Scrim -->
-            <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#09204d]/70 to-transparent pointer-events-none"></div>
-            <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#09204d]/85 via-[#09204d]/35 to-transparent pointer-events-none"></div>
+            <!-- Soft Green Frosted Overlay Top & Bottom -->
+            <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#E1EEE4]/85 to-transparent pointer-events-none"></div>
+            <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#E1EEE4]/95 via-[#EEF5EF]/75 to-transparent pointer-events-none"></div>
 
-            <!-- Top Row: Clean Badge + Counter -->
+            <!-- Top Bar -->
             <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2 pointer-events-none z-10">
-              <span class="px-3 py-1 rounded-full bg-[#16a34a] text-white text-[11px] font-black tracking-wide shadow-md">
-                Recent Installation
+              <span class="px-2.5 py-1 rounded-[10px] bg-[#7FC79A] text-[#1F4D36] text-[11px] font-semibold border border-[#C9DDCD]">
+                Site Video
               </span>
-              <span class="px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md text-white text-[11px] font-black border border-white/25">
+              <span class="px-2.5 py-1 rounded-[10px] bg-[#F5FAF6]/95 text-[#1F4D36] text-[11px] font-semibold border border-[#C9DDCD]">
                 {idx + 1} / {installationVideos.length}
               </span>
             </div>
 
-            <!-- Center Paused Indicator (Visible only when paused) -->
+            <!-- Center Paused Overlay -->
             <div class="video-paused-badge hidden absolute inset-0 items-center justify-center pointer-events-none z-10">
-              <div class="w-16 h-16 rounded-full bg-[#0b2559]/85 backdrop-blur-md border-2 border-white/80 text-white flex items-center justify-center shadow-2xl">
-                <svg class="w-7 h-7 translate-x-0.5 fill-current" viewBox="0 0 24 24">
+              <div class="w-14 h-14 rounded-full bg-[#F5FAF6]/95 backdrop-blur-sm border border-[#2F8F5B] text-[#2F8F5B] flex items-center justify-center shadow-[0_6px_24px_rgba(47,143,91,0.10)]">
+                <svg class="w-6 h-6 translate-x-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M8 5v14l11-7z" />
                 </svg>
               </div>
             </div>
 
-            <!-- Bottom Card Bar: Pause / Resume Toggle -->
+            <!-- Bottom Controls -->
             <div class="absolute bottom-3.5 inset-x-3.5 flex items-center justify-between gap-2 z-20">
-              <span class="text-xs font-extrabold text-white/95 drop-shadow-sm truncate">
+              <span class="text-xs font-semibold text-[#1F4D36] truncate bg-[#F5FAF6]/90 px-2.5 py-1 rounded-[10px] border border-[#C9DDCD]">
                 {vid.label}
               </span>
 
               <button
                 type="button"
-                class="card-play-pause-btn px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-[#16a34a] text-[#0b2559] hover:text-white text-xs font-black shadow-lg border border-[#a9dfc0] flex items-center gap-1.5 transition-all duration-200 active:scale-95 cursor-pointer"
-                aria-label="Pause or Resume Video"
+                class="card-play-pause-btn px-3 py-1.5 rounded-[12px] bg-[#2F8F5B] hover:bg-[#237548] text-[#F5FAF6] text-xs font-semibold shadow-[0_6px_24px_rgba(47,143,91,0.10)] flex items-center gap-1.5 transition-colors cursor-pointer"
+                aria-label={`Pause or play ${vid.label}`}
               >
                 <span class="btn-icon-pause flex items-center gap-1">
-                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
                   </svg>
                   <span>Pause</span>
                 </span>
                 <span class="btn-icon-play hidden items-center gap-1">
-                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M8 5v14l11-7z" />
                   </svg>
-                  <span>Resume</span>
+                  <span>Play</span>
                 </span>
               </button>
             </div>
@@ -130,31 +137,31 @@ const installationVideos = [
         ))}
       </div>
 
-      <!-- Right Swipe Button -->
       <button
         id="video-deck-next"
         type="button"
-        class="flex absolute right-0 sm:right-4 md:right-12 lg:right-24 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-[#0b2559] text-[#0b2559] hover:text-white border-2 border-[#a9dfc0] hover:border-[#0b2559] items-center justify-center shadow-lg hover:shadow-xl transition-all duration-250 hover:scale-110 active:scale-95 cursor-pointer"
-        aria-label="Next Installation Video"
+        class="flex absolute right-0 sm:right-4 md:right-12 lg:right-24 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#F5FAF6] hover:bg-[#2F8F5B] text-[#1F4D36] hover:text-[#F5FAF6] border border-[#C9DDCD] items-center justify-center shadow-[0_6px_24px_rgba(47,143,91,0.10)] transition-colors cursor-pointer"
+        aria-label="Next installation video"
       >
-        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
       </button>
 
     </div>
 
-    <!-- Bottom Card Selector Pills -->
-    <div class="mt-6 flex items-center justify-center gap-2.5">
+    <!-- Bottom Selector Tabs -->
+    <div class="mt-7 flex items-center justify-center gap-2.5">
       {installationVideos.map((_, idx) => (
         <button
           type="button"
-          class={`video-deck-pill px-4 py-1.5 rounded-full text-xs font-black transition-all duration-300 cursor-pointer border ${
+          class={`video-deck-pill px-4 py-2 rounded-[12px] text-xs font-semibold transition-colors cursor-pointer border ${
             idx === 0
-              ? 'bg-[#0b2559] text-white border-[#0b2559] shadow-md'
-              : 'bg-[#f8fefb] text-[#0b2559] border-[#a9dfc0] hover:bg-[#d8f4e2] hover:border-[#0b2559]'
+              ? 'bg-[#2F8F5B] text-[#F5FAF6] border-[#2F8F5B]'
+              : 'bg-[#F5FAF6] text-[#1F4D36] border-[#C9DDCD] hover:border-[#2F8F5B]'
           }`}
           data-pill-index={idx}
+          aria-pressed={idx === 0 ? "true" : "false"}
         >
           Installation {idx + 1}
         </button>
@@ -175,9 +182,17 @@ const installationVideos = [
 
     if (!viewport || cards.length === 0) return;
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let activeIndex = 0;
     let isSectionVisible = false;
-    const manuallyPaused = cards.map(() => false);
+    const manuallyPaused = cards.map(() => prefersReducedMotion);
+
+    function ensureVideoSource(video: HTMLVideoElement | null) {
+      if (!video) return;
+      if (!video.getAttribute('src') && video.dataset.src) {
+        video.src = video.dataset.src;
+      }
+    }
 
     function enforceVideoMute(video: HTMLVideoElement) {
       if (!video.muted) video.muted = true;
@@ -211,8 +226,11 @@ const installationVideos = [
       const video = activeCard?.querySelector('.deck-video') as HTMLVideoElement | null;
       if (!video) return;
       enforceVideoMute(video);
-      if (!manuallyPaused[activeIndex] && video.paused) {
-        video.play().catch(() => {});
+      if (!manuallyPaused[activeIndex]) {
+        ensureVideoSource(video);
+        if (video.paused) {
+          video.play().catch(() => {});
+        }
       }
     }
 
@@ -225,45 +243,46 @@ const installationVideos = [
         const video = card.querySelector('.deck-video') as HTMLVideoElement | null;
         if (idx === activeIndex) {
           card.classList.remove(
-            'z-10', 'translate-x-[30%]', 'sm:translate-x-[55%]',
-            '-translate-x-[30%]', 'sm:-translate-x-[55%]',
-            'scale-[0.86]', 'rotate-3', '-rotate-3', 'opacity-65',
-            'border-[#a9dfc0]', 'cursor-pointer'
+            'z-10', 'translate-x-[28%]', 'sm:translate-x-[52%]',
+            '-translate-x-[28%]', 'sm:-translate-x-[52%]',
+            'scale-[0.88]', 'rotate-2', '-rotate-2', 'opacity-75',
+            'border-[#C9DDCD]', 'cursor-pointer'
           );
-          card.classList.add('z-20', 'translate-x-0', 'scale-100', 'rotate-0', 'opacity-100', 'border-[#0b2559]');
+          card.classList.add('z-20', 'translate-x-0', 'scale-100', 'rotate-0', 'opacity-100', 'border-[#2F8F5B]');
           if (video) {
             enforceVideoMute(video);
             if (isSectionVisible && !manuallyPaused[idx]) {
+              ensureVideoSource(video);
               video.play().catch(() => {});
             }
           }
         } else {
-          // Pause inactive video immediately so only one video plays at a time
           if (video && !video.paused) {
             video.pause();
           }
-          card.classList.remove('z-20', 'translate-x-0', 'scale-100', 'rotate-0', 'opacity-100', 'border-[#0b2559]');
+          card.classList.remove('z-20', 'translate-x-0', 'scale-100', 'rotate-0', 'opacity-100', 'border-[#2F8F5B]');
           const isToRight = idx > activeIndex || (activeIndex === cards.length - 1 && idx === 0 && cards.length > 2);
           card.classList.remove(
-            'translate-x-[30%]', 'sm:translate-x-[55%]', 'rotate-3',
-            '-translate-x-[30%]', 'sm:-translate-x-[55%]', '-rotate-3'
+            'translate-x-[28%]', 'sm:translate-x-[52%]', 'rotate-2',
+            '-translate-x-[28%]', 'sm:-translate-x-[52%]', '-rotate-2'
           );
           if (isToRight) {
-            card.classList.add('z-10', 'translate-x-[30%]', 'sm:translate-x-[55%]', 'scale-[0.86]', 'rotate-3', 'opacity-65', 'border-[#a9dfc0]', 'cursor-pointer');
+            card.classList.add('z-10', 'translate-x-[28%]', 'sm:translate-x-[52%]', 'scale-[0.88]', 'rotate-2', 'opacity-75', 'border-[#C9DDCD]', 'cursor-pointer');
           } else {
-            card.classList.add('z-10', '-translate-x-[30%]', 'sm:-translate-x-[55%]', 'scale-[0.86]', '-rotate-3', 'opacity-65', 'border-[#a9dfc0]', 'cursor-pointer');
+            card.classList.add('z-10', '-translate-x-[28%]', 'sm:-translate-x-[52%]', 'scale-[0.88]', '-rotate-2', 'opacity-75', 'border-[#C9DDCD]', 'cursor-pointer');
           }
         }
         syncCardUI(idx);
       });
 
       pills.forEach((pill, idx) => {
+        pill.setAttribute('aria-pressed', idx === activeIndex ? 'true' : 'false');
         if (idx === activeIndex) {
-          pill.classList.add('bg-[#0b2559]', 'text-white', 'border-[#0b2559]', 'shadow-md');
-          pill.classList.remove('bg-[#f8fefb]', 'text-[#0b2559]', 'border-[#a9dfc0]');
+          pill.classList.add('bg-[#2F8F5B]', 'text-[#F5FAF6]', 'border-[#2F8F5B]');
+          pill.classList.remove('bg-[#F5FAF6]', 'text-[#1F4D36]', 'border-[#C9DDCD]');
         } else {
-          pill.classList.remove('bg-[#0b2559]', 'text-white', 'border-[#0b2559]', 'shadow-md');
-          pill.classList.add('bg-[#f8fefb]', 'text-[#0b2559]', 'border-[#a9dfc0]');
+          pill.classList.remove('bg-[#2F8F5B]', 'text-[#F5FAF6]', 'border-[#2F8F5B]');
+          pill.classList.add('bg-[#F5FAF6]', 'text-[#1F4D36]', 'border-[#C9DDCD]');
         }
       });
     }
@@ -276,6 +295,7 @@ const installationVideos = [
 
       if (video.paused) {
         manuallyPaused[idx] = false;
+        ensureVideoSource(video);
         video.play().catch(() => {});
       } else {
         manuallyPaused[idx] = true;
@@ -284,7 +304,6 @@ const installationVideos = [
       syncCardUI(idx);
     }
 
-    // Bind video listeners & card interactions
     cards.forEach((card, idx) => {
       const video = card.querySelector('.deck-video') as HTMLVideoElement | null;
       const playPauseBtn = card.querySelector('.card-play-pause-btn');
@@ -326,7 +345,6 @@ const installationVideos = [
       });
     });
 
-    // Touch & Mouse Swipe Gestures
     let startX = 0;
     let currentX = 0;
     let isPointerDown = false;
@@ -378,7 +396,6 @@ const installationVideos = [
       setTimeout(() => { didDrag = false; }, 50);
     });
 
-    // Viewport visibility: auto-play only active card when visible, pause when off-screen
     if (section && 'IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -390,7 +407,7 @@ const installationVideos = [
             activeVideo.pause();
           }
         });
-      }, { threshold: 0.25 });
+      }, { threshold: 0.2, rootMargin: '120px 0px' });
       observer.observe(section);
     } else {
       isSectionVisible = true;
@@ -407,7 +424,6 @@ const installationVideos = [
       }
     });
 
-    // Initialize Card 1 cleanly
     setActiveCard(0);
   })();
 </script>

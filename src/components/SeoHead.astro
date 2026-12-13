@@ -9,93 +9,96 @@ export interface Props {
 }
 
 const {
-  title = "Hari Enterprises | #1 Safety Nets in Chennai | Balcony & Pigeon Nets",
-  description = "Hari Enterprises is Chennai's leading safety nets installer. 100% Garware nylon balcony safety nets, pigeon anti-bird nets & 316 invisible grills. 5-10 yrs warranty. Free same-day inspection!",
-  canonical = Astro.url.href,
-  image = "/images/logo.png",
+  title = "Safety Nets & Invisible Grills in Chennai | Hari Enterprises",
+  description = "Professional balcony safety nets, anti-bird pigeon nets, and Grade 316 stainless steel invisible grills in Chennai. Free doorstep site inspection and measurement.",
+  canonical,
+  image = "/images/balcony-safety-nets.webp",
   type = "website",
   schema
 } = Astro.props;
 
 const siteBase = Astro.site ? Astro.site.toString() : "https://harienterpriseschennai.com";
+const canonicalUrl = canonical
+  ? (canonical.startsWith('http') ? canonical : new URL(canonical, siteBase).href)
+  : new URL(Astro.url.pathname, siteBase).href;
 const absoluteImage = image.startsWith('http') ? image : new URL(image, siteBase).href;
 
 const defaultSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "name": "Hari Enterprises - Safety Nets Chennai",
-  "image": "https://harienterpriseschennai.com/images/logo.png",
-  "@id": "https://harienterpriseschennai.com",
-  "url": "https://harienterpriseschennai.com",
+  "name": "Hari Enterprises",
+  "description": "Architectural safety nets, anti-bird pigeon netting, and Grade 316 marine stainless steel invisible grill installations across Chennai.",
+  "image": new URL("/images/logo.webp", siteBase).href,
+  "@id": siteBase,
+  "url": siteBase,
   "telephone": "+918220408240",
-  "email": "harienterprises415@gmail.com",
-  "priceRange": "₹₹",
+  "email": "hariinvisiblegrill@gmail.com",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "No. 24, Velachery Main Road, Near Vijayanagar Bus Terminus",
+    "streetAddress": "24, Vallalpari Nagar Main St",
     "addressLocality": "Chennai",
     "addressRegion": "Tamil Nadu",
-    "postalCode": "600042",
+    "postalCode": "600100",
     "addressCountry": "IN"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 12.9815,
-    "longitude": 80.2180
   },
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "07:00",
-      "closes": "21:30"
+      "opens": "09:00",
+      "closes": "21:00"
     }
   ],
   "areaServed": [
     { "@type": "City", "name": "Chennai" },
-    { "@type": "Place", "name": "OMR Chennai" },
     { "@type": "Place", "name": "Velachery" },
-    { "@type": "Place", "name": "Anna Nagar" },
-    { "@type": "Place", "name": "Porur" },
-    { "@type": "Place", "name": "Tambaram" },
+    { "@type": "Place", "name": "OMR" },
     { "@type": "Place", "name": "Adyar" },
-    { "@type": "Place", "name": "T Nagar" }
+    { "@type": "Place", "name": "Madipakkam" },
+    { "@type": "Place", "name": "Medavakkam" },
+    { "@type": "Place", "name": "Tambaram" }
   ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "2850",
-    "bestRating": "5",
-    "worstRating": "1"
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Safety Nets & Invisible Grill Services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Balcony Safety Nets" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pigeon & Anti-Bird Nets" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Invisible Grills (Grade 316)" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Children & Pet Safety Nets" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Box Cricket Practice & Sports Nets" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Duct Area & Building Safety Nets" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ceiling Cloth Drying Hangers" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Staircase & Open Terrace Nets" } }
+    ]
   }
 };
 ---
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
-<meta name="title" content={title} />
 <meta name="description" content={description} />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 <meta name="robots" content="index, follow" />
-<link rel="canonical" href={canonical} />
+<link rel="canonical" href={canonicalUrl} />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />
-<meta property="og:url" content={canonical} />
+<meta property="og:url" content={canonicalUrl} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={absoluteImage} />
-<meta property="og:site_name" content="Hari Enterprises Chennai" />
+<meta property="og:site_name" content="Hari Enterprises" />
 <meta property="og:locale" content="en_IN" />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:url" content={canonical} />
+<meta name="twitter:url" content={canonicalUrl} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={absoluteImage} />
 
-<!-- Geo Meta Tags for Chennai Targeting -->
+<!-- Geo Meta Tags for Chennai Service Area -->
 <meta name="geo.region" content="IN-TN" />
 <meta name="geo.placename" content="Chennai" />
 <meta name="geo.position" content="12.9815;80.2180" />

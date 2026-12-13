@@ -5,10 +5,11 @@ export interface ServiceItem {
   shortDesc: string;
   fullDesc: string;
   features: string[];
-  warranty: string;
   material: string;
   badge?: string;
   image: string;
+  width: number;
+  height: number;
   specifications: {
     label: string;
     value: string;
@@ -21,231 +22,239 @@ export const servicesData: ServiceItem[] = [
     id: 'balcony-safety-nets',
     slug: 'balcony-safety-nets',
     title: 'Balcony Safety Nets',
-    shortDesc: 'Garware virgin nylon & HDPE netting ensuring 100% child and pet safety without blocking sunlight or coastal breeze in Chennai.',
-    fullDesc: 'Hari Enterprises provides Chennai’s most reliable Balcony Safety Nets installed with Grade 316 marine stainless steel anchors. Built with 100% virgin polymer Garware materials, our balcony nets withstand Chennai’s coastal heat and strong winds while blending cleanly into high-rise apartment architecture.',
+    shortDesc: 'UV-stabilized Garware nylon and HDPE netting for dependable child and pet safety without obstructing daylight or coastal airflow.',
+    fullDesc: 'Hari Enterprises installs high-tensile Garware Balcony Safety Nets anchored with Grade 316 marine stainless steel fasteners. Designed for Chennai apartments and high-rise residences, the transparent polymer mesh resists UV heat and coastal humidity while blending neatly with modern architecture.',
     features: [
-      'Genuine Garware IS:5175 certified high-tensile nylon',
-      'Tested to withstand up to 250 kg breaking load',
-      'UV-stabilized for 10+ years against Chennai coastal heat',
-      'Maintains 100% natural airflow and scenic panoramic view',
-      'Custom millimeter fitting for all balcony curves and railings'
+      'Garware IS:5175 grade high-tensile nylon & HDPE mesh',
+      'Engineered for high breaking load resistance',
+      'UV-stabilized for coastal heat and sunlight exposure',
+      'Preserves natural ventilation and panoramic skyline views',
+      'Custom-fitted to balcony curves, railings, and parapets'
     ],
-    warranty: '5 - 10 Years Warranty',
-    material: 'Garware Monofilament 0.8mm - 2.5mm HDPE',
+    material: 'Garware Monofilament 0.8mm – 2.5mm HDPE',
     image: '/images/balcony-safety-nets.webp',
+    width: 768,
+    height: 1024,
     specifications: [
       { label: 'Mesh Size', value: '25mm / 30mm square aperture' },
-      { label: 'Tensile Strength', value: '250 kg load tested' },
-      { label: 'Fasteners', value: '316 Marine Stainless Steel anchor hooks' },
-      { label: 'Durability', value: 'UV treated for coastal Chennai climate' },
-      { label: 'Installation', value: 'Same-day completion (2 to 3 hours)' }
+      { label: 'Fasteners', value: 'Grade 316 Marine Stainless Steel anchor hooks' },
+      { label: 'UV Protection', value: 'UV-stabilized polymer for coastal Chennai weather' },
+      { label: 'Fitting Method', value: 'Custom perimeter wire & tensioned anchoring' },
+      { label: 'Site Survey', value: 'Free doorstep measurement & material samples' }
     ],
     benefits: [
-      'Complete peace of mind for families with active toddlers and pets',
-      'Stops clothes, toys, and accidental household items from falling',
-      'Ultra-clean semi-transparent look from ground level',
-      '100% rust-proof and weather-proof'
+      'Added peace of mind for families with active toddlers and pets',
+      'Helps prevent accidental drops of clothes, toys, and household items',
+      'Discreet, semi-transparent profile from exterior ground level',
+      'Weather-resistant and corrosion-resistant stainless steel hardware'
     ]
   },
   {
     id: 'pigeon-nets-for-balcony',
     slug: 'pigeon-nets-for-balcony',
     title: 'Pigeon & Anti-Bird Nets',
-    shortDesc: 'Humane, transparent netting preventing pigeons from nesting on balconies, AC units, and window ledges without harming any birds.',
-    fullDesc: 'Pigeon droppings carry disease-causing pathogens and foul odor in Chennai apartments. Hari Enterprises installs humane, non-injurious, UV-stabilized pigeon nets that permanently block bird entry while preserving your scenic balcony view and ventilation.',
+    shortDesc: 'Humane, discreet netting that blocks pigeons from nesting on balconies, AC units, and window ledges without harming birds.',
+    fullDesc: 'Pigeon droppings and nesting debris create hygiene concerns on balconies and outdoor AC ledges. Hari Enterprises installs humane, non-injurious, UV-stabilized anti-bird nets that block bird entry cleanly while maintaining full natural light and fresh air.',
     features: [
-      '100% Humane & bird-friendly (No injury or entanglement)',
-      'Permanent protection against acidic bird droppings',
-      'Protects expensive AC outdoor units from feather clogging',
-      'Ultra-thin transparent monofilament mesh',
-      'Zero maintenance required once installed'
+      'Humane, non-injurious barrier (no entanglement)',
+      'Protects balconies and railings from acidic bird droppings',
+      'Shields outdoor AC units from feathers and nesting debris',
+      'Fine, low-visibility monofilament mesh profile',
+      'Washable and low-maintenance architectural finish'
     ],
-    warranty: '5 Years Replacement Warranty',
     material: 'UV-Treated Garware High-Density Nylon',
     image: '/images/pigeon-nets.webp',
+    width: 768,
+    height: 1024,
     specifications: [
-      { label: 'Mesh Aperture', value: '25mm (Stops pigeons & small birds)' },
-      { label: 'Mesh Color', value: 'Transparent Pearl / Soft White' },
-      { label: 'UV Resistance', value: '10,000+ hours solar UV protection' },
-      { label: 'Anchoring', value: 'Stainless steel eye-bolts with lead anchors' },
-      { label: 'Cleaning', value: 'Easily washable with water spray' }
+      { label: 'Mesh Aperture', value: '25mm (blocks pigeons and small birds)' },
+      { label: 'Mesh Finish', value: 'Translucent Pearl / Neutral Tint' },
+      { label: 'UV Resistance', value: 'Solar UV stabilized monofilament' },
+      { label: 'Anchoring', value: 'Stainless steel eye-bolts with wall plugs' },
+      { label: 'Maintenance', value: 'Easily washable with water spray' }
     ],
     benefits: [
-      'Eliminates foul bird odor, parasitic bird mites, and health hazards',
-      'Keeps balcony tiles and plants clean and hygienic',
-      'Protects AC inverter outdoor units from damage',
-      'Maintains clean airflow and bright natural sunlight'
+      'Helps eliminate bird droppings, mites, and unpleasant odors',
+      'Keeps balcony floors, planters, and drying zones hygienic',
+      'Protects split AC outdoor condensers from nesting damage',
+      'Allows uninterrupted natural daylight and cross-ventilation'
     ]
   },
   {
     id: 'invisible-grills',
     slug: 'invisible-grills',
     title: 'Invisible Grills (Grade 316)',
-    shortDesc: 'Ultra-modern 316 Marine Grade stainless steel cables with 400kg+ tensile strength for panoramic, unblocked Chennai skyline views.',
-    fullDesc: 'Upgrade your high-rise flat into a modern architectural luxury. Hari Enterprises Invisible Grills are engineered with imported Grade 316 Marine Stainless Steel cables encased in transparent protective nylon. They provide child safety with 400kg+ tensile strength without the heavy cage feeling of iron grills.',
+    shortDesc: 'Architectural Grade 316 marine stainless steel cable systems delivering high-rise safety with unobstructed skyline views.',
+    fullDesc: 'Designed for contemporary apartments and sea-facing balconies, Hari Enterprises Invisible Grills combine Grade 316 marine-grade stainless steel cables with protective nylon sleeving and heavy-duty anodized aluminum tracks—replacing bulky iron bars with a clean, open aesthetic.',
     features: [
-      'Grade 316 Marine Stainless Steel (Never rusts in coastal air)',
-      'Tensile breaking strength exceeding 400+ kg per cable',
-      'Clear nylon sheath for smooth child-safe touch',
-      'Unobstructed 180-degree panoramic skyline and sea view',
-      'Quick emergency cutting mechanism for fire safety'
+      'Grade 316 marine stainless steel built for coastal humidity',
+      'High-tensile tensioned cable architecture',
+      'Protective clear nylon sleeve for a smooth, child-safe touch',
+      'Unobstructed 180-degree daylight and exterior views',
+      'Quick-release cutting access for emergency preparedness'
     ],
-    warranty: '10 Years Replacement Warranty',
-    material: '316 Marine Stainless Steel (2.5mm / 3.0mm)',
+    material: 'Grade 316 Marine Stainless Steel (2.5mm / 3.0mm)',
     image: '/images/invisible-grills.webp',
+    width: 768,
+    height: 1024,
     specifications: [
-      { label: 'Cable Diameter', value: '2.5mm / 3.0mm coated steel' },
-      { label: 'Cable Gap', value: '2 inches (50mm) / 3 inches (75mm)' },
-      { label: 'Frame Channel', value: 'Heavy Duty Anodized Aluminum' },
-      { label: 'Corrosion Class', value: 'Grade 316 Marine (Sea breeze immune)' },
-      { label: 'Orientation', value: 'Vertical or Horizontal layout' }
+      { label: 'Cable Diameter', value: '2.5mm / 3.0mm nylon-coated steel' },
+      { label: 'Cable Spacing', value: '2 inches (50mm) / 3 inches (75mm)' },
+      { label: 'Frame Channel', value: 'Heavy-Duty Anodized Aluminum Track' },
+      { label: 'Steel Grade', value: 'Grade 316 Marine Stainless Steel' },
+      { label: 'Orientation', value: 'Vertical or Horizontal custom layout' }
     ],
     benefits: [
-      'Eliminates the dark cage feeling of traditional iron grills',
-      'Permits 100% natural sunlight and fresh Chennai sea air',
-      'Enhances the resale value and elegance of your apartment',
-      'Child and pet safe spacing'
+      'Replaces heavy, cage-like iron grilles with sleek vertical cables',
+      'Permits maximum natural light and coastal breeze',
+      'Maintains exterior building elevation and modern architectural lines',
+      'Precision spacing tailored for children and apartment pets'
     ]
   },
   {
     id: 'children-safety-nets',
     slug: 'children-safety-nets',
     title: 'Children & Pet Safety Nets',
-    shortDesc: 'Reinforced double-knotted braided polymer nets bridging railing gaps to prevent toddler and pet fall accidents.',
-    fullDesc: 'Modern Chennai apartment railings often have hazardous gaps. Hari Enterprises installs heavy-duty child safety nets designed specifically to prevent children and pets from slipping through railings, backed by certified impact load testing.',
+    shortDesc: 'Reinforced double-knotted polymer netting bridging wide balcony railing gaps to safeguard young children and pets.',
+    fullDesc: 'Contemporary apartment railings and sit-outs often leave wide vertical or horizontal gaps. Hari Enterprises installs reinforced child and pet safety nets engineered with tightly tensioned perimeter ropes to close off hazardous openings cleanly.',
     features: [
-      'Tested for active child bounce impact loads',
-      'Reinforced double-knotting prevents twine slippage',
-      'Zero sharp metal edges or abrasive surfaces',
-      'Chew-resistant virgin polymer for cats and dogs',
-      'Clean border finishing matching balcony woodwork'
+      'Heavy-load polymer mesh for reliable fall protection',
+      'Reinforced double-knotting resists twine shifting',
+      'Smooth polymer finish with zero sharp metal edges',
+      'Durable virgin polymer suited for cats and dogs',
+      'Neat border finishing tailored to balcony woodwork & railings'
     ],
-    warranty: '7 Years Warranty',
-    material: 'Multi-strand Braided Virgin Polymer',
+    material: 'Multi-Strand Braided Virgin Polymer',
     image: '/images/children-safety-nets.webp',
+    width: 768,
+    height: 1024,
     specifications: [
-      { label: 'Tear Resistance', value: 'Exceeds 300 kg force' },
-      { label: 'Border Rope', value: '12mm double-braided perimeter rope' },
-      { label: 'Toxicity', value: '100% Non-toxic food-safe grade' },
-      { label: 'Color', value: 'Translucent White / Soft Sand' }
+      { label: 'Construction', value: 'Multi-strand double-knotted virgin polymer' },
+      { label: 'Border Rope', value: 'Reinforced braided perimeter cord' },
+      { label: 'Finish', value: 'Non-toxic, smooth polymer strands' },
+      { label: 'Color Options', value: 'Translucent White / Soft Sand' }
     ],
     benefits: [
-      'Children can play freely on the balcony with full peace of mind',
-      'Protects pets from slipping through wide railing bars',
-      'Clean, aesthetic installation without wall damage'
+      'Safer balcony play space for toddlers and young children',
+      'Helps prevent cats and small pets from slipping through railings',
+      'Discreet, tensioned finish without cluttering the balcony'
     ]
   },
   {
     id: 'cricket-practice-nets',
     slug: 'cricket-practice-nets',
     title: 'Box Cricket Practice & Sports Nets',
-    shortDesc: 'Heavy-duty box cricket turf enclosures, practice pitches, and sports cage nets for apartments, academies, and sports grounds in Chennai.',
-    fullDesc: 'Hari Enterprises fabricates tournament-grade box cricket practice pitches, turf box enclosures, and multi-sport cage netting across Chennai. Using high-impact twisted polyethylene, our nets absorb heavy cricket ball strikes without sagging.',
+    shortDesc: 'Heavy-duty box cricket turf enclosures, practice pitches, and multi-sport cage nets for grounds, academies, and terraces.',
+    fullDesc: 'Hari Enterprises fabricates sturdy box cricket enclosures, practice pitches, and multi-sport containment nets across Chennai. Constructed with thick twisted HDPE twine and tensioned perimeter support, the enclosures absorb heavy ball impact without sagging.',
     features: [
-      'High impact absorption for genuine leather cricket balls',
+      'Impact-resistant twisted HDPE mesh for leather & tennis balls',
       'Heavy-duty boundary ropes with turnbuckles for tight tension',
-      'Custom GI pipe structural frame fabrication',
-      'Suitable for outdoor box turf, open grounds, and sports setups',
-      'UV treated to withstand intense Chennai sunlight'
+      'Custom GI pipe structural framing options',
+      'Suited for rooftop box turf, residential layouts & academies',
+      'UV-treated filament for continuous outdoor exposure'
     ],
-    warranty: '5 Years Warranty',
     material: 'High-Density Polyethylene Twisted Filament',
     image: '/images/cricket-practice-nets.webp',
+    width: 1024,
+    height: 935,
     specifications: [
       { label: 'Twine Thickness', value: '2.0mm / 2.5mm / 3.0mm' },
       { label: 'Mesh Pattern', value: 'Square 40mm / 45mm' },
-      { label: 'Support Frame', value: 'GI Pipes / Wire ropes / Pulleys' },
-      { label: 'Usage', value: 'Leather cricket ball, tennis ball' }
+      { label: 'Support Structure', value: 'GI Pipes / Wire Ropes / Pulleys' },
+      { label: 'Application', value: 'Leather ball & tennis ball practice setups' }
     ],
     benefits: [
-      'Practice cricket safely in a professional box turf enclosure without losing balls',
-      'Safe sports environment for society children',
-      'Durable, weather-proof build that lasts for years'
+      'Contained practice environment without losing balls outside the turf',
+      'Organized sports enclosure for apartment communities and schools',
+      'Weather-resistant outdoor construction built for year-round play'
     ]
   },
   {
     id: 'duct-area-safety-nets',
     slug: 'duct-area-safety-nets',
-    title: 'Duct Area & Building Shaft Nets',
-    shortDesc: 'Heavy-duty safety nets covering open plumbing shafts and utility voids in Chennai gated communities and societies.',
-    fullDesc: 'Open duct areas and plumbing shafts in Chennai towers present severe fall hazards and attract pigeon infestation. Hari Enterprises installs industrial-strength duct safety nets horizontally and vertically to safeguard maintenance workers and block pests.',
+    title: 'Duct Area & Building Safety Nets',
+    shortDesc: 'Industrial-grade safety nets covering open apartment balconies, exterior elevations, plumbing shafts, and vertical utility voids in multi-storey buildings.',
+    fullDesc: 'Open service ducts, balconies, and utility shafts in multi-storey buildings pose fall hazards and attract pigeons and debris. Hari Enterprises installs heavy-duty horizontal and vertical building safety netting to secure open elevations and shafts while keeping airflow unobstructed.',
     features: [
-      'Prevents maintenance staff or residents from falling into open shafts',
-      'Stops trash, dead birds, and debris accumulation in deep shafts',
-      'Blocks pigeons and rodents from entering bathroom exhaust areas',
-      'Allows unobstructed ventilation and plumbing access',
-      'Compliant with residential welfare association (RWA) guidelines'
+      'Secures open shafts and multi-floor elevations safely',
+      'Helps prevent debris, litter, and bird nesting inside voids',
+      'Blocks pigeons from entering utility exhaust openings',
+      'Maintains 100% ventilation and daylight across buildings',
+      'Suited for apartment associations and commercial towers'
     ],
-    warranty: '5 - 8 Years Warranty',
     material: 'Garware Heavy Industrial Polyamide / HDPE',
     image: '/images/duct-area-safety-nets.webp',
+    width: 675,
+    height: 1024,
     specifications: [
-      { label: 'Load Rating', value: 'Horizontal fall arrest up to 200 kg' },
-      { label: 'Anchor System', value: 'Heavy Duty Expansion Anchor Bolts' },
-      { label: 'Ventilation', value: '100% Free natural airflow' },
-      { label: 'Mesh Gauge', value: '30mm / 40mm industrial gauge' }
+      { label: 'Mounting Pattern', value: 'Horizontal & vertical void tensioning' },
+      { label: 'Anchor System', value: 'Heavy-duty stainless expansion anchor bolts' },
+      { label: 'Ventilation', value: 'Full unobstructed air circulation' },
+      { label: 'Mesh Gauge', value: '30mm / 40mm heavy industrial gauge' }
     ],
     benefits: [
-      'Saves societies heavy recurring costs in shaft cleaning',
-      'Ensures worker safety during plumbing and exterior painting',
-      'Keeps the entire apartment complex clean and pest-free'
+      'Reduces recurring shaft cleaning effort for housing societies',
+      'Improves safety for maintenance teams working near utility voids',
+      'Keeps exhaust and plumbing corridors cleaner and bird-free'
     ]
   },
   {
     id: 'cloth-drying-hangers',
     slug: 'cloth-drying-hangers',
     title: 'Ceiling Cloth Drying Hangers',
-    shortDesc: 'Space-saving ceiling-mounted stainless steel pulley cloth drying hangers for apartments and balconies across Chennai.',
-    fullDesc: 'Upgrade your apartment balcony with Hari Enterprises heavy-duty Ceiling Cloth Drying Hangers. Engineered with 100% rust-proof Grade 304 stainless steel pipes and high-durability nylon pulley ropes, each pipe operates individually so you can easily pull down, hang wet clothes, and pull back up to the ceiling without losing floor space or balcony aesthetics.',
+    shortDesc: 'Space-saving ceiling-mounted Grade 304 stainless steel pulley cloth drying systems for modern apartment balconies.',
+    fullDesc: 'Reclaim valuable balcony floor space with Hari Enterprises Ceiling Cloth Drying Hangers. Built with rust-resistant Grade 304 stainless steel rods and smooth individual pulley ropes, each rod lowers independently for effortless loading and lifts cleanly out of the way.',
     features: [
-      '100% Rust-proof Grade 304 Stainless Steel pipes',
-      'Individual pulley mechanism for smooth up-and-down operation',
-      'Heavy load bearing capacity: up to 25 kg per pipe',
-      'Frees up 100% balcony floor space and keeps clothes dry faster',
-      'Weather-proof nylon ropes with brass/nylon pulley wheels'
+      'Rust-resistant Grade 304 stainless steel drying rods',
+      'Independent pulley system for individual rod lowering',
+      'Compact ceiling installation frees up 100% floor area',
+      'Braided high-tensile nylon cords with durable pulleys',
+      'Available in custom lengths tailored to balcony dimensions'
     ],
-    warranty: '3 - 5 Years Warranty',
-    material: 'Grade 304 Stainless Steel & Heavy Duty Nylon Pulleys',
+    material: 'Grade 304 Stainless Steel & Braided Nylon Pulleys',
     image: '/images/cloth-drying-hangers.webp',
+    width: 576,
+    height: 1024,
     specifications: [
-      { label: 'Pipe Material', value: 'Grade 304 Rust-Proof Stainless Steel' },
-      { label: 'Configuration', value: '4 / 6 / 8 Individual Pulley Pipes' },
-      { label: 'Pipe Length', value: '4ft / 5ft / 6ft / 7ft / 8ft custom sizes' },
-      { label: 'Rope System', value: 'UV-resistant high-tensile braided nylon cord' },
-      { label: 'Mounting Type', value: 'Ceiling mounted with heavy-duty metal anchor fasteners' }
+      { label: 'Rod Material', value: 'Grade 304 Stainless Steel pipes' },
+      { label: 'Configurations', value: '4 / 6 / 8 Individual Pulley Rods' },
+      { label: 'Rod Lengths', value: '4ft / 5ft / 6ft / 7ft / 8ft custom options' },
+      { label: 'Cord System', value: 'UV-resistant braided nylon pulley rope' },
+      { label: 'Mounting', value: 'Ceiling-anchored metal brackets' }
     ],
     benefits: [
-      '100% floor-free balcony space for relaxation and plants',
-      'Takes advantage of natural ceiling warmth for quicker drying',
-      'Easy to operate for elders and homemakers without reaching high',
-      'Aesthetic, clutter-free look for modern Chennai apartments'
+      'Leaves balcony floor open for seating, plants, and movement',
+      'Elevates laundry toward warm ceiling airflow for faster drying',
+      'Smooth, effortless pulley operation suitable for daily family use',
+      'Clean, organized appearance inside modern residential balconies'
     ]
   },
   {
     id: 'staircase-safety-nets',
     slug: 'staircase-safety-nets',
     title: 'Staircase & Open Terrace Nets',
-    shortDesc: 'Protective vertical netting for open spiral staircases, duplex interior cutouts, shopping malls, and school stairwells.',
-    fullDesc: 'Duplex villas, schools, and modern apartments often have open well staircases with dangerous drops. Hari Enterprises designs elegant, tailor-made staircase safety nets that seamlessly blend with interior woodwork and balustrades.',
+    shortDesc: 'Architectural vertical safety netting for open spiral staircases, duplex interiors, schools, and rooftop terraces.',
+    fullDesc: 'Duplex residences, schools, and open-plan interiors with open staircases or rooftop terraces benefit from unobtrusive vertical barrier netting. Hari Enterprises custom-fits staircase nets neatly alongside timber, glass, or steel balustrades.',
     features: [
-      'Protects young children and elders from falling through staircase gaps',
-      'Custom styled with neat borders matching interior decoration',
-      'Zero obstruction to movement or staircase lighting',
-      'Tightly tensioned so children cannot push their heads through',
-      'Clean installation without damaging marble or wood'
+      'Protects children and elders around open stairwell drops',
+      'Clean border detailing tailored to interior finishes',
+      'Maintains natural interior light and open sightlines',
+      'Tightly tensioned vertical span to close open gaps',
+      'Careful installation protecting marble, tile, and wood surfaces'
     ],
-    warranty: '5 Years Warranty',
-    material: 'Soft-touch Virgin Nylon Monofilament',
+    material: 'Soft-Touch Virgin Nylon Monofilament',
     image: '/images/staircase-safety-nets.webp',
+    width: 935,
+    height: 1024,
     specifications: [
-      { label: 'Impact Absorption', value: '180 kg tested' },
-      { label: 'Finish', value: 'Sleek Transparent / Pearl White' },
-      { label: 'Hardware', value: 'Concealed anchor clips' }
+      { label: 'Finish', value: 'Sleek Transparent / Neutral White' },
+      { label: 'Hardware', value: 'Discreet concealed anchor clips' },
+      { label: 'Application', value: 'Duplex stairwells, atriums, open terraces' }
     ],
     benefits: [
-      'Total safety for children and seniors navigating staircases',
-      'Preserves modern open-concept architectural aesthetics',
-      'Fast, clean, dust-free installation'
+      'Added safety for children and elders navigating multi-level stairs',
+      'Preserves open-concept architectural sightlines and daylight',
+      'Clean, dust-controlled installation in finished interiors'
     ]
   }
 ];

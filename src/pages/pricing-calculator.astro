@@ -5,36 +5,34 @@ import ProcessSteps from '../components/ProcessSteps.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 ---
 
-<Layout 
+<Layout
   title="Free Balcony Inspection & Measurement Chennai | Hari Enterprises"
-  description="Book free balcony measurement & sample net inspection in Chennai. Our technician visits your apartment within 60 minutes with Garware net samples."
+  description="Book a free balcony measurement and material sample inspection in Chennai. Hari Enterprises technicians visit your flat with Garware nets and Grade 316 invisible grill samples."
 >
-  <!-- Hero Banner in Bright Light Green -->
-  <section class="py-16 sm:py-20 bg-[#ebf9f0] border-b border-[#a9dfc0] text-center relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#d8f4e2] text-[#0b2559] border border-[#a9dfc0] text-xs font-black uppercase tracking-wider mb-4 shadow-xs">
-        <span>⚡</span> 100% Free Doorstep Visit
+  <section class="hero-sage-gradient py-14 sm:py-20 border-b border-[#C9DDCD] text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-semibold uppercase tracking-[0.16em] text-[#2F8F5B] mb-3">
+        Complimentary Site Survey
       </div>
-      <h1 class="text-3xl sm:text-5xl font-black text-[#0b2559] tracking-tight">
-        Free Balcony Inspection & <span class="text-[#15803d]">Measurement</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F4D36] tracking-tight">
+        Free Balcony Inspection &amp; Measurement
       </h1>
-      <p class="text-[#163526] text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed font-medium">
-        Our certified Chennai technicians arrive at your flat within 60 minutes with genuine Garware net samples, take exact measurements, and give you an exact customized quote.
+      <p class="text-[#3F5E4C] text-sm sm:text-base max-w-2xl mx-auto mt-4 leading-relaxed">
+        Schedule a zero-obligation doorstep visit in Chennai. Compare physical Garware net swatches and Grade 316 stainless steel cables before confirming your quote.
       </p>
     </div>
   </section>
 
-  <!-- Quote Form Section -->
-  <section class="py-16 bg-[#ebf9f0]" id="quote-section">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <QuoteForm 
+  <section class="py-16 sm:py-20 bg-[#EEF5EF]" id="quote-section">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <QuoteForm
         formId="measurement-page-quote"
-        title="Schedule Your 60-Minute Inspection"
-        subtitle="Zero inspection fee. Certified technician with sample netting."
+        title="Schedule Your Free Inspection"
+        subtitle="Zero visit fee. Physical sample swatches and exact measurement on site."
       />
     </div>
   </section>
 
-  <ProcessSteps />
-  <FaqAccordion />
+  <ProcessSteps bgVariant="alt" />
+  <FaqAccordion bgVariant="base" />
 </Layout>

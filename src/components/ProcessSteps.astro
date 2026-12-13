@@ -1,81 +1,75 @@
 ---
+export interface Props {
+  bgVariant?: 'base' | 'alt';
+}
+
+const { bgVariant = 'base' } = Astro.props;
+const sectionBg = bgVariant === 'alt' ? 'bg-[#E1EEE4]' : 'bg-[#EEF5EF]';
+
 const steps = [
   {
     step: '01',
-    title: 'Instant Free Site Visit (60 Mins)',
-    desc: 'Call or book our inspection form. Our certified technician arrives at your Chennai flat within 60 minutes with actual Garware net samples.',
+    title: 'Free Site Visit & Samples',
+    desc: 'Schedule an appointment online or by phone. Our technician visits your flat with physical Garware net and steel hardware samples.',
     badge: 'Zero Visit Fee'
   },
   {
     step: '02',
-    title: 'Custom Fabricated Netting',
-    desc: 'Based on your exact balcony geometry, we customize high-density monofilament or Grade 316 stainless steel cable to guarantee zero sag.',
-    badge: 'Millimeter Precision'
+    title: 'Exact Balcony Measurement',
+    desc: 'We measure balcony spans, ceiling height, and railing contours carefully to plan a taut, custom-fitted barrier with zero sag.',
+    badge: 'Custom Fit'
   },
   {
     step: '03',
-    title: 'Crack-Free SS 316 Installation',
-    desc: 'Using high-precision rotary hammer drills, we fix rust-proof SS 316 anchor hooks and perimeter wire without cracking tiles or harming plaster.',
-    badge: 'Clean & No Dust'
+    title: 'Clean Tile-Safe Fitting',
+    desc: 'Using controlled drilling and rust-resistant Grade 304/316 fasteners, we anchor the perimeter securely while protecting tiles.',
+    badge: 'Neat Workmanship'
   },
   {
     step: '04',
-    title: 'Load Stress Test & Quality Check',
-    desc: 'Our technician conducts a strict load pressure test to verify full netting tension and complete safety clearance.',
-    badge: 'Safety Verified'
+    title: 'Tension & Safety Inspection',
+    desc: 'Every perimeter wire, anchor clip, and mesh tension point is checked thoroughly before final handover.',
+    badge: 'Quality Checked'
   }
 ];
 ---
 
-<section class="py-16 bg-[#ebf9f0] relative">
+<section class={`py-16 sm:py-20 ${sectionBg} border-t border-[#C9DDCD]`}>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Section Header in Navy Blue -->
-    <div class="text-center max-w-3xl mx-auto mb-12">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#d8f4e2] text-[#0b2559] mb-3 border border-[#a9dfc0] shadow-2xs">
-        <span>⚙️</span> Fast 4-Step Process
+
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-xs font-semibold uppercase tracking-[0.16em] text-[#2F8F5B] mb-2">
+        How We Work
       </div>
-      <h2 class="text-3xl sm:text-4xl font-black text-[#0b2559] tracking-tight">
-        How We Secure Your Home in <br class="hidden sm:inline" />
-        <span class="text-[#1d4ed8]">
-          Under 3 Hours
-        </span>
+      <h2 class="text-2xl sm:text-4xl font-bold text-[#1F4D36] tracking-tight">
+        Our 4-Step Installation Process
       </h2>
-      <p class="text-[#163526] text-sm sm:text-base mt-2 font-medium">
-        From your first call to complete stress-tested safety netting with zero hassle for you and your family.
+      <p class="text-[#3F5E4C] text-sm sm:text-base mt-2.5">
+        From initial measurement and sample review to tensioned, finished installation.
       </p>
     </div>
 
-    <!-- Steps Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 relative">
-      {steps.map((st, i) => (
-        <div class="relative p-7 rounded-3xl bg-[#f8fefb] hover:bg-white border border-[#a9dfc0] hover:border-[#0b2559] hover:shadow-[0_18px_36px_-12px_rgba(11,37,89,0.2),0_8px_18px_-8px_rgba(22,163,74,0.18)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
-          
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {steps.map((st) => (
+        <div class="sage-card p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <!-- Step Number Pill & Badge -->
             <div class="flex items-center justify-between mb-4">
-              <span class="text-3xl sm:text-4xl font-black text-[#0b2559] group-hover:text-[#1d4ed8] transition-colors">
+              <span class="text-2xl font-bold text-[#1F4D36] font-['Manrope',sans-serif]">
                 {st.step}
               </span>
-              <span class="text-[10px] font-black text-[#0b2559] bg-[#d8f4e2] px-2.5 py-0.5 rounded-full border border-[#a9dfc0]">
+              <span class="text-[11px] font-semibold text-[#1F4D36] bg-[#E1EEE4] px-2.5 py-1 rounded-[10px] border border-[#C9DDCD]">
                 {st.badge}
               </span>
             </div>
 
-            <h3 class="text-lg font-black text-[#0b2559] group-hover:text-[#1d4ed8] transition-colors mb-2">
+            <h3 class="text-base sm:text-lg font-bold text-[#1F4D36] mb-2">
               {st.title}
             </h3>
 
-            <p class="text-xs sm:text-sm text-[#163526] leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#3F5E4C] leading-relaxed">
               {st.desc}
             </p>
           </div>
-
-          <div class="mt-6 pt-3 border-t border-[#a9dfc0] flex items-center justify-between text-xs text-[#325846] font-bold">
-            <span>Stage {i + 1} of 4</span>
-            <span class="text-[#15803d] group-hover:translate-x-1 transition-transform">Done Same Day →</span>
-          </div>
-
         </div>
       ))}
     </div>

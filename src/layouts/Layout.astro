@@ -22,8 +22,8 @@ export interface Props {
 }
 
 const {
-  title = "Hari Enterprises | #1 Safety Nets in Chennai | Balcony & Pigeon Nets",
-  description = "Hari Enterprises is Chennai's leading safety nets installer. 100% Garware nylon balcony safety nets, pigeon anti-bird nets & 316 invisible grills. 5-10 yrs warranty. Free same-day inspection!",
+  title = "Safety Nets & Invisible Grills in Chennai | Hari Enterprises",
+  description = "Professional balcony safety nets, anti-bird pigeon nets, and Grade 316 stainless steel invisible grills in Chennai. Free doorstep site inspection and measurement.",
   canonical,
   image,
   type,
@@ -33,13 +33,22 @@ const {
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth bg-[#ebf9f0]">
+<html lang="en" class="scroll-smooth bg-[#EEF5EF]">
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#0b2559" />
+    <meta name="theme-color" content="#EEF5EF" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <!-- Clean Architectural Typography: Inter & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
     {preloadImages.map((item) => (
       <link rel="preload" as={item.as} href={item.href} type={item.type} />
     ))}
@@ -48,15 +57,22 @@ const {
       title={title}
       description={description}
       canonical={canonical}
-      image={image || "/images/logo.png"}
+      image={image || "/images/balcony-safety-nets.webp"}
       type={type}
       schema={schema}
     />
   </head>
-  <body class="min-h-screen flex flex-col bg-[#ebf9f0] text-[#163526] antialiased selection:bg-[#0b2559] selection:text-white">
+  <body class="min-h-screen flex flex-col bg-[#EEF5EF] text-[#3F5E4C] antialiased selection:bg-[#2F8F5B] selection:text-[#F5FAF6]">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-[12px] focus:bg-[#2F8F5B] focus:text-[#F5FAF6] focus:text-sm focus:font-semibold focus:shadow-[0_6px_24px_rgba(47,143,91,0.10)]"
+    >
+      Skip to main content
+    </a>
+
     <Header />
     
-    <main class="flex-grow bg-[#ebf9f0]">
+    <main id="main-content" class="flex-grow bg-[#EEF5EF]">
       <slot />
     </main>
 

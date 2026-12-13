@@ -9,7 +9,9 @@ const galleryItems = [
     category: "balcony",
     categoryName: "Balcony Safety Nets",
     image: "/images/balcony-safety-nets.webp",
-    specs: "Garware IS:5175 high tensile nylon with SS 316 anchors"
+    width: 768,
+    height: 1024,
+    specs: "Garware IS:5175 nylon mesh with SS 316 anchors"
   },
   {
     title: "Pigeon Protection Mesh Fitting",
@@ -17,15 +19,19 @@ const galleryItems = [
     category: "pigeon",
     categoryName: "Anti-Pigeon Nets",
     image: "/images/pigeon-nets.webp",
-    specs: "25mm translucent square mesh, UV stabilized polymers"
+    width: 768,
+    height: 1024,
+    specs: "25mm translucent square mesh, UV-stabilized polymers"
   },
   {
-    title: "316 Marine Invisible Grills Fitting",
+    title: "Grade 316 Invisible Grills Fitting",
     location: "Hiranandani Upscale, Egattur, OMR",
     category: "invisible",
     categoryName: "Invisible Grills",
     image: "/images/invisible-grills.webp",
-    specs: "Grade 316 marine stainless steel cables with nano Teflon sleeve"
+    width: 768,
+    height: 1024,
+    specs: "Grade 316 marine stainless steel cables with nylon sleeve"
   },
   {
     title: "Toddler Balcony Fall Prevention Net",
@@ -33,7 +39,9 @@ const galleryItems = [
     category: "children",
     categoryName: "Children Safety Nets",
     image: "/images/children-safety-nets.webp",
-    specs: "300kg tensile load certified double-braided netting"
+    width: 768,
+    height: 1024,
+    specs: "Reinforced double-braided polymer railing protection"
   },
   {
     title: "Box Cricket Practice Turf Net",
@@ -41,150 +49,145 @@ const galleryItems = [
     category: "cricket",
     categoryName: "Box Cricket Nets",
     image: "/images/cricket-practice-nets.webp",
-    specs: "Heavy twine tournament-grade weather-proof enclosure"
+    width: 1024,
+    height: 935,
+    specs: "Heavy-twine weather-proof HDPE practice enclosure"
   },
   {
-    title: "High-Rise Building Duct Void Netting",
-    location: "Olympia Opaline, Navalur, OMR",
+    title: "Multi-Floor Building & Duct Safety Nets",
+    location: "Sri Venkateswara Residency, Chennai",
     category: "balcony",
-    categoryName: "Duct Area Nets",
+    categoryName: "Duct & Building Safety Nets",
     image: "/images/duct-area-safety-nets.webp",
-    specs: "High-rise vertical plumbing shaft fall arrest system"
+    width: 675,
+    height: 1024,
+    specs: "Full-elevation apartment & duct safety netting"
   },
   {
-    title: "Ceiling Cloth Drying Hangers Installation",
+    title: "Ceiling Cloth Drying Hangers",
     location: "Purva Swanlake, Kelambakkam",
     category: "balcony",
     categoryName: "Cloth Drying Hangers",
     image: "/images/cloth-drying-hangers.webp",
-    specs: "Grade 304 stainless steel ceiling pulley cloth hanger system"
+    width: 576,
+    height: 1024,
+    specs: "Grade 304 stainless steel ceiling pulley rod system"
   },
   {
-    title: "Staircase & Open Terrace Protection Net",
+    title: "Staircase & Open Terrace Net",
     location: "Prestige Silver Springs, ECR",
     category: "children",
-    categoryName: "Staircase & Terrace Nets",
+    categoryName: "Staircase Nets",
     image: "/images/staircase-safety-nets.webp",
-    specs: "Architectural tensile netting securing duplex stairs and terraces"
+    width: 935,
+    height: 1024,
+    specs: "Vertical tensile netting for duplex stairs and terraces"
   }
 ];
 ---
 
-<Layout 
-  title="Real Installation Gallery | Hari Enterprises Chennai"
-  description="View photos of our completed safety nets and invisible grill installations across Chennai apartments: Casagrand, Hiranandani, Prestige, Appaswamy & more."
+<Layout
+  title="Installation Gallery | Safety Nets & Invisible Grills Chennai | Hari Enterprises"
+  description="Browse completed safety net and Grade 316 invisible grill installations across Chennai residential apartments by Hari Enterprises."
 >
-  <!-- Hero Banner in Bright Light Green -->
-  <section class="py-16 sm:py-20 bg-[#ebf9f0] border-b border-[#a9dfc0] text-center relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#d8f4e2] text-[#0b2559] border border-[#a9dfc0] text-xs font-black uppercase tracking-wider mb-4 shadow-xs">
-        <span>📸</span> 25,000+ Completed Projects
+  <section class="hero-sage-gradient py-14 sm:py-20 border-b border-[#C9DDCD] text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-semibold uppercase tracking-[0.16em] text-[#2F8F5B] mb-3">
+        Completed Projects
       </div>
-      <h1 class="text-3xl sm:text-5xl font-black text-[#0b2559] tracking-tight">
-        Real Work <span class="text-[#15803d]">Gallery</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F4D36] tracking-tight">
+        Installation Gallery
       </h1>
-      <p class="text-[#163526] text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed font-medium">
-        Browse authentic on-site photos of our safety nets and invisible grills installed in leading high-rise residential towers across Chennai.
+      <p class="text-[#3F5E4C] text-sm sm:text-base max-w-2xl mx-auto mt-4 leading-relaxed">
+        On-site photographs of safety nets, invisible grills, sports cages, and ceiling drying hangers fitted across Chennai apartments.
       </p>
     </div>
   </section>
 
-  <!-- Gallery Controls & Filter Tabs -->
-  <section class="py-12 bg-[#ebf9f0]">
+  <section class="py-12 sm:py-16 bg-[#E1EEE4] border-b border-[#C9DDCD]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Filter Tabs in Bright Light Green & Navy Blue -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-10" id="gallery-filter-buttons">
-        <button type="button" data-filter="all" class="filter-tab-btn active px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#0b2559] text-white shadow-sm hover:brightness-110 transition-all cursor-pointer">
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-10" id="gallery-filter-buttons" role="group" aria-label="Filter installations by category">
+        <button type="button" data-filter="all" aria-pressed="true" class="filter-tab-btn px-4 py-2 rounded-[12px] text-xs sm:text-sm font-semibold bg-[#2F8F5B] text-[#F5FAF6] border border-[#2F8F5B] transition-colors cursor-pointer">
           All Installations
         </button>
-        <button type="button" data-filter="balcony" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#f8fefb] text-[#0b2559] border border-[#a9dfc0] hover:bg-[#d8f4e2] hover:border-[#0b2559] transition-all cursor-pointer">
-          Balcony Safety Nets
+        <button type="button" data-filter="balcony" aria-pressed="false" class="filter-tab-btn px-4 py-2 rounded-[12px] text-xs sm:text-sm font-medium bg-[#F5FAF6] text-[#1F4D36] border border-[#C9DDCD] hover:border-[#2F8F5B] transition-colors cursor-pointer">
+          Balcony &amp; Utility
         </button>
-        <button type="button" data-filter="pigeon" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#f8fefb] text-[#0b2559] border border-[#a9dfc0] hover:bg-[#d8f4e2] hover:border-[#0b2559] transition-all cursor-pointer">
-          Pigeon Anti-Bird Nets
+        <button type="button" data-filter="pigeon" aria-pressed="false" class="filter-tab-btn px-4 py-2 rounded-[12px] text-xs sm:text-sm font-medium bg-[#F5FAF6] text-[#1F4D36] border border-[#C9DDCD] hover:border-[#2F8F5B] transition-colors cursor-pointer">
+          Pigeon Nets
         </button>
-        <button type="button" data-filter="invisible" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#f8fefb] text-[#0b2559] border border-[#a9dfc0] hover:bg-[#d8f4e2] hover:border-[#0b2559] transition-all cursor-pointer">
-          Invisible Grills (Grade 316)
+        <button type="button" data-filter="invisible" aria-pressed="false" class="filter-tab-btn px-4 py-2 rounded-[12px] text-xs sm:text-sm font-medium bg-[#F5FAF6] text-[#1F4D36] border border-[#C9DDCD] hover:border-[#2F8F5B] transition-colors cursor-pointer">
+          Invisible Grills
         </button>
-        <button type="button" data-filter="children" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#f8fefb] text-[#0b2559] border border-[#a9dfc0] hover:bg-[#d8f4e2] hover:border-[#0b2559] transition-all cursor-pointer">
-          Children & Pet Nets
+        <button type="button" data-filter="children" aria-pressed="false" class="filter-tab-btn px-4 py-2 rounded-[12px] text-xs sm:text-sm font-medium bg-[#F5FAF6] text-[#1F4D36] border border-[#C9DDCD] hover:border-[#2F8F5B] transition-colors cursor-pointer">
+          Children &amp; Staircase
         </button>
-        <button type="button" data-filter="cricket" class="filter-tab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#f8fefb] text-[#0b2559] border border-[#a9dfc0] hover:bg-[#d8f4e2] hover:border-[#0b2559] transition-all cursor-pointer">
-          Cricket & Turf Nets
+        <button type="button" data-filter="cricket" aria-pressed="false" class="filter-tab-btn px-4 py-2 rounded-[12px] text-xs sm:text-sm font-medium bg-[#F5FAF6] text-[#1F4D36] border border-[#C9DDCD] hover:border-[#2F8F5B] transition-colors cursor-pointer">
+          Box Cricket Nets
         </button>
       </div>
 
-      <!-- Gallery Grid with Hover Effects -->
+      <!-- Gallery Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="gallery-grid">
         {galleryItems.map((item) => (
-          <div class="gallery-item group relative rounded-3xl overflow-hidden bg-[#f8fefb] hover:bg-white border border-[#a9dfc0] hover:border-[#0b2559] shadow-sm hover:shadow-[0_18px_36px_-12px_rgba(11,37,89,0.2),0_8px_18px_-8px_rgba(22,163,74,0.18)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col" data-cat={item.category}>
-            
-            <!-- Image Frame -->
-            <div class="relative h-64 overflow-hidden bg-[#d8f4e2]">
-              <img 
-                src={item.image} 
-                alt={`${item.title} - ${item.location}`}
-                width="600"
-                height="400"
+          <article class="gallery-item sage-card group overflow-hidden flex flex-col" data-cat={item.category}>
+            <div class="relative aspect-[4/3] overflow-hidden bg-[#EEF5EF]">
+              <img
+                src={item.image}
+                alt={`${item.title} at ${item.location}`}
+                width={item.width}
+                height={item.height}
                 loading="lazy"
                 decoding="async"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
               />
-              
-              <!-- Navy Blue Gradient Overlay -->
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0a1c3d]/85 via-[#0b2559]/20 to-transparent"></div>
 
-              <!-- Category Badge -->
-              <div class="absolute top-3 left-3 bg-[#0b2559] text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-xs">
+              <div class="absolute top-3 left-3 bg-[#7FC79A] text-[#1F4D36] text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 rounded-[10px] border border-[#C9DDCD]">
                 {item.categoryName}
               </div>
 
-              <!-- Chennai Location Tag -->
-              <div class="absolute bottom-3 left-3 right-3 text-white">
-                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-200">
-                  <svg class="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
-                  </svg>
+              <div class="absolute inset-x-2.5 bottom-2.5 p-2.5 rounded-[12px] bg-[#F5FAF6]/92 backdrop-blur-sm border border-[#C9DDCD]">
+                <div class="text-[11px] font-semibold text-[#2F8F5B]">
                   {item.location}
-                </span>
-                <h4 class="text-sm font-black text-white mt-0.5 line-clamp-1">{item.title}</h4>
+                </div>
+                <h2 class="text-sm font-bold text-[#1F4D36] mt-0.5 line-clamp-1">
+                  {item.title}
+                </h2>
               </div>
             </div>
 
-            <!-- Details Card -->
-            <div class="p-4 bg-gradient-to-b from-white to-[#f2fcf6] flex-grow flex flex-col justify-between">
-              <p class="text-xs text-[#163526] line-clamp-2 font-medium">
-                <strong class="text-[#0b2559]">Specs:</strong> {item.specs}
+            <div class="p-4 bg-[#F5FAF6] flex-grow flex flex-col justify-between">
+              <p class="text-xs text-[#3F5E4C] line-clamp-2 leading-relaxed">
+                <strong class="text-[#1F4D36] font-semibold">Specs:</strong> {item.specs}
               </p>
 
-              <div class="mt-4 pt-3 border-t border-[#a9dfc0] flex items-center justify-between">
-                <span class="text-[11px] font-bold text-[#15803d]">✓ Quality Inspected</span>
-                <a 
+              <div class="mt-4 pt-3 border-t border-[#C9DDCD] flex items-center justify-between">
+                <span class="text-[11px] font-medium text-[#6F8C7A]">Chennai Site</span>
+                <a
                   href={`https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20saw%20your%20work%20at%20${encodeURIComponent(item.location)}%20(${encodeURIComponent(item.title)}).%20I%20want%20a%20similar%20installation%20for%20my%20balcony.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-xs font-black text-[#1d4ed8] hover:text-[#0b2559] hover:underline flex items-center gap-1 transition-colors"
+                  class="text-xs font-semibold text-[#2F8F5B] hover:text-[#237548] transition-colors"
                 >
-                  Get Similar →
+                  Enquire Similar →
                 </a>
               </div>
             </div>
-
-          </div>
+          </article>
         ))}
       </div>
 
     </div>
   </section>
 
-  <!-- Quotation Form on Gallery Page -->
-  <section class="py-16 bg-[#ebf9f0] border-t border-[#a9dfc0]" id="quote-section">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <QuoteForm 
+  <section class="py-16 sm:py-20 bg-[#EEF5EF]" id="quote-section">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <QuoteForm
         formId="gallery-page-quote"
-        title="Want Similar Premium Safety Netting?"
-        subtitle="Book free measurement for your apartment anywhere in Chennai."
+        title="Schedule a Free Site Measurement"
+        subtitle="Book a doorstep visit anywhere in Chennai to compare net gauges and invisible grill cables."
       />
     </div>
   </section>
@@ -194,24 +197,26 @@ const galleryItems = [
   const filterBtns = document.querySelectorAll('.filter-tab-btn');
   const items = document.querySelectorAll('.gallery-item');
 
-  filterBtns.forEach(btn => {
+  filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const filter = btn.getAttribute('data-filter') || 'all';
 
-      filterBtns.forEach(b => {
-        b.classList.remove('bg-[#0b2559]', 'text-white', 'shadow-sm');
-        b.classList.add('bg-[#f8fefb]', 'text-[#0b2559]');
+      filterBtns.forEach((b) => {
+        const isCurrent = b === btn;
+        b.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        b.classList.toggle('bg-[#2F8F5B]', isCurrent);
+        b.classList.toggle('text-[#F5FAF6]', isCurrent);
+        b.classList.toggle('border-[#2F8F5B]', isCurrent);
+        b.classList.toggle('font-semibold', isCurrent);
+        b.classList.toggle('bg-[#F5FAF6]', !isCurrent);
+        b.classList.toggle('text-[#1F4D36]', !isCurrent);
+        b.classList.toggle('border-[#C9DDCD]', !isCurrent);
+        b.classList.toggle('font-medium', !isCurrent);
       });
-      btn.classList.add('bg-[#0b2559]', 'text-white', 'shadow-sm');
-      btn.classList.remove('bg-[#f8fefb]', 'text-[#0b2559]');
 
-      items.forEach(item => {
+      items.forEach((item) => {
         const cat = item.getAttribute('data-cat');
-        if (filter === 'all' || cat === filter) {
-          (item as HTMLElement).style.display = 'flex';
-        } else {
-          (item as HTMLElement).style.display = 'none';
-        }
+        (item as HTMLElement).style.display = (filter === 'all' || cat === filter) ? 'flex' : 'none';
       });
     });
   });

@@ -7,110 +7,108 @@ const navLinks = [
     href: '/services',
     hasDropdown: true,
     children: [
-      { name: 'Balcony Safety Nets', href: '/services/balcony-safety-nets', desc: 'Garware nylon child & pet fall protection' },
-      { name: 'Pigeon & Anti-Bird Nets', href: '/services/pigeon-nets-for-balcony', desc: 'Humane bird block for balconies & AC ledges' },
-      { name: 'Invisible Grills (Grade 316)', href: '/services/invisible-grills', desc: 'Ultra-modern 316 marine steel cable grills' },
-      { name: 'Children & Pet Safety Nets', href: '/services/children-safety-nets', desc: 'Heavy load double-knotted fall arrest' },
-      { name: 'Box Cricket Practice Nets', href: '/services/cricket-practice-nets', desc: 'Box turf & cricket practice enclosures' },
-      { name: 'Duct Area Safety Nets', href: '/services/duct-area-safety-nets', desc: 'High-rise plumbing shaft & void coverage' },
-      { name: 'Ceiling Cloth Drying Hangers', href: '/services/cloth-drying-hangers', desc: 'Pulley-operated stainless steel drying pipes' },
-      { name: 'Staircase Safety Nets', href: '/services/staircase-safety-nets', desc: 'Duplex staircase & open terrace nets' }
+      { name: 'Balcony Safety Nets', href: '/services/balcony-safety-nets', desc: 'Garware polymer child & pet protection' },
+      { name: 'Pigeon & Anti-Bird Nets', href: '/services/pigeon-nets-for-balcony', desc: 'Humane mesh for balconies & AC ledges' },
+      { name: 'Invisible Grills (Grade 316)', href: '/services/invisible-grills', desc: 'Marine-grade 316 steel cable systems' },
+      { name: 'Children & Pet Safety Nets', href: '/services/children-safety-nets', desc: 'Double-knotted railing gap protection' },
+      { name: 'Box Cricket Practice Nets', href: '/services/cricket-practice-nets', desc: 'Turf enclosures & sports practice cages' },
+      { name: 'Duct Area Safety Nets', href: '/services/duct-area-safety-nets', desc: 'High-rise shaft & utility void netting' },
+      { name: 'Ceiling Cloth Drying Hangers', href: '/services/cloth-drying-hangers', desc: 'Grade 304 SS pulley drying systems' },
+      { name: 'Staircase Safety Nets', href: '/services/staircase-safety-nets', desc: 'Duplex stairwell & open terrace barriers' }
     ]
   },
-  { name: 'Chennai Localities', href: '/locations' },
+  { name: 'Locations', href: '/locations' },
   { name: 'Gallery', href: '/gallery' },
-  { name: 'Contact Us', href: '/contact' }
+  { name: 'Contact', href: '/contact' }
 ];
 
 const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(href + '/');
 ---
 
-<header class="sticky top-0 z-50 w-full transition-all duration-300 backdrop-blur-md bg-[#ebf9f0]/95 border-b border-[#a9dfc0] shadow-xs" id="site-header">
-  <!-- Main Nav Bar -->
+<header class="sticky top-0 z-50 w-full backdrop-blur-md bg-[#F5FAF6]/95 border-b border-[#C9DDCD]" id="site-header">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-20">
-      
-      <!-- Brand Logo with Authentic Uploaded Logo Image -->
-      <a href="/" class="flex items-center gap-2 sm:gap-3 group min-w-0">
-        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white p-1 flex items-center justify-center shadow-md shadow-blue-950/10 border border-[#a9dfc0] group-hover:border-[#0b2559] group-hover:scale-105 transition-all duration-300 flex-shrink-0">
-          <img 
-            src="/images/logo.webp" 
-            alt="Hari Enterprises Logo" 
-            width="48"
-            height="48"
+    <div class="flex items-center justify-between h-[76px]">
+
+      <!-- Brand Logo -->
+      <a href="/" class="flex items-center gap-3 group min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-[12px] bg-[#EEF5EF] p-1.5 flex items-center justify-center border border-[#C9DDCD] group-hover:border-[#2F8F5B] transition-colors flex-shrink-0">
+          <img
+            src="/images/logo.webp"
+            alt="Hari Enterprises Logo"
+            width="44"
+            height="44"
             decoding="async"
             class="w-full h-full object-contain"
           />
         </div>
         <div class="min-w-0">
-          <div class="flex items-center gap-1 sm:gap-1.5">
-            <span class="text-lg sm:text-2xl font-black tracking-tight text-[#0b2559] group-hover:text-[#1d4ed8] transition-colors">
-              HARI
-            </span>
-            <span class="text-lg sm:text-2xl font-black tracking-tight text-[#15803d]">
-              ENTERPRISES
-            </span>
+          <div class="text-base sm:text-lg font-bold tracking-tight text-[#1F4D36] leading-tight truncate font-['Manrope',sans-serif]">
+            HARI ENTERPRISES
           </div>
-          <p class="text-[9px] sm:text-[11px] font-bold tracking-wider text-[#1e3a8a] uppercase truncate max-w-[170px] sm:max-w-none">
-            Safety Nets & Invisible Grills • Chennai
+          <p class="text-[10px] sm:text-[11px] font-medium tracking-[0.08em] text-[#2F8F5B] uppercase truncate">
+            Safety Nets &amp; Invisible Grills
           </p>
         </div>
       </a>
 
-      <!-- Desktop Nav with Navy Blue & Royal Blue -->
-      <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
         {navLinks.map((link) => (
           link.hasDropdown ? (
             <div class="relative group py-2">
-              <a 
-                href={link.href} 
-                class={`flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-bold transition-all duration-200 ${
-                  currentPath.startsWith('/services') 
-                    ? 'text-[#0b2559] bg-[#d8f4e2] font-extrabold border border-[#a9dfc0]' 
-                    : 'text-[#0b2559] hover:text-[#1d4ed8] hover:bg-[#d8f4e2]'
+              <a
+                href={link.href}
+                aria-haspopup="true"
+                class={`flex items-center gap-1 px-3.5 py-2 rounded-[12px] text-sm font-medium transition-colors ${
+                  isActive('/services')
+                    ? 'text-[#1F4D36] bg-[#E1EEE4] font-semibold'
+                    : 'text-[#3F5E4C] hover:text-[#1F4D36] hover:bg-[#E1EEE4]'
                 }`}
               >
-                {link.name}
-                <svg class="w-4 h-4 text-[#0b2559] group-hover:rotate-180 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                <span>{link.name}</span>
+                <svg class="w-3.5 h-3.5 text-[#3F5E4C] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                 </svg>
               </a>
 
-              <!-- Services Megamenu / Dropdown -->
-              <div class="absolute left-0 mt-1 w-96 rounded-2xl bg-[#f8fefb] p-3.5 shadow-2xl border border-[#a9dfc0] opacity-0 translate-y-3 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50">
-                <div class="text-[11px] font-black text-[#0b2559] px-3 py-1 uppercase tracking-wider border-b border-[#a9dfc0] mb-2">
-                  All Safety Net Services in Chennai
+              <!-- Services Dropdown -->
+              <div class="absolute left-0 mt-1 w-[420px] rounded-[14px] bg-[#F5FAF6] p-3 shadow-[0_6px_24px_rgba(47,143,91,0.10)] border border-[#C9DDCD] opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 z-50">
+                <div class="text-[11px] font-semibold text-[#2F8F5B] px-3 py-1.5 uppercase tracking-[0.12em] border-b border-[#C9DDCD] mb-1.5">
+                  Safety Solutions in Chennai
                 </div>
-                <div class="grid grid-cols-1 gap-1">
+                <div class="grid grid-cols-1 gap-0.5">
                   {link.children?.map((child) => (
-                    <a 
-                      href={child.href} 
-                      class="flex flex-col px-3 py-2 rounded-xl hover:bg-[#d8f4e2] transition-colors group/item"
+                    <a
+                      href={child.href}
+                      class="flex items-center justify-between px-3 py-2 rounded-[10px] hover:bg-[#E1EEE4] transition-colors group/item"
                     >
-                      <span class="text-sm font-bold text-[#0b2559] group-hover/item:text-[#1d4ed8] flex items-center justify-between">
-                        {child.name}
-                        <span class="text-xs text-[#15803d] group-hover/item:translate-x-1 transition-transform">→</span>
-                      </span>
-                      <span class="text-xs text-[#325846] font-medium mt-0.5">{child.desc}</span>
+                      <div>
+                        <span class="text-sm font-semibold text-[#1F4D36] block">
+                          {child.name}
+                        </span>
+                        <span class="text-xs text-[#6F8C7A] block">{child.desc}</span>
+                      </div>
+                      <span class="text-xs text-[#2F8F5B] opacity-0 group-hover/item:opacity-100 transition-opacity" aria-hidden="true">→</span>
                     </a>
                   ))}
                 </div>
-                <div class="mt-2 pt-2 border-t border-[#a9dfc0] flex items-center justify-between px-3">
-                  <a href="/services" class="text-xs font-bold text-[#0b2559] hover:text-[#1d4ed8] flex items-center gap-1">
-                    Complete Services Catalog
-                    <span>→</span>
+                <div class="mt-2 pt-2 border-t border-[#C9DDCD] flex items-center justify-between px-3">
+                  <a href="/services" class="text-xs font-semibold text-[#2F8F5B] hover:text-[#237548] transition-colors">
+                    View All Services →
                   </a>
-                  <span class="text-[10px] text-emerald-800 font-bold bg-[#d8f4e2] px-2 py-0.5 rounded-full border border-emerald-300">Garware Certified</span>
+                  <span class="text-[11px] text-[#6F8C7A] font-medium">Free Site Inspection</span>
                 </div>
               </div>
             </div>
           ) : (
-            <a 
-              href={link.href} 
-              class={`px-3.5 py-2 rounded-xl text-sm font-bold transition-all duration-200 ${
-                currentPath === link.href 
-                  ? 'text-[#0b2559] bg-[#d8f4e2] font-extrabold border border-[#a9dfc0]' 
-                  : 'text-[#0b2559] hover:text-[#1d4ed8] hover:bg-[#d8f4e2]'
+            <a
+              href={link.href}
+              class={`px-3.5 py-2 rounded-[12px] text-sm font-medium transition-colors ${
+                isActive(link.href)
+                  ? 'text-[#1F4D36] bg-[#E1EEE4] font-semibold'
+                  : 'text-[#3F5E4C] hover:text-[#1F4D36] hover:bg-[#E1EEE4]'
               }`}
             >
               {link.name}
@@ -119,44 +117,52 @@ const currentPath = Astro.url.pathname;
         ))}
       </nav>
 
-      <!-- Desktop CTA Buttons in Navy Blue & Theme -->
+      <!-- Desktop Action Buttons -->
       <div class="hidden lg:flex items-center gap-3">
-        <a 
-          href="tel:+918220408240" 
-          class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#a9dfc0] bg-[#f8fefb] text-[#0b2559] font-black text-sm hover:bg-[#d8f4e2] hover:border-[#0b2559] hover:-translate-y-0.5 transition-all duration-200 shadow-2xs"
-          title="Direct Call to Chennai Technician"
+        <a
+          href="tel:+918220408240"
+          class="btn-primary-sage flex items-center gap-2 px-4 py-2 font-semibold text-sm"
+          title="Call +91 82204 08240"
         >
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#15803d]"></span>
-          </span>
-          Call Now
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span>Call Now</span>
         </a>
 
-        <a 
-          href="#quote-section" 
-          class="btn-navy-blue px-5 py-2.5 rounded-xl text-sm font-black shadow-md shadow-blue-950/20 flex items-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+        <a
+          href="#quote-section"
+          class="btn-secondary-sage px-4 py-2 text-sm font-semibold inline-flex items-center gap-1.5"
         >
-          <span>Free Inspection</span>
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-          </svg>
+          <span>Get Free Quote</span>
         </a>
       </div>
 
-      <!-- Mobile Action & Hamburger -->
+      <!-- Mobile Hamburger Toggle -->
       <div class="flex items-center gap-2 lg:hidden">
-        <button 
-          id="mobile-menu-toggle" 
-          type="button" 
-          class="p-2.5 rounded-xl text-[#0b2559] hover:text-[#1d4ed8] hover:bg-[#ddf2e4] focus:outline-none transition-colors cursor-pointer border border-[#b5ddc4]"
-          aria-label="Toggle Navigation Menu"
+        <a
+          href="tel:+918220408240"
+          class="p-2 rounded-[12px] border border-[#2F8F5B] bg-[#2F8F5B] text-[#F5FAF6]"
+          aria-label="Call Hari Enterprises"
         >
-          <svg id="menu-icon-open" class="w-6 h-6 block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
           </svg>
-          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+        </a>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="p-2 rounded-[12px] text-[#1F4D36] bg-[#EEF5EF] hover:bg-[#E1EEE4] border border-[#C9DDCD] transition-colors cursor-pointer"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu-drawer"
+        >
+          <svg id="menu-icon-open" class="w-6 h-6 block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
@@ -164,85 +170,81 @@ const currentPath = Astro.url.pathname;
     </div>
   </div>
 
-  <!-- Mobile Drawer Menu in Bright Light Green -->
-  <div 
-    id="mobile-menu-drawer" 
-    class="hidden lg:hidden border-t border-[#a9dfc0] bg-[#ebf9f0] px-4 pt-3 pb-8 shadow-xl max-h-[85vh] overflow-y-auto"
+  <!-- Mobile Drawer Menu -->
+  <div
+    id="mobile-menu-drawer"
+    class="hidden lg:hidden border-t border-[#C9DDCD] bg-[#EEF5EF] px-4 pt-3 pb-8 shadow-[0_6px_24px_rgba(47,143,91,0.10)] max-h-[85vh] overflow-y-auto"
   >
-    <div class="flex flex-col gap-1">
-      <a 
-        href="/" 
-        class={`px-4 py-2.5 rounded-xl text-base font-bold transition-colors ${currentPath === '/' ? 'bg-[#d8f4e2] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#d8f4e2]'}`}
+    <nav class="flex flex-col gap-1" aria-label="Mobile Navigation">
+      <a
+        href="/"
+        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/') ? 'bg-[#E1EEE4] text-[#1F4D36] font-semibold' : 'text-[#3F5E4C] hover:bg-[#E1EEE4]'}`}
       >
         Home
       </a>
-      <a 
-        href="/about" 
-        class={`px-4 py-2.5 rounded-xl text-base font-bold transition-colors ${currentPath === '/about' ? 'bg-[#d8f4e2] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#d8f4e2]'}`}
+      <a
+        href="/about"
+        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/about') ? 'bg-[#E1EEE4] text-[#1F4D36] font-semibold' : 'text-[#3F5E4C] hover:bg-[#E1EEE4]'}`}
       >
         About Us
       </a>
 
-      <!-- Mobile Services Accordion -->
+      <!-- Mobile Services List -->
       <div class="px-4 py-2">
-        <div class="text-xs font-black text-[#0b2559] uppercase tracking-wider mb-2">
+        <a href="/services" class="text-xs font-semibold text-[#2F8F5B] uppercase tracking-[0.12em] mb-2 block">
           Safety Net Services
-        </div>
-        <div class="grid grid-cols-1 gap-1 pl-2 border-l-2 border-[#16a34a]">
-          <a href="/services/balcony-safety-nets" class="py-1.5 text-sm font-semibold text-[#0b2559] hover:text-[#1d4ed8]">Balcony Safety Nets</a>
-          <a href="/services/pigeon-nets-for-balcony" class="py-1.5 text-sm font-semibold text-[#0b2559] hover:text-[#1d4ed8]">Pigeon & Anti-Bird Nets</a>
-          <a href="/services/invisible-grills" class="py-1.5 text-sm font-semibold text-[#0b2559] hover:text-[#1d4ed8]">Invisible Grills (Grade 316)</a>
-          <a href="/services/children-safety-nets" class="py-1.5 text-sm font-semibold text-[#0b2559] hover:text-[#1d4ed8]">Children Safety Nets</a>
-          <a href="/services/cricket-practice-nets" class="py-1.5 text-sm font-semibold text-[#0b2559] hover:text-[#1d4ed8]">Box Cricket Nets</a>
-          <a href="/services/duct-area-safety-nets" class="py-1.5 text-sm font-semibold text-[#0b2559] hover:text-[#1d4ed8]">Duct Area Safety Nets</a>
-          <a href="/services/cloth-drying-hangers" class="py-1.5 text-sm font-semibold text-[#0b2559] hover:text-[#1d4ed8]">Ceiling Cloth Hangers</a>
-          <a href="/services/staircase-safety-nets" class="py-1.5 text-sm font-semibold text-[#0b2559] hover:text-[#1d4ed8]">Staircase Safety Nets</a>
+        </a>
+        <div class="grid grid-cols-1 gap-1 pl-3 border-l-2 border-[#7FC79A]">
+          <a href="/services/balcony-safety-nets" class="py-1.5 text-sm font-medium text-[#1F4D36]">Balcony Safety Nets</a>
+          <a href="/services/pigeon-nets-for-balcony" class="py-1.5 text-sm font-medium text-[#1F4D36]">Pigeon &amp; Anti-Bird Nets</a>
+          <a href="/services/invisible-grills" class="py-1.5 text-sm font-medium text-[#1F4D36]">Invisible Grills (Grade 316)</a>
+          <a href="/services/children-safety-nets" class="py-1.5 text-sm font-medium text-[#1F4D36]">Children &amp; Pet Safety Nets</a>
+          <a href="/services/cricket-practice-nets" class="py-1.5 text-sm font-medium text-[#1F4D36]">Box Cricket Practice Nets</a>
+          <a href="/services/duct-area-safety-nets" class="py-1.5 text-sm font-medium text-[#1F4D36]">Duct Area Safety Nets</a>
+          <a href="/services/cloth-drying-hangers" class="py-1.5 text-sm font-medium text-[#1F4D36]">Ceiling Cloth Drying Hangers</a>
+          <a href="/services/staircase-safety-nets" class="py-1.5 text-sm font-medium text-[#1F4D36]">Staircase Safety Nets</a>
         </div>
       </div>
 
-      <a 
-        href="/locations" 
-        class={`px-4 py-2.5 rounded-xl text-base font-bold transition-colors ${currentPath === '/locations' ? 'bg-[#d8f4e2] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#d8f4e2]'}`}
+      <a
+        href="/locations"
+        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/locations') ? 'bg-[#E1EEE4] text-[#1F4D36] font-semibold' : 'text-[#3F5E4C] hover:bg-[#E1EEE4]'}`}
       >
-        Chennai Localities
+        Chennai Locations
       </a>
-      <a 
-        href="/gallery" 
-        class={`px-4 py-2.5 rounded-xl text-base font-bold transition-colors ${currentPath === '/gallery' ? 'bg-[#d8f4e2] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#d8f4e2]'}`}
+      <a
+        href="/gallery"
+        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/gallery') ? 'bg-[#E1EEE4] text-[#1F4D36] font-semibold' : 'text-[#3F5E4C] hover:bg-[#E1EEE4]'}`}
       >
-        Work Gallery
+        Installation Gallery
       </a>
-      <a 
-        href="/contact" 
-        class={`px-4 py-2.5 rounded-xl text-base font-bold transition-colors ${currentPath === '/contact' ? 'bg-[#d8f4e2] text-[#0b2559]' : 'text-[#0b2559] hover:bg-[#d8f4e2]'}`}
+      <a
+        href="/contact"
+        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/contact') ? 'bg-[#E1EEE4] text-[#1F4D36] font-semibold' : 'text-[#3F5E4C] hover:bg-[#E1EEE4]'}`}
       >
-        Contact & Site Visit
+        Contact Us
       </a>
 
-      <!-- Quick Action Mobile Row -->
-      <div class="mt-4 pt-4 border-t border-[#a9dfc0] flex flex-col gap-2.5 pb-2">
-        <a 
-          href="tel:+918220408240" 
-          class="w-full py-3 rounded-xl bg-[#f8fefb] hover:bg-[#d8f4e2] text-[#0b2559] border border-[#a9dfc0] font-black text-center text-sm shadow-xs flex items-center justify-center gap-2 transition-colors"
+      <!-- Mobile Quick Actions -->
+      <div class="mt-4 pt-4 border-t border-[#C9DDCD] flex flex-col gap-2.5 pb-2">
+        <a
+          href="tel:+918220408240"
+          class="btn-primary-sage w-full py-3 font-semibold text-center text-sm flex items-center justify-center gap-2"
         >
-          <svg class="w-4 h-4 text-[#15803d]" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z"/>
-          </svg>
-          Call: +91 82204 08240
+          Call Now: +91 82204 08240
         </a>
-        <a 
-          href="#quote-section" 
-          class="w-full py-3 rounded-xl btn-navy-blue font-black text-center text-sm shadow-md"
+        <a
+          href="#quote-section"
+          class="btn-secondary-sage w-full py-3 font-semibold text-center text-sm"
         >
-          Book 60-Min Inspection
+          Book Free Inspection
         </a>
       </div>
-    </div>
+    </nav>
   </div>
 </header>
 
 <script>
-  // Mobile drawer toggle logic
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-menu-drawer');
   const iconOpen = document.getElementById('menu-icon-open');
@@ -252,7 +254,7 @@ const currentPath = Astro.url.pathname;
     drawer?.classList.remove('hidden');
     iconOpen?.classList.add('hidden');
     iconClose?.classList.remove('hidden');
-    // Lock body scroll so the background website does not scroll
+    toggleBtn?.setAttribute('aria-expanded', 'true');
     document.body.classList.add('overflow-hidden');
   }
 
@@ -260,7 +262,7 @@ const currentPath = Astro.url.pathname;
     drawer?.classList.add('hidden');
     iconOpen?.classList.remove('hidden');
     iconClose?.classList.add('hidden');
-    // Restore body scroll so the website scrolls normally
+    toggleBtn?.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('overflow-hidden');
   }
 
@@ -273,11 +275,14 @@ const currentPath = Astro.url.pathname;
     }
   });
 
-  // Close drawer on link click and restore site scroll
-  const drawerLinks = drawer?.querySelectorAll('a');
-  drawerLinks?.forEach(link => {
-    link.addEventListener('click', () => {
+  drawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
       closeMenu();
-    });
+      toggleBtn?.focus();
+    }
   });
 </script>

@@ -5,38 +5,36 @@ import QuoteForm from '../../components/QuoteForm.astro';
 import { servicesData } from '../../data/services';
 ---
 
-<Layout 
-  title="All Safety Net Services in Chennai | Hari Enterprises"
-  description="Explore all safety netting solutions by Hari Enterprises Chennai: Balcony nets, Pigeon anti-bird nets, 316 Invisible grills, Children nets & Sports nets. 5-10 yrs warranty."
+<Layout
+  title="Safety Net & Invisible Grill Services in Chennai | Hari Enterprises"
+  description="Explore all safety solutions from Hari Enterprises in Chennai: Balcony safety nets, pigeon anti-bird nets, Grade 316 invisible grills, children nets, cricket nets, and cloth drying hangers."
 >
-  <!-- Hero Banner in Bright Light Green -->
-  <section class="py-16 sm:py-20 bg-[#ebf9f0] border-b border-[#a9dfc0] text-center relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#d8f4e2] text-[#0b2559] border border-[#a9dfc0] text-xs font-black uppercase tracking-wider mb-4 shadow-xs">
-        <span>🛡️</span> 100% Genuine Garware IS:5175 Materials
+  <section class="hero-sage-gradient py-14 sm:py-20 border-b border-[#C9DDCD] text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-semibold uppercase tracking-[0.16em] text-[#2F8F5B] mb-3">
+        Complete Service Catalog
       </div>
-      <h1 class="text-3xl sm:text-5xl font-black text-[#0b2559] tracking-tight">
-        Safety Net Services in <span class="text-[#15803d]">Chennai</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F4D36] tracking-tight">
+        Safety Net Services in Chennai
       </h1>
-      <p class="text-[#163526] text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed font-medium">
-        Comprehensive residential, commercial, and sports netting solutions customized for Chennai high-rises and villas. Same-day installation with genuine certified materials.
+      <p class="text-[#3F5E4C] text-sm sm:text-base max-w-2xl mx-auto mt-4 leading-relaxed">
+        Residential, commercial, and sports safety installations custom-measured for Chennai apartments, villas, and societies.
       </p>
     </div>
   </section>
 
-  <!-- Services Grid -->
-  <section class="py-16 bg-[#ebf9f0]">
+  <section class="py-16 sm:py-20 bg-[#E1EEE4] border-b border-[#C9DDCD]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-3xl sm:text-4xl font-black text-[#0b2559] tracking-tight">
-          Choose the Perfect Safety Solution for Your Home
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#1F4D36] tracking-tight">
+          Choose the Right Solution for Your Space
         </h2>
-        <p class="text-[#163526] text-sm sm:text-base mt-2">
-          Click on any service below to view detailed technical specifications, and installation gallery.
+        <p class="text-[#3F5E4C] text-sm sm:text-base mt-2">
+          Select any service below to review technical specifications and installation benefits.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {servicesData.map((service) => (
           <ServiceCard service={service} />
         ))}
@@ -44,13 +42,12 @@ import { servicesData } from '../../data/services';
     </div>
   </section>
 
-  <!-- Quote Form Section on Services Page -->
-  <section class="py-16 bg-[#ebf9f0] border-t border-[#a9dfc0]" id="quote-section">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <QuoteForm 
+  <section class="py-16 sm:py-20 bg-[#EEF5EF]" id="quote-section">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <QuoteForm
         formId="services-index-quote"
         title="Schedule Free Inspection for Any Service"
-        subtitle="Technician reaches your Chennai flat in 60 mins with samples."
+        subtitle="Our technician reaches your Chennai residence with material and hardware samples."
       />
     </div>
   </section>

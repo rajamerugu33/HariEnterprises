@@ -14,44 +14,52 @@ const {
   formId = 'quote-form-main',
   defaultService = 'balcony-safety-nets',
   title = "Book Free Site Inspection & Measurement",
-  subtitle = "Certified Chennai technicians arrive in 60 mins with actual Garware net samples.",
+  subtitle = "Our Chennai technician visits your residence with Garware net and Grade 316 hardware samples.",
   compact = false
 } = Astro.props;
 ---
 
-<div class={`relative rounded-3xl overflow-hidden ${compact ? 'p-6 bg-[#f8fefb] border border-[#a9dfc0]' : 'p-6 sm:p-10 bg-[#f8fefb] border-2 border-[#a9dfc0] shadow-xl shadow-green-950/5 hover:border-[#0b2559]/60 transition-colors duration-300'}`} id={`container-${formId}`}>
-  <!-- Decorative Bright Green Ambient Orbs -->
-  <div class="absolute -top-16 -right-16 w-48 h-48 bg-[#d8f4e2]/80 rounded-full blur-3xl pointer-events-none"></div>
-  <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-[#c5ecd4]/60 rounded-full blur-3xl pointer-events-none"></div>
+<div
+  class={`relative rounded-[14px] overflow-hidden bg-[#F5FAF6] border border-[#C9DDCD] shadow-[0_6px_24px_rgba(47,143,91,0.10)] ${compact ? 'p-6' : 'p-6 sm:p-10'}`}
+  id={`container-${formId}`}
+>
+  <!-- Soft Sage Accent Strip -->
+  <div class="absolute inset-x-0 top-0 h-[3px] bg-[#2F8F5B]" aria-hidden="true"></div>
 
-  <!-- Header in Navy Blue -->
-  <div class="relative z-10 mb-6">
-    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wide uppercase bg-[#0b2559] text-white shadow-xs mb-2.5">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-      Instant Chennai Booking
+  <!-- Form Header -->
+  <div class="mb-7">
+    <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2F8F5B] mb-1.5">
+      Free Chennai Consultation
     </div>
-    <h3 class="text-xl sm:text-2xl font-black text-[#0b2559] tracking-tight">
+    <h2 class="text-xl sm:text-2xl font-bold text-[#1F4D36] tracking-tight">
       {title}
-    </h3>
-    <p class="text-xs sm:text-sm text-[#163526] mt-1 font-medium">
+    </h2>
+    <p class="text-xs sm:text-sm text-[#3F5E4C] mt-1.5 leading-relaxed">
       {subtitle}
     </p>
   </div>
 
-  <!-- Form Body: Clean, Focused & Simple -->
-  <form id={formId} class="relative z-10 space-y-4" data-default-service={defaultService}>
-    
-    <!-- Row: Service Selector (Clean titles) -->
+  <!-- Form Body -->
+  <form id={formId} class="relative space-y-4" data-default-service={defaultService} novalidate>
+
+    <!-- Accessible Error Region (Pure Soft Sage Palette) -->
+    <div
+      id={`${formId}-error`}
+      role="alert"
+      class="hidden rounded-[12px] bg-[#E1EEE4] border border-[#2F8F5B] px-4 py-2.5 text-xs font-semibold text-[#1F4D36]"
+    ></div>
+
+    <!-- Service Selector -->
     <div>
-      <label class="block text-xs font-bold text-[#0b2559] uppercase tracking-wider mb-1.5">
-        Select Safety Net Service *
+      <label for={`${formId}-service`} class="block text-xs font-semibold text-[#1F4D36] uppercase tracking-[0.06em] mb-1.5">
+        Safety Solution *
       </label>
       <div class="relative">
-        <select 
-          name="service" 
-          id={`${formId}-service`} 
-          required 
-          class="w-full px-4 py-3 rounded-2xl bg-white border border-[#a9dfc0] hover:border-[#0b2559]/60 text-[#0b2559] text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-white transition-all shadow-xs appearance-none cursor-pointer"
+        <select
+          name="service"
+          id={`${formId}-service`}
+          required
+          class="w-full px-4 py-3 rounded-[12px] bg-[#EEF5EF] border border-[#C9DDCD] hover:border-[#2F8F5B] text-[#1F4D36] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#2F8F5B] focus:bg-[#F5FAF6] transition-colors appearance-none cursor-pointer pr-10"
         >
           {servicesData.map((s) => (
             <option value={s.title} selected={s.slug === defaultService}>
@@ -59,161 +67,227 @@ const {
             </option>
           ))}
         </select>
-        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-[#0b2559]">
+        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-[#3F5E4C]" aria-hidden="true">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
       </div>
     </div>
 
-    <!-- Row: Customer Name & Phone -->
-    <div class={`grid ${compact ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'} gap-3`}>
+    <!-- Name & Phone -->
+    <div class={`grid ${compact ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'} gap-4`}>
       <div>
-        <label class="block text-xs font-bold text-[#0b2559] uppercase tracking-wider mb-1.5">
+        <label for={`${formId}-name`} class="block text-xs font-semibold text-[#1F4D36] uppercase tracking-[0.06em] mb-1.5">
           Your Name *
         </label>
-        <input 
-          type="text" 
-          name="fullname" 
-          id={`${formId}-name`} 
-          placeholder="e.g. Senthil Kumar" 
-          required 
-          class="w-full px-4 py-3 rounded-2xl bg-white border border-[#a9dfc0] hover:border-[#0b2559]/60 text-[#0b2559] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-white transition-all shadow-xs placeholder-[#325846]/70"
+        <input
+          type="text"
+          name="fullname"
+          id={`${formId}-name`}
+          autocomplete="name"
+          placeholder="e.g. Senthil Kumar"
+          required
+          class="w-full px-4 py-3 rounded-[12px] bg-[#EEF5EF] border border-[#C9DDCD] hover:border-[#2F8F5B] text-[#1F4D36] text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F5B] focus:bg-[#F5FAF6] transition-colors placeholder-[#6F8C7A]"
         />
       </div>
 
       <div>
-        <label class="block text-xs font-bold text-[#0b2559] uppercase tracking-wider mb-1.5">
+        <label for={`${formId}-phone`} class="block text-xs font-semibold text-[#1F4D36] uppercase tracking-[0.06em] mb-1.5">
           Phone Number *
         </label>
         <div class="relative">
-          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-xs font-black text-[#0b2559]">
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-xs font-semibold text-[#3F5E4C]" aria-hidden="true">
             +91
           </span>
-          <input 
-            type="tel" 
-            name="phone" 
-            id={`${formId}-phone`} 
-            placeholder="98400 12345" 
+          <input
+            type="tel"
+            name="phone"
+            id={`${formId}-phone`}
+            autocomplete="tel"
+            inputmode="numeric"
+            placeholder="98400 12345"
             pattern="[0-9]{10}"
             maxlength="10"
-            required 
-            class="w-full pl-12 pr-4 py-3 rounded-2xl bg-white border border-[#a9dfc0] hover:border-[#0b2559]/60 text-[#0b2559] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-white transition-all shadow-xs placeholder-[#325846]/70"
+            required
+            class="w-full pl-12 pr-4 py-3 rounded-[12px] bg-[#EEF5EF] border border-[#C9DDCD] hover:border-[#2F8F5B] text-[#1F4D36] text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F5B] focus:bg-[#F5FAF6] transition-colors placeholder-[#6F8C7A]"
           />
         </div>
       </div>
     </div>
 
-    <!-- Row: Chennai Locality / Area -->
+    <!-- Locality -->
     <div>
-      <label class="block text-xs font-bold text-[#0b2559] uppercase tracking-wider mb-1.5">
+      <label for={`${formId}-locality`} class="block text-xs font-semibold text-[#1F4D36] uppercase tracking-[0.06em] mb-1.5">
         Chennai Locality / Area *
       </label>
-      <div class="relative">
-        <input 
-          type="text" 
-          name="locality" 
-          id={`${formId}-locality`} 
-          list={`${formId}-localities-list`}
-          placeholder="e.g. Velachery, Madipakkam, OMR, Adyar" 
-          required 
-          class="w-full px-4 py-3 rounded-2xl bg-white border border-[#a9dfc0] hover:border-[#0b2559]/60 text-[#0b2559] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0b2559] focus:bg-white transition-all shadow-xs placeholder-[#325846]/70"
-        />
-        <datalist id={`${formId}-localities-list`}>
-          {allChennaiLocalities.map((loc) => (
-            <option value={loc}>{loc}, Chennai</option>
-          ))}
-        </datalist>
-      </div>
+      <input
+        type="text"
+        name="locality"
+        id={`${formId}-locality`}
+        list={`${formId}-localities-list`}
+        placeholder="e.g. Velachery, Madipakkam, OMR, Adyar"
+        required
+        class="w-full px-4 py-3 rounded-[12px] bg-[#EEF5EF] border border-[#C9DDCD] hover:border-[#2F8F5B] text-[#1F4D36] text-sm focus:outline-none focus:ring-2 focus:ring-[#2F8F5B] focus:bg-[#F5FAF6] transition-colors placeholder-[#6F8C7A]"
+      />
+      <datalist id={`${formId}-localities-list`}>
+        {allChennaiLocalities.map((loc) => (
+          <option value={loc}>{loc}, Chennai</option>
+        ))}
+      </datalist>
     </div>
 
-    <!-- Action Buttons -->
+    <!-- Actions -->
     <div class="space-y-2.5 pt-2">
-      <button 
-        type="submit" 
-        class="w-full btn-navy-blue py-3.5 px-6 rounded-2xl font-black text-sm sm:text-base tracking-wide shadow-md shadow-blue-950/20 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01] active:scale-[0.99]"
+      <button
+        type="submit"
+        id={`${formId}-submit-btn`}
+        class="btn-primary-sage w-full py-3.5 px-6 font-semibold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer"
       >
-        <span>⚡ Book Free Inspection (60 Mins)</span>
+        <span>Book Free Site Inspection</span>
+        <span aria-hidden="true">→</span>
       </button>
 
-      <button 
-        type="button" 
-        id={`${formId}-whatsapp-btn`} 
-        class="w-full btn-safety-green text-white py-3 px-6 rounded-2xl font-bold text-sm tracking-wide shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01] active:scale-[0.99]"
+      <button
+        type="button"
+        id={`${formId}-whatsapp-btn`}
+        class="btn-whatsapp-official w-full py-3 px-6 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
       >
-        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.288.043.088.072.19.014.305-.058.115-.087.187-.173.289l-.26.305c-.087.087-.178.181-.077.354.101.174.449.741.963 1.199.662.589 1.221.771 1.394.858.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.073.043.419-.101.824z"/>
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.288.043.088.072.19.014.305-.058.115-.087.187-.173.289l-.26.305c-.087.087-.178.181-.077.354.101.174.449.741.963 1.199.662.589 1.221.771 1.394.858.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.073.043.419-.101.824z" />
         </svg>
-        <span>Instant Booking on WhatsApp</span>
+        <span>Direct Enquiry on WhatsApp</span>
       </button>
     </div>
 
-    <!-- Success Feedback Modal (Hidden by default) -->
-    <div id={`${formId}-success`} class="hidden absolute inset-0 z-20 bg-[#f0f8f3] border-2 border-[#b5ddc4] rounded-3xl p-6 flex flex-col items-center justify-center text-center">
-      <div class="w-16 h-16 rounded-full bg-[#ddf2e4] text-[#15803d] border border-[#b5ddc4] flex items-center justify-center mb-3">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+    <!-- Confirmation Overlay -->
+    <div
+      id={`${formId}-success`}
+      role="status"
+      aria-live="polite"
+      class="hidden absolute inset-0 z-20 bg-[#F5FAF6] rounded-[14px] p-6 flex flex-col items-center justify-center text-center border border-[#C9DDCD]"
+    >
+      <div class="w-12 h-12 rounded-full bg-[#E1EEE4] text-[#2F8F5B] border border-[#7FC79A] flex items-center justify-center mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
         </svg>
       </div>
-      <h4 class="text-xl font-black text-[#0b2559]">Inspection Request Confirmed!</h4>
-      <p class="text-xs sm:text-sm text-[#1a3828] mt-2 max-w-xs font-medium">
-        Thank you! Our technician will call you within <strong class="text-[#0b2559]">10 minutes</strong> to confirm site visit time.
+      <h3 class="text-lg font-bold text-[#1F4D36]">Inspection Request Prepared</h3>
+      <p class="text-xs sm:text-sm text-[#3F5E4C] mt-2 max-w-xs leading-relaxed">
+        Thank you. WhatsApp has been opened to send your site visit details to our Chennai team (+91 82204 08240).
       </p>
-      <div class="mt-4 p-3 bg-[#ddf2e4] rounded-2xl border border-[#b5ddc4] text-xs font-bold text-[#0b2559]">
-        Technician arriving with physical Garware net samples.
-      </div>
+      <button
+        type="button"
+        id={`${formId}-reset-btn`}
+        class="btn-secondary-sage mt-5 px-4 py-2 text-xs font-semibold cursor-pointer"
+      >
+        Submit Another Request
+      </button>
     </div>
   </form>
 </div>
 
 <script>
   function setupQuoteForm(formId: string) {
-    const form = document.getElementById(formId) as HTMLFormElement;
+    const form = document.getElementById(formId) as HTMLFormElement | null;
+    const errorBox = document.getElementById(`${formId}-error`);
+    const submitBtn = document.getElementById(`${formId}-submit-btn`) as HTMLButtonElement | null;
     const whatsappBtn = document.getElementById(`${formId}-whatsapp-btn`);
     const successModal = document.getElementById(`${formId}-success`);
+    const resetBtn = document.getElementById(`${formId}-reset-btn`);
 
     if (!form || form.dataset.initialized === 'true') return;
     form.dataset.initialized = 'true';
 
+    function showError(msg: string) {
+      if (!errorBox) return;
+      errorBox.textContent = msg;
+      errorBox.classList.remove('hidden');
+    }
+
+    function clearError() {
+      if (!errorBox) return;
+      errorBox.textContent = '';
+      errorBox.classList.add('hidden');
+    }
+
+    form.addEventListener('input', clearError);
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const formData = new FormData(form);
-      const data = Object.fromEntries(formData.entries());
+      clearError();
 
-      if (successModal) {
-        successModal.classList.remove('hidden');
+      const nameInput = document.getElementById(`${formId}-name`) as HTMLInputElement | null;
+      const phoneInput = document.getElementById(`${formId}-phone`) as HTMLInputElement | null;
+      const localityInput = document.getElementById(`${formId}-locality`) as HTMLInputElement | null;
+      const serviceInput = document.getElementById(`${formId}-service`) as HTMLSelectElement | null;
+
+      const fullname = nameInput?.value.trim() || '';
+      const rawPhone = (phoneInput?.value || '').replace(/\D/g, '');
+      const locality = localityInput?.value.trim() || '';
+      const service = serviceInput?.value || 'Safety Nets';
+
+      if (!fullname) {
+        showError('Please enter your name.');
+        nameInput?.focus();
+        return;
+      }
+
+      if (!/^[0-9]{10}$/.test(rawPhone)) {
+        showError('Please enter a valid 10-digit mobile number.');
+        phoneInput?.focus();
+        return;
+      }
+
+      if (!locality) {
+        showError('Please enter your Chennai locality or area.');
+        localityInput?.focus();
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
       }
 
       const whatsappText = `Hello Hari Enterprises, I want to book a Free Safety Net Site Visit in Chennai:
-• Name: ${data.fullname}
-• Phone: ${data.phone}
-• Area: ${data.locality}
-• Service: ${data.service}`;
+• Name: ${fullname}
+• Phone: ${rawPhone}
+• Area: ${locality}
+• Service: ${service}`;
+
+      successModal?.classList.remove('hidden');
 
       setTimeout(() => {
-        window.open(`https://api.whatsapp.com/send?phone=918220408240&text=${encodeURIComponent(whatsappText)}`, '_blank');
-      }, 800);
+        window.open(`https://api.whatsapp.com/send?phone=918220408240&text=${encodeURIComponent(whatsappText)}`, '_blank', 'noopener,noreferrer');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+        }
+      }, 400);
     });
 
     whatsappBtn?.addEventListener('click', () => {
       const formData = new FormData(form);
       const data = Object.fromEntries(formData.entries());
-      const name = data.fullname || 'Chennai Resident';
-      const area = data.locality || 'Chennai';
-      const service = data.service || 'Safety Nets';
+      const name = String(data.fullname || '').trim() || 'Chennai Resident';
+      const area = String(data.locality || '').trim() || 'Chennai';
+      const service = String(data.service || 'Safety Nets');
 
       const whatsappText = `Hello Hari Enterprises, I need a Free Site Visit:
 • Name: ${name}
 • Area: ${area}
 • Service: ${service}`;
 
-      window.open(`https://api.whatsapp.com/send?phone=918220408240&text=${encodeURIComponent(whatsappText)}`, '_blank');
+      window.open(`https://api.whatsapp.com/send?phone=918220408240&text=${encodeURIComponent(whatsappText)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      form.reset();
+      clearError();
+      successModal?.classList.add('hidden');
     });
   }
 
-  // Auto-initialize all quote forms on the page
-  document.querySelectorAll('form[id]').forEach((f) => {
-    setupQuoteForm(f.id);
+  document.querySelectorAll('form[data-default-service]').forEach((f) => {
+    if (f.id) setupQuoteForm(f.id);
   });
 </script>
