@@ -4,8 +4,11 @@ const recentInstallations = [
     id: 1,
     slug: "balcony-safety-nets",
     serviceName: "Balcony Safety Nets",
+    headlineLine1: "Balcony Safety Nets",
+    headlineLine2Prefix: "Installation in",
     warranty: "6 Years Warranty",
     equipment: "Garware IS:5175 Mesh • SS 316 Hooks",
+    description: "High-tensile UV-stabilized Garware polymer mesh anchored with marine Grade 316 stainless steel hooks for uninterrupted airflow and balcony safety.",
     alt: "Balcony safety nets installation at Casagrand Supremus, OMR, Chennai - Hari Enterprises",
     image: "/images/balcony-safety-nets.webp",
     width: 768,
@@ -15,8 +18,11 @@ const recentInstallations = [
     id: 2,
     slug: "invisible-grills",
     serviceName: "Invisible Grills (Grade 316)",
+    headlineLine1: "Invisible Grills",
+    headlineLine2Prefix: "Installation in",
     warranty: "6 Years Warranty",
     equipment: "Grade 316 Marine Steel • Anodized Track",
+    description: "Architectural Grade 316 stainless steel cables with protective nylon coating and heavy-duty aluminum tracks preserving clear skyline views.",
     alt: "Grade 316 invisible grills installation at Hiranandani Upscale, OMR, Chennai - Hari Enterprises",
     image: "/images/invisible-grills.webp",
     width: 768,
@@ -26,8 +32,11 @@ const recentInstallations = [
     id: 3,
     slug: "pigeon-nets-for-balcony",
     serviceName: "Pigeon & Anti-Bird Nets",
+    headlineLine1: "Pigeon & Anti-Bird Nets",
+    headlineLine2Prefix: "Installation in",
     warranty: "6 Years Warranty",
     equipment: "UV-Treated Garware Nylon • SS Eye-Bolts",
+    description: "Humane, low-visibility 25mm monofilament bird netting with stainless steel eye-bolts keeping balconies, AC ledges, and windows clean.",
     alt: "Pigeon and anti-bird netting at Appaswamy Trellis, Vadapalani, Chennai - Hari Enterprises",
     image: "/images/pigeon-nets.webp",
     width: 768,
@@ -37,8 +46,11 @@ const recentInstallations = [
     id: 4,
     slug: "children-safety-nets",
     serviceName: "Children & Pet Safety Nets",
+    headlineLine1: "Children & Pet Safety Nets",
+    headlineLine2Prefix: "Installation in",
     warranty: "6 Years Warranty",
     equipment: "Multi-Strand Virgin Polymer • Braided Cord",
+    description: "Reinforced double-knotted virgin polymer barrier netting bridging wide balcony railing gaps cleanly for young children and household pets.",
     alt: "Children and pet railing safety nets at Prestige Courtyards, Sholinganallur, Chennai - Hari Enterprises",
     image: "/images/children-safety-nets.webp",
     width: 768,
@@ -48,8 +60,11 @@ const recentInstallations = [
     id: 5,
     slug: "cricket-practice-nets",
     serviceName: "Box Cricket Practice & Sports Nets",
+    headlineLine1: "Box Cricket Practice Nets",
+    headlineLine2Prefix: "Installation in",
     warranty: "6 Years Warranty",
     equipment: "Twisted HDPE Filament • GI Pipe Framing",
+    description: "Weatherproof twisted HDPE sports enclosures with tensioned perimeter ropes and GI pipe framing for rooftop turfs and practice pitches.",
     alt: "Box cricket practice netting at Radiance Blossom, Porur, Chennai - Hari Enterprises",
     image: "/images/cricket-practice-nets.webp",
     width: 1024,
@@ -59,8 +74,11 @@ const recentInstallations = [
     id: 6,
     slug: "duct-area-safety-nets",
     serviceName: "Duct Area & Building Safety Nets",
+    headlineLine1: "Duct Area & Building Safety",
+    headlineLine2Prefix: "Nets in",
     warranty: "6 Years Warranty",
     equipment: "Garware Industrial Polyamide • SS Anchors",
+    description: "Industrial-grade exterior building and utility shaft safety netting anchored with stainless expansion bolts while preserving full ventilation.",
     alt: "Duct area and multi-floor building safety nets installation at Sri Venkateswara Residency, Chennai - Hari Enterprises",
     image: "/images/duct-area-safety-nets.webp",
     width: 675,
@@ -70,8 +88,11 @@ const recentInstallations = [
     id: 7,
     slug: "cloth-drying-hangers",
     serviceName: "Ceiling Cloth Drying Hangers",
+    headlineLine1: "Ceiling Cloth Drying Hangers",
+    headlineLine2Prefix: "Installation in",
     warranty: "6 Years Warranty",
     equipment: "Grade 304 Steel Rods • Braided Pulleys",
+    description: "Space-saving ceiling-mounted Grade 304 stainless steel rods with individual braided nylon pulley ropes custom-fitted to your balcony width.",
     alt: "Ceiling cloth drying hangers installation at Purva Swanlake, Kelambakkam, Chennai - Hari Enterprises",
     image: "/images/cloth-drying-hangers.webp",
     width: 576,
@@ -81,8 +102,11 @@ const recentInstallations = [
     id: 8,
     slug: "staircase-safety-nets",
     serviceName: "Staircase & Open Terrace Nets",
+    headlineLine1: "Staircase & Open Terrace Nets",
+    headlineLine2Prefix: "Installation in",
     warranty: "6 Years Warranty",
     equipment: "Soft-Touch Nylon Mesh • Concealed Anchors",
+    description: "Discreet vertical tensile netting alongside duplex staircases, atriums, and open terraces fitted cleanly with concealed anchor hardware.",
     alt: "Staircase and terrace safety nets at Prestige Silver Springs, ECR, Chennai - Hari Enterprises",
     image: "/images/staircase-safety-nets.webp",
     width: 935,
@@ -92,7 +116,7 @@ const recentInstallations = [
 ---
 
 <section class="relative bg-[#EEF5EF] border-b border-[#C9DDCD] overflow-hidden" id="hero-section">
-  <!-- Edge-to-Edge Full-Screen Architectural Slider -->
+  <!-- Edge-to-Edge Full-Bleed Architectural Slider Hero -->
   <div
     id="slider-viewport"
     class="relative w-full overflow-hidden select-none cursor-grab active:cursor-grabbing touch-pan-y bg-[#E1EEE4] group"
@@ -108,11 +132,12 @@ const recentInstallations = [
     >
       {recentInstallations.map((item, index) => (
         <div
-          class="slide-item w-full min-w-full max-w-full flex-shrink-0 relative h-[calc(100svh-112px)] min-h-[360px] max-h-[760px] overflow-hidden"
+          class="slide-item w-full min-w-full max-w-full flex-shrink-0 relative min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] flex items-center overflow-hidden"
           data-slide-index={index}
           data-active={index === 1 ? "true" : "false"}
         >
-          <div class="slide-media w-full h-full overflow-hidden">
+          <!-- Bright, Crystal-Clear Background Installation Photo (Zero green tint overlay) -->
+          <div class="slide-media absolute inset-0 w-full h-full overflow-hidden">
             <img
               src={item.image}
               alt={item.alt}
@@ -121,36 +146,61 @@ const recentInstallations = [
               decoding="async"
               fetchpriority={index === 1 ? "high" : "low"}
               loading={index === 1 ? "eager" : "lazy"}
-              class="slide-img w-full h-full object-cover object-center pointer-events-none"
+              class="slide-img w-full h-full object-cover object-center brightness-[1.03] contrast-[1.04] saturate-[1.05] pointer-events-none"
               draggable="false"
             />
           </div>
 
-          <!-- Clean Top-Left Corner Info Tag: Service Name, 6 Years Warranty & Equipment -->
-          <a
-            href={`/services/${item.slug}`}
-            class="slide-badge absolute top-3.5 left-3.5 sm:top-6 sm:left-6 z-20 max-w-[calc(100%-28px)] sm:max-w-xs rounded-[12px] bg-[#F5FAF6]/92 hover:bg-[#F5FAF6] backdrop-blur-md border border-[#C9DDCD] px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-[0_6px_24px_rgba(47,143,91,0.10)] transition-colors block"
-          >
-            <div class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.08em] text-[#2F8F5B]">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2F8F5B]" aria-hidden="true"></span>
-              <span>{item.warranty}</span>
+          <!-- Editorial Hero Content Directly Over Crystal-Clear Photo (Zero box/tint wash) -->
+          <div class="slide-badge relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-16 lg:px-20 pt-16 pb-12 sm:py-16">
+            <div class="max-w-xl">
+              <div class="inline-flex items-center gap-2 rounded-full border border-[#F5FAF6]/65 bg-[#1F4D36]/60 backdrop-blur-xs px-3.5 py-1.5 text-[11px] sm:text-xs font-medium text-[#F5FAF6]">
+                <svg class="w-3.5 h-3.5 text-[#7FC79A] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span>{item.warranty} &bull; {item.equipment}</span>
+              </div>
+
+              <h2 class="hero-text-shadow mt-5 text-[30px] sm:text-5xl font-bold tracking-tight leading-[1.14] text-[#F5FAF6]">
+                {item.headlineLine1}<br />
+                {item.headlineLine2Prefix} <span class="text-[#7FC79A]">Chennai</span>
+              </h2>
+
+              <p class="hero-text-shadow mt-4 text-sm sm:text-base font-medium text-[#F5FAF6] leading-relaxed">
+                {item.description}
+              </p>
+
+              <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                <a
+                  href="#quote-section"
+                  class="w-full sm:w-auto sm:min-w-[210px] py-3.5 px-6 rounded-[12px] bg-[#2F8F5B] hover:bg-[#237548] text-[#F5FAF6] font-semibold text-sm text-center shadow-[0_6px_24px_rgba(31,77,54,0.32)] transition-colors"
+                >
+                  Get a Free Installation
+                </a>
+
+                <a
+                  href={`https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20would%20like%20a%20free%20quote%20for%20${encodeURIComponent(item.serviceName)}%20in%20Chennai.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full sm:w-auto sm:min-w-[195px] py-3.5 px-6 rounded-[12px] border border-[#F5FAF6]/85 bg-[#1F4D36]/55 backdrop-blur-xs hover:bg-[#25D366] hover:border-[#25D366] text-[#F5FAF6] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                >
+                  <svg class="w-4 h-4 fill-current text-[#25D366] group-hover:text-[#F5FAF6] flex-shrink-0 transition-colors" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.288.043.088.072.19.014.305-.058.115-.087.187-.173.289l-.26.305c-.087.087-.178.181-.077.354.101.174.449.741.963 1.199.662.589 1.221.771 1.394.858.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.073.043.419-.101.824z" />
+                  </svg>
+                  <span>Get a Free Quote</span>
+                </a>
+              </div>
             </div>
-            <div class="text-sm sm:text-base font-bold text-[#1F4D36] leading-snug mt-0.5">
-              {item.serviceName}
-            </div>
-            <div class="text-[11px] sm:text-xs font-medium text-[#3F5E4C] leading-snug mt-0.5">
-              {item.equipment}
-            </div>
-          </a>
+          </div>
         </div>
       ))}
     </div>
 
-    <!-- Clean Minimal Edge Chevrons -->
+    <!-- Clean Minimal Chevrons (Top-right on mobile so text is unobstructed, centered side edges on desktop) -->
     <button
       id="slider-arrow-prev"
       type="button"
-      class="flex absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#F5FAF6]/85 hover:bg-[#2F8F5B] text-[#1F4D36] hover:text-[#F5FAF6] border border-[#C9DDCD] backdrop-blur-md items-center justify-center shadow-[0_6px_24px_rgba(47,143,91,0.10)] transition-all duration-200 z-20 cursor-pointer sm:opacity-90 sm:group-hover:opacity-100"
+      class="flex absolute right-14 top-4 sm:right-auto sm:left-4 sm:top-1/2 sm:-translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#F5FAF6]/85 hover:bg-[#2F8F5B] text-[#1F4D36] hover:text-[#F5FAF6] border border-[#C9DDCD] backdrop-blur-md items-center justify-center shadow-[0_6px_24px_rgba(47,143,91,0.10)] transition-all duration-200 z-20 cursor-pointer"
       aria-label="Previous installation photo"
     >
       <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -161,7 +211,7 @@ const recentInstallations = [
     <button
       id="slider-arrow-next"
       type="button"
-      class="flex absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#F5FAF6]/85 hover:bg-[#2F8F5B] text-[#1F4D36] hover:text-[#F5FAF6] border border-[#C9DDCD] backdrop-blur-md items-center justify-center shadow-[0_6px_24px_rgba(47,143,91,0.10)] transition-all duration-200 z-20 cursor-pointer sm:opacity-90 sm:group-hover:opacity-100"
+      class="flex absolute right-3.5 top-4 sm:right-4 sm:top-1/2 sm:-translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#F5FAF6]/85 hover:bg-[#2F8F5B] text-[#1F4D36] hover:text-[#F5FAF6] border border-[#C9DDCD] backdrop-blur-md items-center justify-center shadow-[0_6px_24px_rgba(47,143,91,0.10)] transition-all duration-200 z-20 cursor-pointer"
       aria-label="Next installation photo"
     >
       <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -253,6 +303,10 @@ const recentInstallations = [
     }
   }
 
+  .hero-text-shadow {
+    text-shadow: 0 2px 14px rgba(15, 38, 26, 0.85), 0 1px 4px rgba(15, 38, 26, 0.92);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .slide-media,
     .slide-badge {
@@ -310,10 +364,11 @@ const recentInstallations = [
         if (i === currentIndex) {
           pill.classList.remove('w-4', 'sm:w-5');
           pill.classList.add('w-10', 'sm:w-12', 'is-active-bar');
-          // Restart fill animation cleanly on each slide visit
+          // Restart fill animation cleanly on each slide visit without forced reflow
           fill.style.animation = 'none';
-          void fill.offsetWidth;
-          fill.style.animation = '';
+          requestAnimationFrame(() => {
+            fill.style.animation = '';
+          });
         } else {
           pill.classList.remove('w-10', 'sm:w-12', 'is-active-bar');
           pill.classList.add('w-4', 'sm:w-5');
