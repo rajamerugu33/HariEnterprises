@@ -1,37 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --color-sage-bg: #EFF8EA;
-  --color-sage-alt: #E3F2DB;
-  --color-sage-card: #F7FCF4;
-  --color-sage-border: #C5DFB9;
-  --color-sage-primary: #368241;
-  --color-sage-primary-hover: #2B6B34;
-  --color-sage-heading: #1A3F20;
-  --color-sage-body: #35583A;
-  --color-sage-muted: #5A7B5E;
-  --color-sage-accent: #86CC8E;
-  --color-sage-btn-text: #F7FCF4;
+  --color-sage-bg: #FFFFFF;
+  --color-sage-alt: #F2F8F3;
+  --color-sage-card: #FFFFFF;
+  --color-sage-border: #DCE8DE;
+  --color-sage-primary: #2E7D44;
+  --color-sage-primary-hover: #236436;
+  --color-sage-heading: #15291A;
+  --color-sage-body: #435648;
+  --color-sage-muted: #667A6B;
+  --color-sage-accent: #72C482;
+  --color-sage-btn-text: #FFFFFF;
   --color-whatsapp: #25D366;
 }
 
 @layer base {
   :root {
     /* Luminous Lighter & Brighter Mixing Pista Green Color System */
-    --sage-bg: #EFF8EA;
-    --sage-alt: #E3F2DB;
-    --sage-card: #F7FCF4;
-    --sage-border: #C5DFB9;
-    --sage-primary: #368241;
-    --sage-primary-hover: #2B6B34;
-    --sage-heading: #1A3F20;
-    --sage-body: #35583A;
-    --sage-muted: #5A7B5E;
-    --sage-accent: #86CC8E;
-    --sage-btn-text: #F7FCF4;
+    --sage-bg: #FFFFFF;
+    --sage-alt: #F2F8F3;
+    --sage-card: #FFFFFF;
+    --sage-border: #DCE8DE;
+    --sage-primary: #2E7D44;
+    --sage-primary-hover: #236436;
+    --sage-heading: #15291A;
+    --sage-body: #435648;
+    --sage-muted: #667A6B;
+    --sage-accent: #72C482;
+    --sage-btn-text: #FFFFFF;
     --whatsapp-green: #25D366;
     --whatsapp-hover: #1EBE57;
-    --sage-shadow: 0 6px 24px rgba(54, 130, 65, 0.11);
+    --sage-shadow: 0 4px 20px rgba(21, 41, 26, 0.06);
     --radius-card: 14px;
     --radius-button: 12px;
   }
@@ -81,25 +81,25 @@
   }
 }
 
-/* Hero Luminous Mixing Pista Green Gradient */
+/* Clean Light Hero Wash */
 .hero-sage-gradient {
-  background: linear-gradient(155deg, #E3F2DB 0%, #EFF8EA 54%, #F7FCF4 100%);
+  background: linear-gradient(180deg, #F5FAF6 0%, #FFFFFF 100%);
 }
 
 /* Primary Brand Button (Vibrant Leaf-Pista Mix) */
 .btn-primary-sage {
-  background: linear-gradient(135deg, #3E8E4A 0%, #31773B 100%);
+  background: linear-gradient(135deg, #2E7D44 0%, #266B39 100%);
   color: var(--sage-btn-text);
-  border: 1px solid #368241;
+  border: 1px solid #2E7D44;
   border-radius: var(--radius-button);
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary-sage:hover {
-  background: linear-gradient(135deg, #327A3D 0%, #26612F 100%);
+  background: linear-gradient(135deg, #276E3B 0%, #1E562E 100%);
   border-color: var(--sage-primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(54, 130, 65, 0.22);
+  box-shadow: 0 6px 18px rgba(21,41,26, 0.22);
 }
 
 /* Secondary Outline Button */
@@ -134,9 +134,9 @@
   box-shadow: var(--sage-shadow);
 }
 
-/* Luminous Mixing Pista Green Elevated Card */
+/* Clean White Elevated Card */
 .sage-card {
-  background: linear-gradient(180deg, #F8FDF5 0%, #EEF8E9 100%);
+  background-color: #FFFFFF;
   border: 1px solid var(--sage-border);
   border-radius: var(--radius-card);
   box-shadow: var(--sage-shadow);
@@ -170,8 +170,8 @@
 }
 
 #site-header.is-scrolled {
-  box-shadow: 0 10px 32px rgba(26, 63, 32, 0.16);
-  background: linear-gradient(90deg, rgba(231, 245, 223, 0.96) 0%, rgba(218, 238, 207, 0.96) 50%, rgba(231, 245, 223, 0.96) 100%);
+  box-shadow: 0 6px 24px rgba(21, 41, 26, 0.08);
+  background-color: rgba(255, 255, 255, 0.98);
 }
 
 /* Editorial Stacked-Depth Scroll Reveal & Parallax (GPU-Composited) */

@@ -4,7 +4,7 @@ export interface Props {
 }
 
 const { bgVariant = 'base' } = Astro.props;
-const sectionBg = bgVariant === 'alt' ? 'bg-[#E3F2DB]' : 'bg-[#EFF8EA]';
+const sectionBg = bgVariant === 'alt' ? 'bg-[#F2F8F3]' : 'bg-[#FFFFFF]';
 
 const steps = [
   {
@@ -34,17 +34,17 @@ const steps = [
 ];
 ---
 
-<section class={`py-16 sm:py-20 ${sectionBg} border-t border-[#C5DFB9]`}>
+<section class={`py-16 sm:py-20 ${sectionBg} border-t border-[#DCE8DE]`}>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <div class="text-center max-w-2xl mx-auto mb-12">
-      <div class="text-xs font-semibold uppercase tracking-[0.16em] text-[#368241] mb-2">
+      <div class="text-xs font-semibold uppercase tracking-[0.16em] text-[#2E7D44] mb-2">
         How We Work
       </div>
-      <h2 class="text-2xl sm:text-4xl font-bold text-[#1A3F20] tracking-tight">
+      <h2 class="text-2xl sm:text-4xl font-bold text-[#15291A] tracking-tight">
         Our 4-Step Installation Process
       </h2>
-      <p class="text-[#35583A] text-sm sm:text-base mt-2.5">
+      <p class="text-[#435648] text-sm sm:text-base mt-2.5">
         From initial measurement and sample review to tensioned, finished installation.
       </p>
     </div>
@@ -54,19 +54,19 @@ const steps = [
         <div class="sage-card p-6 sm:p-7 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="text-2xl font-bold text-[#1A3F20] font-['Manrope',sans-serif]">
+              <span class="text-2xl font-bold text-[#15291A] font-['Manrope',sans-serif]">
                 {st.step}
               </span>
-              <span class="text-[11px] font-semibold text-[#1A3F20] bg-[#E3F2DB] px-2.5 py-1 rounded-[10px] border border-[#C5DFB9]">
+              <span class="text-[11px] font-semibold text-[#15291A] bg-[#F2F8F3] px-2.5 py-1 rounded-[10px] border border-[#DCE8DE]">
                 {st.badge}
               </span>
             </div>
 
-            <h3 class="text-base sm:text-lg font-bold text-[#1A3F20] mb-2">
+            <h3 class="text-base sm:text-lg font-bold text-[#15291A] mb-2">
               {st.title}
             </h3>
 
-            <p class="text-xs sm:text-sm text-[#35583A] leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#435648] leading-relaxed">
               {st.desc}
             </p>
           </div>

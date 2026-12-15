@@ -184,7 +184,7 @@ export const servicesData: ServiceItem[] = [
     ],
     material: 'Grade 304 Stainless Steel & Braided Nylon Pulleys',
     image: '/images/cloth-drying-hangers.webp',
-    width: 768,
+    width: 769,
     height: 1024,
     specifications: [
       { label: 'Rod Material', value: 'Grade 304 Stainless Steel pipes' },

@@ -8,18 +8,18 @@ import { primeLocationsNearVelachery } from '../data/locations';
   title="Safety Nets in OMR Chennai, Velachery & Nearby Areas | Hari Enterprises"
   description="Hari Enterprises serves OMR Chennai, Navalur, Sholinganallur, Thoraipakkam, Perungudi, Velachery, Madipakkam, Adyar, and nearby areas. Book free doorstep inspection."
 >
-  <section class="hero-sage-gradient py-14 sm:py-20 border-b border-[#C5DFB9] text-center">
+  <section class="hero-sage-gradient py-14 sm:py-20 border-b border-[#DCE8DE] text-center">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <div class="text-xs font-semibold uppercase tracking-[0.16em] text-[#368241] mb-3">
+      <div class="text-xs font-semibold uppercase tracking-[0.16em] text-[#2E7D44] mb-3">
         OMR Chennai, Velachery &amp; Nearby Service Areas
       </div>
 
-      <h1 class="text-3xl sm:text-5xl font-bold text-[#1A3F20] tracking-tight">
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#15291A] tracking-tight">
         Safety Nets Across OMR &amp; Chennai
       </h1>
 
-      <p class="text-[#35583A] text-sm sm:text-base max-w-xl mx-auto mt-4 leading-relaxed">
+      <p class="text-[#435648] text-sm sm:text-base max-w-xl mx-auto mt-4 leading-relaxed">
         Prompt doorstep inspection and custom balcony measurement across OMR Chennai, Velachery, and surrounding residential neighborhoods.
       </p>
 
@@ -47,14 +47,14 @@ import { primeLocationsNearVelachery } from '../data/locations';
     </div>
   </section>
 
-  <section class="py-12 sm:py-16 bg-[#E3F2DB] border-b border-[#C5DFB9]" id="locations-grid-section">
+  <section class="py-12 sm:py-16 bg-[#F2F8F3] border-b border-[#DCE8DE]" id="locations-grid-section">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="text-center max-w-xl mx-auto mb-10">
-        <h2 class="text-2xl sm:text-3xl font-bold text-[#1A3F20] tracking-tight">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#15291A] tracking-tight">
           Select Your Neighborhood
         </h2>
-        <p class="text-xs sm:text-sm text-[#35583A] mt-2">
+        <p class="text-xs sm:text-sm text-[#435648] mt-2">
           Showing {primeLocationsNearVelachery.length} residential localities served daily across OMR Chennai, Velachery, and nearby areas.
         </p>
 
@@ -64,9 +64,9 @@ import { primeLocationsNearVelachery } from '../data/locations';
             type="text"
             id="location-search"
             placeholder="Search your area (e.g. OMR Chennai, Navalur, Velachery, Adyar)..."
-            class="w-full pl-11 pr-10 py-3 rounded-[12px] bg-[#F7FCF4] border border-[#C5DFB9] text-[#1A3F20] placeholder-[#5A7B5E] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#368241] transition-colors"
+            class="w-full pl-11 pr-10 py-3 rounded-[12px] bg-[#FFFFFF] border border-[#DCE8DE] text-[#15291A] placeholder-[#667A6B] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#2E7D44] transition-colors"
           />
-          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#35583A]" aria-hidden="true">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#435648]" aria-hidden="true">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
@@ -74,7 +74,7 @@ import { primeLocationsNearVelachery } from '../data/locations';
           <button
             type="button"
             id="clear-search"
-            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#5A7B5E] hover:text-[#1A3F20] hidden cursor-pointer"
+            class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#667A6B] hover:text-[#15291A] hidden cursor-pointer"
             aria-label="Clear search"
           >
             ✕
@@ -91,15 +91,15 @@ import { primeLocationsNearVelachery } from '../data/locations';
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-1.5">
-                <h3 class="text-base font-bold text-[#1A3F20]">
+                <h3 class="text-base font-bold text-[#15291A]">
                   {loc.name}
                 </h3>
-                <span class="text-[11px] font-medium text-[#1A3F20] bg-[#E3F2DB] px-2 py-0.5 rounded-[10px] border border-[#C5DFB9] whitespace-nowrap">
+                <span class="text-[11px] font-medium text-[#15291A] bg-[#F2F8F3] px-2 py-0.5 rounded-[10px] border border-[#DCE8DE] whitespace-nowrap">
                   {loc.responseMinutes}
                 </span>
               </div>
               {loc.landmark && (
-                <p class="text-xs text-[#5A7B5E] line-clamp-1 mb-4">
+                <p class="text-xs text-[#667A6B] line-clamp-1 mb-4">
                   {loc.landmark}
                 </p>
               )}
@@ -118,9 +118,9 @@ import { primeLocationsNearVelachery } from '../data/locations';
         ))}
       </div>
 
-      <div id="no-results" class="hidden text-center py-10 px-4 bg-[#F7FCF4] rounded-[14px] border border-[#C5DFB9] mt-4">
-        <p class="text-sm font-semibold text-[#1A3F20]">Don&apos;t see your specific street?</p>
-        <p class="text-xs text-[#35583A] mt-1">We serve apartment complexes and villas throughout OMR, Velachery, and neighboring Chennai areas.</p>
+      <div id="no-results" class="hidden text-center py-10 px-4 bg-[#FFFFFF] rounded-[14px] border border-[#DCE8DE] mt-4">
+        <p class="text-sm font-semibold text-[#15291A]">Don&apos;t see your specific street?</p>
+        <p class="text-xs text-[#435648] mt-1">We serve apartment complexes and villas throughout OMR, Velachery, and neighboring Chennai areas.</p>
         <a
           href="https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20need%20safety%20nets%20in%20Chennai."
           target="_blank"
@@ -134,7 +134,7 @@ import { primeLocationsNearVelachery } from '../data/locations';
     </div>
   </section>
 
-  <section class="py-16 sm:py-20 bg-[#EFF8EA]" id="quote-section">
+  <section class="py-16 sm:py-20 bg-[#FFFFFF]" id="quote-section">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
       <QuoteForm
         formId="velachery-quote-form"

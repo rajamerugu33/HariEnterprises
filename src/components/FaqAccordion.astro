@@ -8,7 +8,7 @@ export interface Props {
 
 const { limit, bgVariant = 'base' } = Astro.props;
 const displayFaqs = limit ? faqsData.slice(0, limit) : faqsData;
-const sectionBg = bgVariant === 'alt' ? 'bg-[#E3F2DB]' : 'bg-[#EFF8EA]';
+const sectionBg = bgVariant === 'alt' ? 'bg-[#F2F8F3]' : 'bg-[#FFFFFF]';
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -24,18 +24,18 @@ const faqSchema = {
 };
 ---
 
-<section class={`py-16 sm:py-20 ${sectionBg} border-t border-[#C5DFB9]`} id="faqs-section">
+<section class={`py-16 sm:py-20 ${sectionBg} border-t border-[#DCE8DE]`} id="faqs-section">
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <div class="text-center mb-10 sm:mb-12">
-      <div class="text-xs font-semibold uppercase tracking-[0.16em] text-[#368241] mb-2">
+      <div class="text-xs font-semibold uppercase tracking-[0.16em] text-[#2E7D44] mb-2">
         Common Questions
       </div>
-      <h2 class="text-2xl sm:text-4xl font-bold text-[#1A3F20] tracking-tight">
+      <h2 class="text-2xl sm:text-4xl font-bold text-[#15291A] tracking-tight">
         Frequently Asked Questions
       </h2>
-      <p class="text-[#35583A] text-sm sm:text-base mt-2.5">
+      <p class="text-[#435648] text-sm sm:text-base mt-2.5">
         Details about materials, site inspection, and balcony installation across Chennai.
       </p>
     </div>
@@ -43,18 +43,18 @@ const faqSchema = {
     <div class="space-y-3">
       {displayFaqs.map((faq, index) => (
         <details
-          class="faq-item group rounded-[14px] bg-[#F7FCF4] border border-[#C5DFB9] p-5 sm:p-6 shadow-[0_6px_24px_rgba(54,130,65,0.10)] hover:border-[#86CC8E] open:border-[#368241] transition-colors"
+          class="faq-item group rounded-[14px] bg-[#FFFFFF] border border-[#DCE8DE] p-5 sm:p-6 shadow-[0_6px_24px_rgba(21,41,26,0.10)] hover:border-[#72C482] open:border-[#2E7D44] transition-colors"
           open={index === 0}
         >
-          <summary class="flex items-center justify-between cursor-pointer list-none select-none text-sm sm:text-base font-semibold text-[#1A3F20] gap-4">
+          <summary class="flex items-center justify-between cursor-pointer list-none select-none text-sm sm:text-base font-semibold text-[#15291A] gap-4">
             <span>{faq.question}</span>
-            <span class="w-8 h-8 rounded-full bg-[#E3F2DB] text-[#1A3F20] flex items-center justify-center flex-shrink-0 group-open:rotate-180 group-open:bg-[#368241] group-open:text-[#F7FCF4] transition-all duration-200" aria-hidden="true">
+            <span class="w-8 h-8 rounded-full bg-[#F2F8F3] text-[#15291A] flex items-center justify-center flex-shrink-0 group-open:rotate-180 group-open:bg-[#2E7D44] group-open:text-[#FFFFFF] transition-all duration-200" aria-hidden="true">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </span>
           </summary>
-          <div class="mt-4 pt-4 border-t border-[#C5DFB9] text-xs sm:text-sm text-[#35583A] leading-relaxed">
+          <div class="mt-4 pt-4 border-t border-[#DCE8DE] text-xs sm:text-sm text-[#435648] leading-relaxed">
             {faq.answer}
           </div>
         </details>

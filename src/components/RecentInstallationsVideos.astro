@@ -5,7 +5,7 @@ export interface Props {
 }
 
 const { bgVariant = 'base' } = Astro.props;
-const sectionBg = bgVariant === 'alt' ? 'bg-[#E3F2DB]' : 'bg-[#EFF8EA]';
+const sectionBg = bgVariant === 'alt' ? 'bg-[#F2F8F3]' : 'bg-[#FFFFFF]';
 
 const installationVideos = [
   {
@@ -68,18 +68,18 @@ const installationVideos = [
 const totalVideos = installationVideos.length;
 ---
 
-<section class={`py-16 sm:py-20 ${sectionBg} border-b border-[#C5DFB9] overflow-hidden`} id="recent-videos-section">
+<section class={`py-16 sm:py-20 ${sectionBg} border-b border-[#DCE8DE] overflow-hidden`} id="recent-videos-section">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Section Header -->
     <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-      <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#368241] mb-2">
+      <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#2E7D44] mb-2">
         <span>On-Site Craftsmanship</span>
       </div>
-      <h2 class="text-2xl sm:text-4xl font-bold text-[#1A3F20] tracking-tight">
+      <h2 class="text-2xl sm:text-4xl font-bold text-[#15291A] tracking-tight">
         Recent Installation Videos
       </h2>
-      <p class="text-[#35583A] text-sm sm:text-base mt-2.5">
+      <p class="text-[#435648] text-sm sm:text-base mt-2.5">
         Inspect completed balcony fittings directly from Chennai residential sites. Swipe or use the controls to pause and review each installation.
       </p>
     </div>
@@ -90,7 +90,7 @@ const totalVideos = installationVideos.length;
       <button
         id="video-deck-prev"
         type="button"
-        class="flex absolute left-0 sm:left-4 md:left-12 lg:left-24 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#F7FCF4] hover:bg-[#368241] text-[#1A3F20] hover:text-[#F7FCF4] border border-[#C5DFB9] items-center justify-center shadow-[0_6px_24px_rgba(54,130,65,0.10)] transition-colors cursor-pointer"
+        class="flex absolute left-0 sm:left-4 md:left-12 lg:left-24 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FFFFFF] hover:bg-[#2E7D44] text-[#15291A] hover:text-[#FFFFFF] border border-[#DCE8DE] items-center justify-center shadow-[0_6px_24px_rgba(21,41,26,0.10)] transition-colors cursor-pointer"
         aria-label="Previous installation video"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -110,15 +110,15 @@ const totalVideos = installationVideos.length;
           const isSecond = idx === 1;
           const isLast = idx === totalVideos - 1 && totalVideos > 2;
           const initialStateClass = isFirst
-            ? 'z-30 translate-x-0 scale-100 rotate-0 opacity-100 border-[#368241] pointer-events-auto'
+            ? 'z-30 translate-x-0 scale-100 rotate-0 opacity-100 border-[#2E7D44] pointer-events-auto'
             : isSecond
-              ? 'z-20 translate-x-[28%] sm:translate-x-[52%] scale-[0.88] rotate-2 opacity-80 border-[#C5DFB9] cursor-pointer pointer-events-auto'
+              ? 'z-20 translate-x-[28%] sm:translate-x-[52%] scale-[0.88] rotate-2 opacity-80 border-[#DCE8DE] cursor-pointer pointer-events-auto'
               : isLast
-                ? 'z-20 -translate-x-[28%] sm:-translate-x-[52%] scale-[0.88] -rotate-2 opacity-80 border-[#C5DFB9] cursor-pointer pointer-events-auto'
-                : 'z-0 translate-x-[52%] scale-[0.76] rotate-0 opacity-0 border-[#C5DFB9] pointer-events-none';
+                ? 'z-20 -translate-x-[28%] sm:-translate-x-[52%] scale-[0.88] -rotate-2 opacity-80 border-[#DCE8DE] cursor-pointer pointer-events-auto'
+                : 'z-0 translate-x-[52%] scale-[0.76] rotate-0 opacity-0 border-[#DCE8DE] pointer-events-none';
           return (
           <div
-            class={`video-deck-card absolute inset-0 rounded-[14px] overflow-hidden border bg-[#E3F2DB] shadow-[0_6px_24px_rgba(54,130,65,0.10)] transition-all duration-500 ease-out will-change-transform ${initialStateClass}`}
+            class={`video-deck-card absolute inset-0 rounded-[14px] overflow-hidden border bg-[#F2F8F3] shadow-[0_6px_24px_rgba(21,41,26,0.10)] transition-all duration-500 ease-out will-change-transform ${initialStateClass}`}
             data-video-index={idx}
           >
             <video
@@ -138,22 +138,22 @@ const totalVideos = installationVideos.length;
             ></video>
 
             <!-- Soft Green Frosted Overlay Top & Bottom -->
-            <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#E3F2DB]/85 to-transparent pointer-events-none"></div>
-            <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#E3F2DB]/95 via-[#EFF8EA]/75 to-transparent pointer-events-none"></div>
+            <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#F2F8F3]/85 to-transparent pointer-events-none"></div>
+            <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F2F8F3]/95 via-[#FFFFFF]/75 to-transparent pointer-events-none"></div>
 
             <!-- Top Bar -->
             <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2 pointer-events-none z-10">
-              <span class="px-2.5 py-1 rounded-[10px] bg-[#86CC8E] text-[#1A3F20] text-[11px] font-semibold border border-[#C5DFB9]">
+              <span class="px-2.5 py-1 rounded-[10px] bg-[#72C482] text-[#15291A] text-[11px] font-semibold border border-[#DCE8DE]">
                 Site Video
               </span>
-              <span class="px-2.5 py-1 rounded-[10px] bg-[#F7FCF4]/95 text-[#1A3F20] text-[11px] font-semibold border border-[#C5DFB9]">
+              <span class="px-2.5 py-1 rounded-[10px] bg-[#FFFFFF]/95 text-[#15291A] text-[11px] font-semibold border border-[#DCE8DE]">
                 {idx + 1} / {installationVideos.length}
               </span>
             </div>
 
             <!-- Center Paused Overlay -->
             <div class="video-paused-badge hidden absolute inset-0 items-center justify-center pointer-events-none z-10">
-              <div class="w-14 h-14 rounded-full bg-[#F7FCF4]/95 backdrop-blur-sm border border-[#368241] text-[#368241] flex items-center justify-center shadow-[0_6px_24px_rgba(54,130,65,0.10)]">
+              <div class="w-14 h-14 rounded-full bg-[#FFFFFF]/95 backdrop-blur-sm border border-[#2E7D44] text-[#2E7D44] flex items-center justify-center shadow-[0_6px_24px_rgba(21,41,26,0.10)]">
                 <svg class="w-6 h-6 translate-x-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M8 5v14l11-7z" />
                 </svg>
@@ -162,13 +162,13 @@ const totalVideos = installationVideos.length;
 
             <!-- Bottom Controls -->
             <div class="absolute bottom-3.5 inset-x-3.5 flex items-center justify-between gap-2 z-20">
-              <span class="text-xs font-semibold text-[#1A3F20] truncate bg-[#F7FCF4]/90 px-2.5 py-1 rounded-[10px] border border-[#C5DFB9]">
+              <span class="text-xs font-semibold text-[#15291A] truncate bg-[#FFFFFF]/90 px-2.5 py-1 rounded-[10px] border border-[#DCE8DE]">
                 {vid.label}
               </span>
 
               <button
                 type="button"
-                class="card-play-pause-btn px-3 py-1.5 rounded-[12px] bg-[#368241] hover:bg-[#2B6B34] text-[#F7FCF4] text-xs font-semibold shadow-[0_6px_24px_rgba(54,130,65,0.10)] flex items-center gap-1.5 transition-colors cursor-pointer"
+                class="card-play-pause-btn px-3 py-1.5 rounded-[12px] bg-[#2E7D44] hover:bg-[#236436] text-[#FFFFFF] text-xs font-semibold shadow-[0_6px_24px_rgba(21,41,26,0.10)] flex items-center gap-1.5 transition-colors cursor-pointer"
                 aria-label={`Pause or play ${vid.label}`}
               >
                 <span class="btn-icon-pause flex items-center gap-1">
@@ -193,7 +193,7 @@ const totalVideos = installationVideos.length;
       <button
         id="video-deck-next"
         type="button"
-        class="flex absolute right-0 sm:right-4 md:right-12 lg:right-24 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#F7FCF4] hover:bg-[#368241] text-[#1A3F20] hover:text-[#F7FCF4] border border-[#C5DFB9] items-center justify-center shadow-[0_6px_24px_rgba(54,130,65,0.10)] transition-colors cursor-pointer"
+        class="flex absolute right-0 sm:right-4 md:right-12 lg:right-24 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FFFFFF] hover:bg-[#2E7D44] text-[#15291A] hover:text-[#FFFFFF] border border-[#DCE8DE] items-center justify-center shadow-[0_6px_24px_rgba(21,41,26,0.10)] transition-colors cursor-pointer"
         aria-label="Next installation video"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -210,8 +210,8 @@ const totalVideos = installationVideos.length;
           type="button"
           class={`video-deck-pill px-3.5 py-2 rounded-[12px] text-xs font-semibold transition-colors cursor-pointer border ${
             idx === 0
-              ? 'bg-[#368241] text-[#F7FCF4] border-[#368241]'
-              : 'bg-[#F7FCF4] text-[#1A3F20] border-[#C5DFB9] hover:border-[#368241]'
+              ? 'bg-[#2E7D44] text-[#FFFFFF] border-[#2E7D44]'
+              : 'bg-[#FFFFFF] text-[#15291A] border-[#DCE8DE] hover:border-[#2E7D44]'
           }`}
           data-pill-index={idx}
           aria-pressed={idx === 0 ? "true" : "false"}
@@ -294,7 +294,7 @@ const totalVideos = installationVideos.length;
       'scale-100', 'scale-[0.88]', 'scale-[0.76]',
       'rotate-0', 'rotate-2', '-rotate-2',
       'opacity-100', 'opacity-80', 'opacity-75', 'opacity-0',
-      'border-[#368241]', 'border-[#C5DFB9]',
+      'border-[#2E7D44]', 'border-[#DCE8DE]',
       'cursor-pointer', 'pointer-events-auto', 'pointer-events-none'
     ];
 
@@ -310,7 +310,7 @@ const totalVideos = installationVideos.length;
         const offset = (idx - activeIndex + n) % n;
 
         if (offset === 0) {
-          card.classList.add('z-30', 'translate-x-0', 'scale-100', 'rotate-0', 'opacity-100', 'border-[#368241]', 'pointer-events-auto');
+          card.classList.add('z-30', 'translate-x-0', 'scale-100', 'rotate-0', 'opacity-100', 'border-[#2E7D44]', 'pointer-events-auto');
           if (video) {
             enforceVideoMute(video);
             if (isSectionVisible && !manuallyPaused[idx]) {
@@ -323,12 +323,12 @@ const totalVideos = installationVideos.length;
             video.pause();
           }
           if (offset === 1) {
-            card.classList.add('z-20', 'translate-x-[28%]', 'sm:translate-x-[52%]', 'scale-[0.88]', 'rotate-2', 'opacity-80', 'border-[#C5DFB9]', 'cursor-pointer', 'pointer-events-auto');
+            card.classList.add('z-20', 'translate-x-[28%]', 'sm:translate-x-[52%]', 'scale-[0.88]', 'rotate-2', 'opacity-80', 'border-[#DCE8DE]', 'cursor-pointer', 'pointer-events-auto');
           } else if (offset === n - 1 && n > 2) {
-            card.classList.add('z-20', '-translate-x-[28%]', 'sm:-translate-x-[52%]', 'scale-[0.88]', '-rotate-2', 'opacity-80', 'border-[#C5DFB9]', 'cursor-pointer', 'pointer-events-auto');
+            card.classList.add('z-20', '-translate-x-[28%]', 'sm:-translate-x-[52%]', 'scale-[0.88]', '-rotate-2', 'opacity-80', 'border-[#DCE8DE]', 'cursor-pointer', 'pointer-events-auto');
           } else {
             const sideShift = offset <= n / 2 ? 'translate-x-[52%]' : '-translate-x-[52%]';
-            card.classList.add('z-0', sideShift, 'scale-[0.76]', 'rotate-0', 'opacity-0', 'border-[#C5DFB9]', 'pointer-events-none');
+            card.classList.add('z-0', sideShift, 'scale-[0.76]', 'rotate-0', 'opacity-0', 'border-[#DCE8DE]', 'pointer-events-none');
           }
         }
         syncCardUI(idx);
@@ -337,11 +337,11 @@ const totalVideos = installationVideos.length;
       pills.forEach((pill, idx) => {
         pill.setAttribute('aria-pressed', idx === activeIndex ? 'true' : 'false');
         if (idx === activeIndex) {
-          pill.classList.add('bg-[#368241]', 'text-[#F7FCF4]', 'border-[#368241]');
-          pill.classList.remove('bg-[#F7FCF4]', 'text-[#1A3F20]', 'border-[#C5DFB9]');
+          pill.classList.add('bg-[#2E7D44]', 'text-[#FFFFFF]', 'border-[#2E7D44]');
+          pill.classList.remove('bg-[#FFFFFF]', 'text-[#15291A]', 'border-[#DCE8DE]');
         } else {
-          pill.classList.remove('bg-[#368241]', 'text-[#F7FCF4]', 'border-[#368241]');
-          pill.classList.add('bg-[#F7FCF4]', 'text-[#1A3F20]', 'border-[#C5DFB9]');
+          pill.classList.remove('bg-[#2E7D44]', 'text-[#FFFFFF]', 'border-[#2E7D44]');
+          pill.classList.add('bg-[#FFFFFF]', 'text-[#15291A]', 'border-[#DCE8DE]');
         }
       });
     }

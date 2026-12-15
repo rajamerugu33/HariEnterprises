@@ -70,7 +70,7 @@ const breadcrumbSchema = {
   extraSchemas={[serviceSchema, breadcrumbSchema]}
 >
   <!-- Service Hero: Full-Bleed Showcase with Bottom-Shifted Overlaid Details & CTAs -->
-  <section class="relative w-full min-h-[680px] sm:min-h-[700px] lg:min-h-[740px] flex items-end justify-center overflow-hidden border-b border-[#C5DFB9] bg-[#1A3F20]">
+  <section class="relative w-full min-h-[680px] sm:min-h-[700px] lg:min-h-[740px] flex items-end justify-center overflow-hidden border-b border-[#DCE8DE] bg-[#15291A]">
     <img
       src={service.image}
       alt={`${service.title} installed in Chennai by Hari Enterprises`}
@@ -82,20 +82,20 @@ const breadcrumbSchema = {
       class="absolute inset-0 w-full h-full object-cover object-center brightness-[1.03] contrast-[1.04] saturate-[1.05]"
     />
     <div
-      class="absolute inset-0 bg-gradient-to-b from-[#102814]/5 via-[#102814]/22 to-[#102814]/72"
+      class="absolute inset-0 bg-gradient-to-b from-[#0F2415]/5 via-[#0F2415]/22 to-[#0F2415]/72"
       aria-hidden="true"
     ></div>
 
     <div class="relative z-10 w-full max-w-4xl mx-auto px-5 sm:px-8 pt-44 sm:pt-52 pb-7 sm:pb-10 lg:pb-12 text-center flex flex-col items-center">
       <!-- Service Title Only -->
-      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-[#F7FCF4] tracking-tight leading-[1.12] drop-shadow-[0_2px_14px_rgba(16,40,20,0.8)]">
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-[#FFFFFF] tracking-tight leading-[1.12] drop-shadow-[0_2px_14px_rgba(15,36,21,0.8)]">
         {h1Title}
       </h1>
 
       <!-- Key Service Highlights Pills -->
       <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-semibold">
         {highlights.map((tag) => (
-          <span class="px-3.5 py-1.5 rounded-full bg-[#102814]/48 backdrop-blur-md border border-[#F7FCF4]/35 text-[#F7FCF4] shadow-[0_4px_14px_rgba(16,40,20,0.22)]">
+          <span class="px-3.5 py-1.5 rounded-full bg-[#0F2415]/48 backdrop-blur-md border border-[#FFFFFF]/35 text-[#FFFFFF] shadow-[0_4px_14px_rgba(15,36,21,0.22)]">
             {tag}
           </span>
         ))}
@@ -105,7 +105,7 @@ const breadcrumbSchema = {
       <div class="mt-5 sm:mt-6 w-full max-w-sm sm:max-w-4xl grid grid-cols-1 sm:grid-cols-3 gap-3">
         <a
           href="#quote-section"
-          class="rounded-full py-3.5 px-5 bg-[#1A3F20] hover:bg-[#2B6B34] text-[#F7FCF4] border border-[#86CC8E]/50 font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] shadow-[0_8px_24px_rgba(16,40,20,0.35)] inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
+          class="rounded-full py-3.5 px-5 bg-[#15291A] hover:bg-[#236436] text-[#FFFFFF] border border-[#72C482]/50 font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] shadow-[0_8px_24px_rgba(15,36,21,0.35)] inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
         >
           <span>Book Free Site Inspection</span>
           <span aria-hidden="true">→</span>
@@ -114,7 +114,7 @@ const breadcrumbSchema = {
           href={`https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20am%20interested%20in%20${encodeURIComponent(service.title)}%20in%20Chennai.%20Please%20share%20a%20quote.`}
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-full py-3.5 px-5 bg-[#25D366] hover:bg-[#1EBE57] text-[#F7FCF4] font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] shadow-[0_8px_24px_rgba(16,40,20,0.3)] inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
+          class="rounded-full py-3.5 px-5 bg-[#25D366] hover:bg-[#1EBE57] text-[#FFFFFF] font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] shadow-[0_8px_24px_rgba(15,36,21,0.3)] inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
         >
           <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.288.043.088.072.19.014.305-.058.115-.087.187-.173.289l-.26.305c-.087.087-.178.181-.077.354.101.174.449.741.963 1.199.662.589 1.221.771 1.394.858.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.073.043.419-.101.824z" />
@@ -123,7 +123,7 @@ const breadcrumbSchema = {
         </a>
         <a
           href="tel:+918220408240"
-          class="rounded-full py-3.5 px-5 bg-[#102814]/35 hover:bg-[#102814]/55 backdrop-blur-md text-[#F7FCF4] border border-[#F7FCF4]/55 font-semibold text-xs sm:text-sm tracking-[0.04em] inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
+          class="rounded-full py-3.5 px-5 bg-[#0F2415]/35 hover:bg-[#0F2415]/55 backdrop-blur-md text-[#FFFFFF] border border-[#FFFFFF]/55 font-semibold text-xs sm:text-sm tracking-[0.04em] inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
         >
           <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 20 20" aria-hidden="true">
             <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z" />
@@ -134,24 +134,24 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <!-- Specifications & Benefits (Alt section #E3F2DB) -->
-  <section id="specs-section" class="py-16 sm:py-20 bg-[#E3F2DB] border-b border-[#C5DFB9]">
+  <!-- Specifications & Benefits (Alt section #F2F8F3) -->
+  <section id="specs-section" class="py-16 sm:py-20 bg-[#F2F8F3] border-b border-[#DCE8DE]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
 
         <div class="space-y-5">
-          <h2 class="text-2xl sm:text-3xl font-bold text-[#1A3F20]">
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#15291A]">
             Technical Specifications
           </h2>
-          <div class="rounded-[14px] border border-[#C5DFB9] overflow-hidden bg-[#F7FCF4] shadow-[0_6px_24px_rgba(54,130,65,0.10)]">
+          <div class="rounded-[14px] border border-[#DCE8DE] overflow-hidden bg-[#FFFFFF] shadow-[0_6px_24px_rgba(21,41,26,0.10)]">
             <table class="w-full text-left text-xs sm:text-sm">
-              <tbody class="divide-y divide-[#C5DFB9]">
+              <tbody class="divide-y divide-[#DCE8DE]">
                 {service.specifications.map((spec) => (
                   <tr>
-                    <th scope="row" class="p-4 font-semibold text-[#1A3F20] bg-[#EFF8EA] w-2/5">
+                    <th scope="row" class="p-4 font-semibold text-[#15291A] bg-[#FFFFFF] w-2/5">
                       {spec.label}
                     </th>
-                    <td class="p-4 text-[#35583A]">{spec.value}</td>
+                    <td class="p-4 text-[#435648]">{spec.value}</td>
                   </tr>
                 ))}
               </tbody>
@@ -159,36 +159,36 @@ const breadcrumbSchema = {
           </div>
 
           {coastalNote && (
-            <div class="p-5 rounded-[14px] bg-[#F7FCF4] border border-[#C5DFB9] text-xs sm:text-sm text-[#35583A] leading-relaxed shadow-[0_6px_24px_rgba(54,130,65,0.10)]">
-              <strong class="text-[#1A3F20] font-semibold block mb-1">Chennai Coastal Climate Protection</strong>
+            <div class="p-5 rounded-[14px] bg-[#FFFFFF] border border-[#DCE8DE] text-xs sm:text-sm text-[#435648] leading-relaxed shadow-[0_6px_24px_rgba(21,41,26,0.10)]">
+              <strong class="text-[#15291A] font-semibold block mb-1">Chennai Coastal Climate Protection</strong>
               {coastalNote}
             </div>
           )}
         </div>
 
         <div class="space-y-5">
-          <h2 class="text-2xl sm:text-3xl font-bold text-[#1A3F20]">
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#15291A]">
             {benefitsHeading}
           </h2>
           <div class="space-y-3">
             {service.benefits.map((b) => (
-              <div class="p-4 rounded-[14px] bg-[#F7FCF4] border border-[#C5DFB9] shadow-[0_6px_24px_rgba(54,130,65,0.10)] flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-[#368241] text-[#F7FCF4] flex items-center justify-center text-[11px] flex-shrink-0 mt-0.5" aria-hidden="true">
+              <div class="p-4 rounded-[14px] bg-[#FFFFFF] border border-[#DCE8DE] shadow-[0_6px_24px_rgba(21,41,26,0.10)] flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-[#2E7D44] text-[#FFFFFF] flex items-center justify-center text-[11px] flex-shrink-0 mt-0.5" aria-hidden="true">
                   ✓
                 </span>
-                <p class="text-xs sm:text-sm text-[#35583A] leading-relaxed">{b}</p>
+                <p class="text-xs sm:text-sm text-[#435648] leading-relaxed">{b}</p>
               </div>
             ))}
           </div>
 
           <div class="pt-2">
-            <h3 class="text-xs font-semibold text-[#368241] uppercase tracking-[0.12em] mb-2.5">
+            <h3 class="text-xs font-semibold text-[#2E7D44] uppercase tracking-[0.12em] mb-2.5">
               Key Material Highlights
             </h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-[#35583A]">
+            <ul class="space-y-2 text-xs sm:text-sm text-[#435648]">
               {service.features.map((f) => (
                 <li class="flex items-start gap-2">
-                  <span class="text-[#86CC8E] font-bold" aria-hidden="true">&bull;</span>
+                  <span class="text-[#72C482] font-bold" aria-hidden="true">&bull;</span>
                   <span>{f}</span>
                 </li>
               ))}
@@ -200,8 +200,8 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <!-- Inspection Booking Form (Base section #EFF8EA) -->
-  <section class="py-16 sm:py-20 bg-[#EFF8EA]" id="quote-section">
+  <!-- Inspection Booking Form (Base section #FFFFFF) -->
+  <section class="py-16 sm:py-20 bg-[#FFFFFF]" id="quote-section">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <QuoteForm
         formId={`${service.id}-quote`}
