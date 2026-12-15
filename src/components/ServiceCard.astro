@@ -45,7 +45,7 @@ const meta = headerMeta[service.id] ?? {
 ---
 
 {variant === 'header-top' ? (
-  <article class="group flex flex-col h-full rounded-[20px] bg-gradient-to-b from-[#F8FDF5] via-[#F1F9EC] to-[#EFF8EA] border border-[#C5DFB9] hover:border-[#368241] overflow-hidden shadow-[0_6px_24px_rgba(54, 130, 65,0.10)] hover:shadow-[0_12px_32px_rgba(54, 130, 65,0.16)] transition-all duration-300">
+  <article class="group flex flex-col h-full rounded-[20px] bg-gradient-to-b from-[#F8FDF5] via-[#F1F9EC] to-[#EFF8EA] border border-[#C5DFB9] hover:border-[#368241] overflow-hidden shadow-[0_6px_24px_rgba(54,130,65,0.10)] hover:shadow-[0_12px_32px_rgba(54,130,65,0.16)] transition-all duration-300">
     <!-- Top Header Block (Icon + Eyebrow + Service Name + View More / Free Visit Actions) -->
     <div class="flex-1 flex flex-col justify-between p-4 sm:p-5">
       <div class="flex items-start gap-2.5">
@@ -99,7 +99,7 @@ const meta = headerMeta[service.id] ?? {
 ) : (
   <article class="group flex flex-col h-full">
     <!-- Full Clean Service Image (Zero clutter/fog overlays) -->
-    <div class="relative aspect-[4/4.2] rounded-[18px] overflow-hidden border border-[#C5DFB9] bg-[#E3F2DB] shadow-[0_6px_24px_rgba(54, 130, 65,0.10)]">
+    <div class="relative aspect-[4/4.2] rounded-[18px] overflow-hidden border border-[#C5DFB9] bg-[#E3F2DB] shadow-[0_6px_24px_rgba(54,130,65,0.10)]">
       <img
         src={service.image}
         alt={`${service.title} installation in Chennai - Hari Enterprises`}
@@ -112,7 +112,7 @@ const meta = headerMeta[service.id] ?? {
     </div>
 
     <!-- Compact Overlapping Soft Sage Card: Service Name + View Details & Free Visit Buttons -->
-    <div class="relative z-10 -mt-10 mx-3 sm:mx-3.5 flex-grow flex flex-col justify-between rounded-[14px] bg-gradient-to-br from-[#F7FCF4]/98 via-[#F7FCF4]/95 to-[#EFF8EA]/95 backdrop-blur-md border border-[#C5DFB9] group-hover:border-[#368241] p-4 shadow-[0_8px_24px_rgba(54, 130, 65,0.12)] transition-colors">
+    <div class="relative z-10 -mt-10 mx-3 sm:mx-3.5 flex-grow flex flex-col justify-between rounded-[14px] bg-gradient-to-br from-[#F7FCF4]/98 via-[#F7FCF4]/95 to-[#EFF8EA]/95 backdrop-blur-md border border-[#C5DFB9] group-hover:border-[#368241] p-4 shadow-[0_8px_24px_rgba(54,130,65,0.12)] transition-colors">
       <h3 class="text-[15px] sm:text-base font-bold text-[#1A3F20] group-hover:text-[#368241] transition-colors text-center leading-snug">
         {service.title}
       </h3>

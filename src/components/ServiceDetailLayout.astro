@@ -88,14 +88,14 @@ const breadcrumbSchema = {
 
     <div class="relative z-10 w-full max-w-4xl mx-auto px-5 sm:px-8 pt-44 sm:pt-52 pb-7 sm:pb-10 lg:pb-12 text-center flex flex-col items-center">
       <!-- Service Title Only -->
-      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-[#F7FCF4] tracking-tight leading-[1.12] drop-shadow-[0_2px_14px_rgba(16, 40, 20,0.8)]">
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-[#F7FCF4] tracking-tight leading-[1.12] drop-shadow-[0_2px_14px_rgba(16,40,20,0.8)]">
         {h1Title}
       </h1>
 
       <!-- Key Service Highlights Pills -->
       <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-semibold">
         {highlights.map((tag) => (
-          <span class="px-3.5 py-1.5 rounded-full bg-[#102814]/48 backdrop-blur-md border border-[#F7FCF4]/35 text-[#F7FCF4] shadow-[0_4px_14px_rgba(16, 40, 20,0.22)]">
+          <span class="px-3.5 py-1.5 rounded-full bg-[#102814]/48 backdrop-blur-md border border-[#F7FCF4]/35 text-[#F7FCF4] shadow-[0_4px_14px_rgba(16,40,20,0.22)]">
             {tag}
           </span>
         ))}
@@ -105,7 +105,7 @@ const breadcrumbSchema = {
       <div class="mt-5 sm:mt-6 w-full max-w-sm sm:max-w-4xl grid grid-cols-1 sm:grid-cols-3 gap-3">
         <a
           href="#quote-section"
-          class="rounded-full py-3.5 px-5 bg-[#1A3F20] hover:bg-[#2B6B34] text-[#F7FCF4] border border-[#86CC8E]/50 font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] shadow-[0_8px_24px_rgba(16, 40, 20,0.35)] inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
+          class="rounded-full py-3.5 px-5 bg-[#1A3F20] hover:bg-[#2B6B34] text-[#F7FCF4] border border-[#86CC8E]/50 font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] shadow-[0_8px_24px_rgba(16,40,20,0.35)] inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
         >
           <span>Book Free Site Inspection</span>
           <span aria-hidden="true">→</span>
@@ -114,7 +114,7 @@ const breadcrumbSchema = {
           href={`https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20am%20interested%20in%20${encodeURIComponent(service.title)}%20in%20Chennai.%20Please%20share%20a%20quote.`}
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-full py-3.5 px-5 bg-[#25D366] hover:bg-[#1EBE57] text-[#F7FCF4] font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] shadow-[0_8px_24px_rgba(16, 40, 20,0.3)] inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
+          class="rounded-full py-3.5 px-5 bg-[#25D366] hover:bg-[#1EBE57] text-[#F7FCF4] font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] shadow-[0_8px_24px_rgba(16,40,20,0.3)] inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
         >
           <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.288.043.088.072.19.014.305-.058.115-.087.187-.173.289l-.26.305c-.087.087-.178.181-.077.354.101.174.449.741.963 1.199.662.589 1.221.771 1.394.858.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.073.043.419-.101.824z" />
@@ -143,7 +143,7 @@ const breadcrumbSchema = {
           <h2 class="text-2xl sm:text-3xl font-bold text-[#1A3F20]">
             Technical Specifications
           </h2>
-          <div class="rounded-[14px] border border-[#C5DFB9] overflow-hidden bg-[#F7FCF4] shadow-[0_6px_24px_rgba(54, 130, 65,0.10)]">
+          <div class="rounded-[14px] border border-[#C5DFB9] overflow-hidden bg-[#F7FCF4] shadow-[0_6px_24px_rgba(54,130,65,0.10)]">
             <table class="w-full text-left text-xs sm:text-sm">
               <tbody class="divide-y divide-[#C5DFB9]">
                 {service.specifications.map((spec) => (
@@ -159,7 +159,7 @@ const breadcrumbSchema = {
           </div>
 
           {coastalNote && (
-            <div class="p-5 rounded-[14px] bg-[#F7FCF4] border border-[#C5DFB9] text-xs sm:text-sm text-[#35583A] leading-relaxed shadow-[0_6px_24px_rgba(54, 130, 65,0.10)]">
+            <div class="p-5 rounded-[14px] bg-[#F7FCF4] border border-[#C5DFB9] text-xs sm:text-sm text-[#35583A] leading-relaxed shadow-[0_6px_24px_rgba(54,130,65,0.10)]">
               <strong class="text-[#1A3F20] font-semibold block mb-1">Chennai Coastal Climate Protection</strong>
               {coastalNote}
             </div>
@@ -172,7 +172,7 @@ const breadcrumbSchema = {
           </h2>
           <div class="space-y-3">
             {service.benefits.map((b) => (
-              <div class="p-4 rounded-[14px] bg-[#F7FCF4] border border-[#C5DFB9] shadow-[0_6px_24px_rgba(54, 130, 65,0.10)] flex items-start gap-3">
+              <div class="p-4 rounded-[14px] bg-[#F7FCF4] border border-[#C5DFB9] shadow-[0_6px_24px_rgba(54,130,65,0.10)] flex items-start gap-3">
                 <span class="w-5 h-5 rounded-full bg-[#368241] text-[#F7FCF4] flex items-center justify-center text-[11px] flex-shrink-0 mt-0.5" aria-hidden="true">
                   ✓
                 </span>

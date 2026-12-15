@@ -25,7 +25,7 @@ const isActive = (href: string) =>
   href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(href + '/');
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-md bg-gradient-to-r from-[#E9F6E2]/95 via-[#DCF0D2]/95 to-[#E9F6E2]/95 border-b border-[#B9D8AC] shadow-[0_4px_20px_rgba(54, 130, 65,0.12)]" id="site-header">
+<header class="fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-md bg-gradient-to-r from-[#E9F6E2]/95 via-[#DCF0D2]/95 to-[#E9F6E2]/95 border-b border-[#B9D8AC] shadow-[0_4px_20px_rgba(54,130,65,0.12)]" id="site-header">
   <div
     id="scroll-progress-bar"
     class="pointer-events-none absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#2B6B34] via-[#78C783] to-[#368241] origin-left scale-x-0 z-50"
@@ -36,7 +36,7 @@ const isActive = (href: string) =>
 
       <!-- Brand Logo -->
       <a href="/" class="flex items-center gap-3 sm:gap-3.5 group min-w-0">
-        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] bg-[#F7FCF4] p-0.5 flex items-center justify-center border-2 border-[#B5D6A8] group-hover:border-[#368241] shadow-[0_4px_14px_rgba(54, 130, 65,0.18)] transition-all overflow-hidden flex-shrink-0">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] bg-[#F7FCF4] p-0.5 flex items-center justify-center border-2 border-[#B5D6A8] group-hover:border-[#368241] shadow-[0_4px_14px_rgba(54,130,65,0.18)] transition-all overflow-hidden flex-shrink-0">
           <img
             src="/images/logo.webp"
             alt="Hari Enterprises Logo"
@@ -77,7 +77,7 @@ const isActive = (href: string) =>
               </a>
 
               <!-- Services Dropdown -->
-              <div class="absolute left-0 mt-1 w-[420px] rounded-[14px] bg-[#F7FCF4] p-3 shadow-[0_6px_24px_rgba(54, 130, 65,0.10)] border border-[#C5DFB9] opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 z-50">
+              <div class="absolute left-0 mt-1 w-[420px] rounded-[14px] bg-[#F7FCF4] p-3 shadow-[0_6px_24px_rgba(54,130,65,0.10)] border border-[#C5DFB9] opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 z-50">
                 <div class="text-[11px] font-semibold text-[#368241] px-3 py-1.5 uppercase tracking-[0.12em] border-b border-[#C5DFB9] mb-1.5">
                   Safety Solutions in Chennai
                 </div>
@@ -173,10 +173,10 @@ const isActive = (href: string) =>
     </div>
   </div>
 
-  <!-- Mobile Drawer Menu -->
+  <!-- Mobile Drawer Menu (Full viewport below fixed header; locks page scroll cleanly) -->
   <div
     id="mobile-menu-drawer"
-    class="hidden lg:hidden border-t border-[#C5DFB9] bg-[#EFF8EA] px-4 pt-3 pb-8 shadow-[0_6px_24px_rgba(54, 130, 65,0.10)] max-h-[85vh] overflow-y-auto"
+    class="hidden lg:hidden border-t border-[#C5DFB9] bg-[#EFF8EA] px-4 pt-4 pb-12 h-[calc(100dvh-82px)] sm:h-[calc(100dvh-88px)] overflow-y-auto overscroll-contain touch-pan-y"
   >
     <nav class="flex flex-col gap-1" aria-label="Mobile Navigation">
       <a
@@ -252,21 +252,59 @@ const isActive = (href: string) =>
   const drawer = document.getElementById('mobile-menu-drawer');
   const iconOpen = document.getElementById('menu-icon-open');
   const iconClose = document.getElementById('menu-icon-close');
+  let savedScrollY = 0;
+
+  function blockBackgroundScroll(e: Event) {
+    if (!drawer || drawer.classList.contains('hidden')) return;
+    const target = e.target;
+    if (target instanceof Node && !drawer.contains(target)) {
+      e.preventDefault();
+    }
+  }
 
   function openMenu() {
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.style.scrollBehavior = 'auto';
+    document.documentElement.classList.add('overflow-hidden');
+    document.body.classList.add('overflow-hidden');
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+
+    if (drawer) drawer.scrollTop = 0;
     drawer?.classList.remove('hidden');
     iconOpen?.classList.add('hidden');
     iconClose?.classList.remove('hidden');
     toggleBtn?.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('overflow-hidden');
+
+    document.addEventListener('touchmove', blockBackgroundScroll, { passive: false });
+    document.addEventListener('wheel', blockBackgroundScroll, { passive: false });
   }
 
-  function closeMenu() {
-    drawer?.classList.add('hidden');
+  function closeMenu(restoreScroll = true) {
+    if (!drawer || drawer.classList.contains('hidden')) return;
+    drawer.classList.add('hidden');
     iconOpen?.classList.remove('hidden');
     iconClose?.classList.add('hidden');
     toggleBtn?.setAttribute('aria-expanded', 'false');
+
+    document.removeEventListener('touchmove', blockBackgroundScroll);
+    document.removeEventListener('wheel', blockBackgroundScroll);
+
+    document.documentElement.classList.remove('overflow-hidden');
     document.body.classList.remove('overflow-hidden');
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+
+    if (restoreScroll) {
+      window.scrollTo(0, savedScrollY);
+    }
+    document.documentElement.style.scrollBehavior = '';
   }
 
   toggleBtn?.addEventListener('click', () => {
@@ -274,17 +312,24 @@ const isActive = (href: string) =>
     if (isHidden) {
       openMenu();
     } else {
-      closeMenu();
+      closeMenu(true);
     }
   });
 
   drawer?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeMenu);
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href') || '';
+      closeMenu(!href.startsWith('#'));
+    });
+  });
+
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches) closeMenu(true);
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
-      closeMenu();
+      closeMenu(true);
       toggleBtn?.focus();
     }
   });
