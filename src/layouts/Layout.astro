@@ -18,6 +18,7 @@ export interface Props {
   image?: string;
   type?: string;
   schema?: Record<string, any>;
+  extraSchemas?: Record<string, any>[];
   preloadImages?: PreloadItem[];
 }
 
@@ -28,55 +29,236 @@ const {
   image,
   type,
   schema,
+  extraSchemas = [],
   preloadImages = []
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth bg-[#EEF5EF]">
+<html lang="en" class="scroll-smooth bg-[#EFF8EA]">
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#EEF5EF" />
+    <meta name="theme-color" content="#EFF8EA" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
 
-    <!-- Clean Architectural Typography: Inter & Manrope -->
+    <!-- Clean Architectural Typography: Non-Render-Blocking Inter & Manrope -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     {preloadImages.map((item) => (
-      <link rel="preload" as={item.as} href={item.href} type={item.type} />
+      <link rel="preload" as={item.as} href={item.href} type={item.type} fetchpriority="high" />
     ))}
 
     <SeoHead 
       title={title}
       description={description}
       canonical={canonical}
-      image={image || "/images/balcony-safety-nets.webp"}
+      image={image || "/images/invisible-grills.webp"}
       type={type}
       schema={schema}
+      extraSchemas={extraSchemas}
     />
   </head>
-  <body class="min-h-screen flex flex-col bg-[#EEF5EF] text-[#3F5E4C] antialiased selection:bg-[#2F8F5B] selection:text-[#F5FAF6]">
+  <body class="min-h-screen flex flex-col bg-[#EFF8EA] text-[#35583A] antialiased selection:bg-[#368241] selection:text-[#F7FCF4]">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-[12px] focus:bg-[#2F8F5B] focus:text-[#F5FAF6] focus:text-sm focus:font-semibold focus:shadow-[0_6px_24px_rgba(47,143,91,0.10)]"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-[12px] focus:bg-[#368241] focus:text-[#F7FCF4] focus:text-sm focus:font-semibold focus:shadow-[0_6px_24px_rgba(54, 130, 65,0.10)]"
     >
       Skip to main content
     </a>
 
     <Header />
     
-    <main id="main-content" class="flex-grow bg-[#EEF5EF]">
+    <main id="main-content" class="flex-grow bg-[#EFF8EA]">
       <slot />
     </main>
 
     <FloatingActions />
     <Footer />
+
+    <script>
+      (() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const root = document.documentElement;
+        const header = document.getElementById('site-header');
+        const progressBar = document.getElementById('scroll-progress-bar');
+        const mainEl = document.getElementById('main-content');
+        if (!mainEl) return;
+
+        // Tag hero background image for subtle depth glide on scroll
+        const heroBgImg = mainEl.querySelector('section:first-child > img.absolute');
+        if (heroBgImg) heroBgImg.classList.add('hero-parallax-media');
+
+        // Collect reveal targets across all sections below the initial hero + footer
+        const revealSet = new Set();
+        const depthCards = [];
+
+        const addTarget = (el, delayMs = 0, trackDepth = false) => {
+          if (!el || revealSet.has(el)) return;
+          if (el.closest('section:first-child') && el.closest('#main-content')) return;
+          revealSet.add(el);
+          el.setAttribute('data-reveal', '');
+          if (delayMs > 0) el.style.setProperty('--reveal-delay', `${delayMs}ms`);
+          if (trackDepth) {
+            el.setAttribute('data-depth-card', '');
+            depthCards.push(el);
+          }
+        };
+
+        // Target section headers, grid cards, feature rows, tables, quote boxes, and footer columns
+        mainEl.querySelectorAll('section:not(:first-child)').forEach((section) => {
+          const headingBlock = section.querySelector(':scope > div > div.text-center, :scope > div > h2');
+          if (headingBlock) addTarget(headingBlock, 0, false);
+
+          section.querySelectorAll('.grid').forEach((grid) => {
+            Array.from(grid.children).forEach((child, idx) => {
+              addTarget(child, (idx % 4) * 75, true);
+            });
+          });
+
+          // Quote forms, video carousels, standalone tables, specs & FAQ items not inside a grid
+          section.querySelectorAll('form, #recent-videos-section > div > div:not(.text-center), #faqs-section details, .sage-card').forEach((el, idx) => {
+            if (!el.closest('.grid')) {
+              addTarget(el, (idx % 4) * 60, el.classList.contains('sage-card') || el.tagName === 'DETAILS');
+            }
+          });
+        });
+
+        const footerEl = document.querySelector('footer');
+        if (footerEl) {
+          footerEl.querySelectorAll(':scope > div > div > *').forEach((col, idx) => {
+            addTarget(col, idx * 70, false);
+          });
+        }
+
+        // Pre-reveal any element already visible in the initial viewport BEFORE enabling hidden CSS state
+        const vh = window.innerHeight || 900;
+        revealSet.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.96) {
+            el.classList.add('is-revealed');
+          }
+        });
+
+        root.classList.add('scroll-fx-ready');
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                const el = entry.target;
+                el.classList.add('is-revealed');
+                el.addEventListener(
+                  'transitionend',
+                  () => el.style.removeProperty('--reveal-delay'),
+                  { once: true }
+                );
+                io.unobserve(el);
+              }
+            }
+          },
+          { threshold: 0.06, rootMargin: '0px 0px -28px 0px' }
+        );
+
+        revealSet.forEach((el) => {
+          if (!el.classList.contains('is-revealed')) io.observe(el);
+        });
+
+        // Ensure gallery filter switches immediately reveal matching cards
+        document.getElementById('gallery-filter-buttons')?.addEventListener('click', () => {
+          document.querySelectorAll('.gallery-item').forEach((item) => item.classList.add('is-revealed'));
+        });
+
+        let ticking = false;
+        const updateScrollDepth = () => {
+          ticking = false;
+          const scrollY = window.scrollY || window.pageYOffset || 0;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+          if (header) {
+            header.classList.toggle('is-scrolled', scrollY > 12);
+          }
+
+          if (progressBar && docHeight > 0) {
+            const pct = Math.min(1, Math.max(0, scrollY / docHeight));
+            progressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
+          }
+
+          if (heroBgImg) {
+            const clampedHero = Math.min(scrollY, 760);
+            heroBgImg.style.setProperty('--hero-parallax-y', `${(clampedHero * 0.14).toFixed(1)}px`);
+            heroBgImg.style.setProperty('--hero-parallax-scale', `${(1 + clampedHero * 0.00012).toFixed(4)}`);
+          }
+
+          const currentVh = window.innerHeight || 900;
+
+          // Guarantee fast jump-scrolls and #anchor links reveal every element passed above the fold
+          revealSet.forEach((el) => {
+            if (el.classList.contains('is-revealed')) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top < currentVh * 0.98) {
+              el.classList.add('is-revealed');
+              io.unobserve(el);
+              el.addEventListener(
+                'transitionend',
+                () => el.style.removeProperty('--reveal-delay'),
+                { once: true }
+              );
+            }
+          });
+
+          const recedeZone = currentVh * 0.38;
+
+          for (let i = 0; i < depthCards.length; i++) {
+            const card = depthCards[i];
+            if (!card.classList.contains('is-revealed')) continue;
+            const rect = card.getBoundingClientRect();
+
+            if (rect.bottom > 0 && rect.bottom < recedeZone && rect.top < 0) {
+              const p = Math.min(1, Math.max(0, (recedeZone - rect.bottom) / recedeZone));
+              card.classList.add('is-receding');
+              card.style.setProperty('--recede-scale', (1 - 0.055 * p).toFixed(4));
+              card.style.setProperty('--recede-y', `${(-16 * p).toFixed(1)}px`);
+              card.style.setProperty('--recede-rx', `${(-2.5 * p).toFixed(2)}deg`);
+              card.style.setProperty('--recede-opacity', (1 - 0.38 * p).toFixed(3));
+            } else if (card.classList.contains('is-receding')) {
+              card.classList.remove('is-receding');
+              card.style.removeProperty('--recede-scale');
+              card.style.removeProperty('--recede-y');
+              card.style.removeProperty('--recede-rx');
+              card.style.removeProperty('--recede-opacity');
+            }
+          }
+        };
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(updateScrollDepth);
+            }
+          },
+          { passive: true }
+        );
+
+        updateScrollDepth();
+      })();
+    </script>
   </body>
 </html>

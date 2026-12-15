@@ -2,76 +2,79 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://harienterpriseschennai.com/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://harienterpriseschennai.com/about</loc>
+    <loc>https://harienterpriseschennai.com/about/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://harienterpriseschennai.com/services</loc>
+    <loc>https://harienterpriseschennai.com/services/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://harienterpriseschennai.com/services/balcony-safety-nets</loc>
+    <loc>https://harienterpriseschennai.com/services/balcony-safety-nets/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://harienterpriseschennai.com/services/pigeon-nets-for-balcony</loc>
+    <loc>https://harienterpriseschennai.com/services/pigeon-nets-for-balcony/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://harienterpriseschennai.com/services/invisible-grills</loc>
+    <loc>https://harienterpriseschennai.com/services/invisible-grills/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://harienterpriseschennai.com/services/children-safety-nets</loc>
+    <loc>https://harienterpriseschennai.com/services/cricket-practice-nets/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://harienterpriseschennai.com/services/cricket-practice-nets</loc>
+    <loc>https://harienterpriseschennai.com/services/duct-area-safety-nets/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://harienterpriseschennai.com/services/duct-area-safety-nets</loc>
+    <loc>https://harienterpriseschennai.com/services/cloth-drying-hangers/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://harienterpriseschennai.com/services/cloth-drying-hangers</loc>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://harienterpriseschennai.com/services/staircase-safety-nets</loc>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://harienterpriseschennai.com/pricing-calculator</loc>
+    <loc>https://harienterpriseschennai.com/pricing-calculator/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://harienterpriseschennai.com/locations</loc>
+    <loc>https://harienterpriseschennai.com/locations/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://harienterpriseschennai.com/gallery</loc>
+    <loc>https://harienterpriseschennai.com/gallery/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://harienterpriseschennai.com/contact</loc>
+    <loc>https://harienterpriseschennai.com/contact/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>

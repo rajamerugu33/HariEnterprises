@@ -10,11 +10,9 @@ const navLinks = [
       { name: 'Balcony Safety Nets', href: '/services/balcony-safety-nets', desc: 'Garware polymer child & pet protection' },
       { name: 'Pigeon & Anti-Bird Nets', href: '/services/pigeon-nets-for-balcony', desc: 'Humane mesh for balconies & AC ledges' },
       { name: 'Invisible Grills (Grade 316)', href: '/services/invisible-grills', desc: 'Marine-grade 316 steel cable systems' },
-      { name: 'Children & Pet Safety Nets', href: '/services/children-safety-nets', desc: 'Double-knotted railing gap protection' },
       { name: 'Box Cricket Practice Nets', href: '/services/cricket-practice-nets', desc: 'Turf enclosures & sports practice cages' },
       { name: 'Duct Area Safety Nets', href: '/services/duct-area-safety-nets', desc: 'High-rise shaft & utility void netting' },
-      { name: 'Ceiling Cloth Drying Hangers', href: '/services/cloth-drying-hangers', desc: 'Grade 304 SS pulley drying systems' },
-      { name: 'Staircase Safety Nets', href: '/services/staircase-safety-nets', desc: 'Duplex stairwell & open terrace barriers' }
+      { name: 'Ceiling Cloth Drying Hangers', href: '/services/cloth-drying-hangers', desc: 'Grade 304 SS pulley drying systems' }
     ]
   },
   { name: 'Locations', href: '/locations' },
@@ -27,27 +25,32 @@ const isActive = (href: string) =>
   href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(href + '/');
 ---
 
-<header class="sticky top-0 z-50 w-full backdrop-blur-md bg-[#F5FAF6]/95 border-b border-[#C9DDCD]" id="site-header">
+<header class="fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-md bg-gradient-to-r from-[#E9F6E2]/95 via-[#DCF0D2]/95 to-[#E9F6E2]/95 border-b border-[#B9D8AC] shadow-[0_4px_20px_rgba(54, 130, 65,0.12)]" id="site-header">
+  <div
+    id="scroll-progress-bar"
+    class="pointer-events-none absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#2B6B34] via-[#78C783] to-[#368241] origin-left scale-x-0 z-50"
+    aria-hidden="true"
+  ></div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-[76px]">
+    <div class="flex items-center justify-between h-[82px] sm:h-[88px]">
 
       <!-- Brand Logo -->
-      <a href="/" class="flex items-center gap-3 group min-w-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-[12px] bg-[#EEF5EF] p-1.5 flex items-center justify-center border border-[#C9DDCD] group-hover:border-[#2F8F5B] transition-colors flex-shrink-0">
+      <a href="/" class="flex items-center gap-3 sm:gap-3.5 group min-w-0">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] bg-[#F7FCF4] p-0.5 flex items-center justify-center border-2 border-[#B5D6A8] group-hover:border-[#368241] shadow-[0_4px_14px_rgba(54, 130, 65,0.18)] transition-all overflow-hidden flex-shrink-0">
           <img
             src="/images/logo.webp"
             alt="Hari Enterprises Logo"
-            width="44"
-            height="44"
+            width="64"
+            height="64"
             decoding="async"
-            class="w-full h-full object-contain"
+            class="w-full h-full object-contain scale-[1.22] -translate-y-0.5 mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.26]"
           />
         </div>
         <div class="min-w-0">
-          <div class="text-base sm:text-lg font-bold tracking-tight text-[#1F4D36] leading-tight truncate font-['Manrope',sans-serif]">
+          <div class="text-[17px] sm:text-xl font-bold tracking-tight text-[#1A3F20] leading-tight truncate font-['Manrope',sans-serif]">
             HARI ENTERPRISES
           </div>
-          <p class="text-[10px] sm:text-[11px] font-medium tracking-[0.08em] text-[#2F8F5B] uppercase truncate">
+          <p class="text-[10.5px] sm:text-[11.5px] font-semibold tracking-[0.09em] text-[#2B6B34] uppercase truncate mt-0.5">
             Safety Nets &amp; Invisible Grills
           </p>
         </div>
@@ -61,54 +64,54 @@ const isActive = (href: string) =>
               <a
                 href={link.href}
                 aria-haspopup="true"
-                class={`flex items-center gap-1 px-3.5 py-2 rounded-[12px] text-sm font-medium transition-colors ${
+                class={`flex items-center gap-1 px-3.5 py-2 rounded-[12px] text-sm transition-colors ${
                   isActive('/services')
-                    ? 'text-[#1F4D36] bg-[#E1EEE4] font-semibold'
-                    : 'text-[#3F5E4C] hover:text-[#1F4D36] hover:bg-[#E1EEE4]'
+                    ? 'text-[#1A3F20] bg-[#F7FCF4] shadow-sm font-semibold'
+                    : 'text-[#1A3F20] hover:text-[#1A3F20] hover:bg-[#EFF8EA]/85 font-medium'
                 }`}
               >
                 <span>{link.name}</span>
-                <svg class="w-3.5 h-3.5 text-[#3F5E4C] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <svg class="w-3.5 h-3.5 text-[#35583A] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                 </svg>
               </a>
 
               <!-- Services Dropdown -->
-              <div class="absolute left-0 mt-1 w-[420px] rounded-[14px] bg-[#F5FAF6] p-3 shadow-[0_6px_24px_rgba(47,143,91,0.10)] border border-[#C9DDCD] opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 z-50">
-                <div class="text-[11px] font-semibold text-[#2F8F5B] px-3 py-1.5 uppercase tracking-[0.12em] border-b border-[#C9DDCD] mb-1.5">
+              <div class="absolute left-0 mt-1 w-[420px] rounded-[14px] bg-[#F7FCF4] p-3 shadow-[0_6px_24px_rgba(54, 130, 65,0.10)] border border-[#C5DFB9] opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 z-50">
+                <div class="text-[11px] font-semibold text-[#368241] px-3 py-1.5 uppercase tracking-[0.12em] border-b border-[#C5DFB9] mb-1.5">
                   Safety Solutions in Chennai
                 </div>
                 <div class="grid grid-cols-1 gap-0.5">
                   {link.children?.map((child) => (
                     <a
                       href={child.href}
-                      class="flex items-center justify-between px-3 py-2 rounded-[10px] hover:bg-[#E1EEE4] transition-colors group/item"
+                      class="flex items-center justify-between px-3 py-2 rounded-[10px] hover:bg-[#E3F2DB] transition-colors group/item"
                     >
                       <div>
-                        <span class="text-sm font-semibold text-[#1F4D36] block">
+                        <span class="text-sm font-semibold text-[#1A3F20] block">
                           {child.name}
                         </span>
-                        <span class="text-xs text-[#6F8C7A] block">{child.desc}</span>
+                        <span class="text-xs text-[#5A7B5E] block">{child.desc}</span>
                       </div>
-                      <span class="text-xs text-[#2F8F5B] opacity-0 group-hover/item:opacity-100 transition-opacity" aria-hidden="true">→</span>
+                      <span class="text-xs text-[#368241] opacity-0 group-hover/item:opacity-100 transition-opacity" aria-hidden="true">→</span>
                     </a>
                   ))}
                 </div>
-                <div class="mt-2 pt-2 border-t border-[#C9DDCD] flex items-center justify-between px-3">
-                  <a href="/services" class="text-xs font-semibold text-[#2F8F5B] hover:text-[#237548] transition-colors">
+                <div class="mt-2 pt-2 border-t border-[#C5DFB9] flex items-center justify-between px-3">
+                  <a href="/services" class="text-xs font-semibold text-[#368241] hover:text-[#2B6B34] transition-colors">
                     View All Services →
                   </a>
-                  <span class="text-[11px] text-[#6F8C7A] font-medium">Free Site Inspection</span>
+                  <span class="text-[11px] text-[#5A7B5E] font-medium">Free Site Inspection</span>
                 </div>
               </div>
             </div>
           ) : (
             <a
               href={link.href}
-              class={`px-3.5 py-2 rounded-[12px] text-sm font-medium transition-colors ${
+              class={`px-3.5 py-2 rounded-[12px] text-sm transition-colors ${
                 isActive(link.href)
-                  ? 'text-[#1F4D36] bg-[#E1EEE4] font-semibold'
-                  : 'text-[#3F5E4C] hover:text-[#1F4D36] hover:bg-[#E1EEE4]'
+                  ? 'text-[#1A3F20] bg-[#F7FCF4] shadow-sm font-semibold'
+                  : 'text-[#1A3F20] hover:text-[#1A3F20] hover:bg-[#EFF8EA]/85 font-medium'
               }`}
             >
               {link.name}
@@ -142,7 +145,7 @@ const isActive = (href: string) =>
       <div class="flex items-center gap-2 lg:hidden">
         <a
           href="tel:+918220408240"
-          class="p-2 rounded-[12px] border border-[#2F8F5B] bg-[#2F8F5B] text-[#F5FAF6]"
+          class="p-2.5 rounded-[12px] border border-[#368241] bg-gradient-to-br from-[#3E8E4A] to-[#2B6B34] text-[#F7FCF4] shadow-sm"
           aria-label="Call Hari Enterprises"
         >
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -153,7 +156,7 @@ const isActive = (href: string) =>
         <button
           id="mobile-menu-toggle"
           type="button"
-          class="p-2 rounded-[12px] text-[#1F4D36] bg-[#EEF5EF] hover:bg-[#E1EEE4] border border-[#C9DDCD] transition-colors cursor-pointer"
+          class="p-2.5 rounded-[12px] text-[#1A3F20] bg-[#F7FCF4] hover:bg-[#EFF8EA] border border-[#B5D6A8] shadow-sm transition-colors cursor-pointer"
           aria-label="Toggle Navigation Menu"
           aria-expanded="false"
           aria-controls="mobile-menu-drawer"
@@ -173,60 +176,58 @@ const isActive = (href: string) =>
   <!-- Mobile Drawer Menu -->
   <div
     id="mobile-menu-drawer"
-    class="hidden lg:hidden border-t border-[#C9DDCD] bg-[#EEF5EF] px-4 pt-3 pb-8 shadow-[0_6px_24px_rgba(47,143,91,0.10)] max-h-[85vh] overflow-y-auto"
+    class="hidden lg:hidden border-t border-[#C5DFB9] bg-[#EFF8EA] px-4 pt-3 pb-8 shadow-[0_6px_24px_rgba(54, 130, 65,0.10)] max-h-[85vh] overflow-y-auto"
   >
     <nav class="flex flex-col gap-1" aria-label="Mobile Navigation">
       <a
         href="/"
-        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/') ? 'bg-[#E1EEE4] text-[#1F4D36] font-semibold' : 'text-[#3F5E4C] hover:bg-[#E1EEE4]'}`}
+        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/') ? 'bg-[#E3F2DB] text-[#1A3F20] font-semibold' : 'text-[#35583A] hover:bg-[#E3F2DB]'}`}
       >
         Home
       </a>
       <a
         href="/about"
-        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/about') ? 'bg-[#E1EEE4] text-[#1F4D36] font-semibold' : 'text-[#3F5E4C] hover:bg-[#E1EEE4]'}`}
+        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/about') ? 'bg-[#E3F2DB] text-[#1A3F20] font-semibold' : 'text-[#35583A] hover:bg-[#E3F2DB]'}`}
       >
         About Us
       </a>
 
       <!-- Mobile Services List -->
       <div class="px-4 py-2">
-        <a href="/services" class="text-xs font-semibold text-[#2F8F5B] uppercase tracking-[0.12em] mb-2 block">
+        <a href="/services" class="text-xs font-semibold text-[#368241] uppercase tracking-[0.12em] mb-2 block">
           Safety Net Services
         </a>
-        <div class="grid grid-cols-1 gap-1 pl-3 border-l-2 border-[#7FC79A]">
-          <a href="/services/balcony-safety-nets" class="py-1.5 text-sm font-medium text-[#1F4D36]">Balcony Safety Nets</a>
-          <a href="/services/pigeon-nets-for-balcony" class="py-1.5 text-sm font-medium text-[#1F4D36]">Pigeon &amp; Anti-Bird Nets</a>
-          <a href="/services/invisible-grills" class="py-1.5 text-sm font-medium text-[#1F4D36]">Invisible Grills (Grade 316)</a>
-          <a href="/services/children-safety-nets" class="py-1.5 text-sm font-medium text-[#1F4D36]">Children &amp; Pet Safety Nets</a>
-          <a href="/services/cricket-practice-nets" class="py-1.5 text-sm font-medium text-[#1F4D36]">Box Cricket Practice Nets</a>
-          <a href="/services/duct-area-safety-nets" class="py-1.5 text-sm font-medium text-[#1F4D36]">Duct Area Safety Nets</a>
-          <a href="/services/cloth-drying-hangers" class="py-1.5 text-sm font-medium text-[#1F4D36]">Ceiling Cloth Drying Hangers</a>
-          <a href="/services/staircase-safety-nets" class="py-1.5 text-sm font-medium text-[#1F4D36]">Staircase Safety Nets</a>
+        <div class="grid grid-cols-1 gap-1 pl-3 border-l-2 border-[#86CC8E]">
+          <a href="/services/balcony-safety-nets" class="py-1.5 text-sm font-medium text-[#1A3F20]">Balcony Safety Nets</a>
+          <a href="/services/pigeon-nets-for-balcony" class="py-1.5 text-sm font-medium text-[#1A3F20]">Pigeon &amp; Anti-Bird Nets</a>
+          <a href="/services/invisible-grills" class="py-1.5 text-sm font-medium text-[#1A3F20]">Invisible Grills (Grade 316)</a>
+          <a href="/services/cricket-practice-nets" class="py-1.5 text-sm font-medium text-[#1A3F20]">Box Cricket Practice Nets</a>
+          <a href="/services/duct-area-safety-nets" class="py-1.5 text-sm font-medium text-[#1A3F20]">Duct Area Safety Nets</a>
+          <a href="/services/cloth-drying-hangers" class="py-1.5 text-sm font-medium text-[#1A3F20]">Ceiling Cloth Drying Hangers</a>
         </div>
       </div>
 
       <a
         href="/locations"
-        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/locations') ? 'bg-[#E1EEE4] text-[#1F4D36] font-semibold' : 'text-[#3F5E4C] hover:bg-[#E1EEE4]'}`}
+        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/locations') ? 'bg-[#E3F2DB] text-[#1A3F20] font-semibold' : 'text-[#35583A] hover:bg-[#E3F2DB]'}`}
       >
         Chennai Locations
       </a>
       <a
         href="/gallery"
-        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/gallery') ? 'bg-[#E1EEE4] text-[#1F4D36] font-semibold' : 'text-[#3F5E4C] hover:bg-[#E1EEE4]'}`}
+        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/gallery') ? 'bg-[#E3F2DB] text-[#1A3F20] font-semibold' : 'text-[#35583A] hover:bg-[#E3F2DB]'}`}
       >
         Installation Gallery
       </a>
       <a
         href="/contact"
-        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/contact') ? 'bg-[#E1EEE4] text-[#1F4D36] font-semibold' : 'text-[#3F5E4C] hover:bg-[#E1EEE4]'}`}
+        class={`px-4 py-2.5 rounded-[12px] text-base font-medium ${isActive('/contact') ? 'bg-[#E3F2DB] text-[#1A3F20] font-semibold' : 'text-[#35583A] hover:bg-[#E3F2DB]'}`}
       >
         Contact Us
       </a>
 
       <!-- Mobile Quick Actions -->
-      <div class="mt-4 pt-4 border-t border-[#C9DDCD] flex flex-col gap-2.5 pb-2">
+      <div class="mt-4 pt-4 border-t border-[#C5DFB9] flex flex-col gap-2.5 pb-2">
         <a
           href="tel:+918220408240"
           class="btn-primary-sage w-full py-3 font-semibold text-center text-sm flex items-center justify-center gap-2"
@@ -243,6 +244,8 @@ const isActive = (href: string) =>
     </nav>
   </div>
 </header>
+<!-- Flow spacer to prevent content from sitting underneath the fixed header -->
+<div class="h-[82px] sm:h-[88px]" aria-hidden="true"></div>
 
 <script>
   const toggleBtn = document.getElementById('mobile-menu-toggle');

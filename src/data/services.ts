@@ -33,7 +33,7 @@ export const servicesData: ServiceItem[] = [
     ],
     material: 'Garware Monofilament 0.8mm – 2.5mm HDPE',
     image: '/images/balcony-safety-nets.webp',
-    width: 768,
+    width: 576,
     height: 1024,
     specifications: [
       { label: 'Mesh Size', value: '25mm / 30mm square aperture' },
@@ -64,7 +64,7 @@ export const servicesData: ServiceItem[] = [
     ],
     material: 'UV-Treated Garware High-Density Nylon',
     image: '/images/pigeon-nets.webp',
-    width: 768,
+    width: 576,
     height: 1024,
     specifications: [
       { label: 'Mesh Aperture', value: '25mm (blocks pigeons and small birds)' },
@@ -95,7 +95,7 @@ export const servicesData: ServiceItem[] = [
     ],
     material: 'Grade 316 Marine Stainless Steel (2.5mm / 3.0mm)',
     image: '/images/invisible-grills.webp',
-    width: 768,
+    width: 576,
     height: 1024,
     specifications: [
       { label: 'Cable Diameter', value: '2.5mm / 3.0mm nylon-coated steel' },
@@ -109,35 +109,6 @@ export const servicesData: ServiceItem[] = [
       'Permits maximum natural light and coastal breeze',
       'Maintains exterior building elevation and modern architectural lines',
       'Precision spacing tailored for children and apartment pets'
-    ]
-  },
-  {
-    id: 'children-safety-nets',
-    slug: 'children-safety-nets',
-    title: 'Children & Pet Safety Nets',
-    shortDesc: 'Reinforced double-knotted polymer netting bridging wide balcony railing gaps to safeguard young children and pets.',
-    fullDesc: 'Contemporary apartment railings and sit-outs often leave wide vertical or horizontal gaps. Hari Enterprises installs reinforced child and pet safety nets engineered with tightly tensioned perimeter ropes to close off hazardous openings cleanly.',
-    features: [
-      'Heavy-load polymer mesh for reliable fall protection',
-      'Reinforced double-knotting resists twine shifting',
-      'Smooth polymer finish with zero sharp metal edges',
-      'Durable virgin polymer suited for cats and dogs',
-      'Neat border finishing tailored to balcony woodwork & railings'
-    ],
-    material: 'Multi-Strand Braided Virgin Polymer',
-    image: '/images/children-safety-nets.webp',
-    width: 768,
-    height: 1024,
-    specifications: [
-      { label: 'Construction', value: 'Multi-strand double-knotted virgin polymer' },
-      { label: 'Border Rope', value: 'Reinforced braided perimeter cord' },
-      { label: 'Finish', value: 'Non-toxic, smooth polymer strands' },
-      { label: 'Color Options', value: 'Translucent White / Soft Sand' }
-    ],
-    benefits: [
-      'Safer balcony play space for toddlers and young children',
-      'Helps prevent cats and small pets from slipping through railings',
-      'Discreet, tensioned finish without cluttering the balcony'
     ]
   },
   {
@@ -155,8 +126,8 @@ export const servicesData: ServiceItem[] = [
     ],
     material: 'High-Density Polyethylene Twisted Filament',
     image: '/images/cricket-practice-nets.webp',
-    width: 1024,
-    height: 935,
+    width: 576,
+    height: 1024,
     specifications: [
       { label: 'Twine Thickness', value: '2.0mm / 2.5mm / 3.0mm' },
       { label: 'Mesh Pattern', value: 'Square 40mm / 45mm' },
@@ -184,7 +155,7 @@ export const servicesData: ServiceItem[] = [
     ],
     material: 'Garware Heavy Industrial Polyamide / HDPE',
     image: '/images/duct-area-safety-nets.webp',
-    width: 675,
+    width: 576,
     height: 1024,
     specifications: [
       { label: 'Mounting Pattern', value: 'Horizontal & vertical void tensioning' },
@@ -213,7 +184,7 @@ export const servicesData: ServiceItem[] = [
     ],
     material: 'Grade 304 Stainless Steel & Braided Nylon Pulleys',
     image: '/images/cloth-drying-hangers.webp',
-    width: 576,
+    width: 768,
     height: 1024,
     specifications: [
       { label: 'Rod Material', value: 'Grade 304 Stainless Steel pipes' },
@@ -227,34 +198,6 @@ export const servicesData: ServiceItem[] = [
       'Elevates laundry toward warm ceiling airflow for faster drying',
       'Smooth, effortless pulley operation suitable for daily family use',
       'Clean, organized appearance inside modern residential balconies'
-    ]
-  },
-  {
-    id: 'staircase-safety-nets',
-    slug: 'staircase-safety-nets',
-    title: 'Staircase & Open Terrace Nets',
-    shortDesc: 'Architectural vertical safety netting for open spiral staircases, duplex interiors, schools, and rooftop terraces.',
-    fullDesc: 'Duplex residences, schools, and open-plan interiors with open staircases or rooftop terraces benefit from unobtrusive vertical barrier netting. Hari Enterprises custom-fits staircase nets neatly alongside timber, glass, or steel balustrades.',
-    features: [
-      'Protects children and elders around open stairwell drops',
-      'Clean border detailing tailored to interior finishes',
-      'Maintains natural interior light and open sightlines',
-      'Tightly tensioned vertical span to close open gaps',
-      'Careful installation protecting marble, tile, and wood surfaces'
-    ],
-    material: 'Soft-Touch Virgin Nylon Monofilament',
-    image: '/images/staircase-safety-nets.webp',
-    width: 935,
-    height: 1024,
-    specifications: [
-      { label: 'Finish', value: 'Sleek Transparent / Neutral White' },
-      { label: 'Hardware', value: 'Discreet concealed anchor clips' },
-      { label: 'Application', value: 'Duplex stairwells, atriums, open terraces' }
-    ],
-    benefits: [
-      'Added safety for children and elders navigating multi-level stairs',
-      'Preserves open-concept architectural sightlines and daylight',
-      'Clean, dust-controlled installation in finished interiors'
     ]
   }
 ];

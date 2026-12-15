@@ -1,37 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --color-sage-bg: #EEF5EF;
-  --color-sage-alt: #E1EEE4;
-  --color-sage-card: #F5FAF6;
-  --color-sage-border: #C9DDCD;
-  --color-sage-primary: #2F8F5B;
-  --color-sage-primary-hover: #237548;
-  --color-sage-heading: #1F4D36;
-  --color-sage-body: #3F5E4C;
-  --color-sage-muted: #6F8C7A;
-  --color-sage-accent: #7FC79A;
-  --color-sage-btn-text: #F5FAF6;
+  --color-sage-bg: #EFF8EA;
+  --color-sage-alt: #E3F2DB;
+  --color-sage-card: #F7FCF4;
+  --color-sage-border: #C5DFB9;
+  --color-sage-primary: #368241;
+  --color-sage-primary-hover: #2B6B34;
+  --color-sage-heading: #1A3F20;
+  --color-sage-body: #35583A;
+  --color-sage-muted: #5A7B5E;
+  --color-sage-accent: #86CC8E;
+  --color-sage-btn-text: #F7FCF4;
   --color-whatsapp: #25D366;
 }
 
 @layer base {
   :root {
-    /* Soft Sage Premium Color System */
-    --sage-bg: #EEF5EF;
-    --sage-alt: #E1EEE4;
-    --sage-card: #F5FAF6;
-    --sage-border: #C9DDCD;
-    --sage-primary: #2F8F5B;
-    --sage-primary-hover: #237548;
-    --sage-heading: #1F4D36;
-    --sage-body: #3F5E4C;
-    --sage-muted: #6F8C7A;
-    --sage-accent: #7FC79A;
-    --sage-btn-text: #F5FAF6;
+    /* Luminous Lighter & Brighter Mixing Pista Green Color System */
+    --sage-bg: #EFF8EA;
+    --sage-alt: #E3F2DB;
+    --sage-card: #F7FCF4;
+    --sage-border: #C5DFB9;
+    --sage-primary: #368241;
+    --sage-primary-hover: #2B6B34;
+    --sage-heading: #1A3F20;
+    --sage-body: #35583A;
+    --sage-muted: #5A7B5E;
+    --sage-accent: #86CC8E;
+    --sage-btn-text: #F7FCF4;
     --whatsapp-green: #25D366;
     --whatsapp-hover: #1EBE57;
-    --sage-shadow: 0 6px 24px rgba(47, 143, 91, 0.10);
+    --sage-shadow: 0 6px 24px rgba(54, 130, 65, 0.11);
     --radius-card: 14px;
     --radius-button: 12px;
   }
@@ -41,7 +41,7 @@
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     color: var(--sage-body);
     background-color: var(--sage-bg);
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
@@ -50,7 +50,7 @@
   body {
     background-color: var(--sage-bg);
     color: var(--sage-body);
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
     width: 100%;
     line-height: 1.6;
@@ -81,25 +81,25 @@
   }
 }
 
-/* Hero Soft Sage Gradient */
+/* Hero Luminous Mixing Pista Green Gradient */
 .hero-sage-gradient {
-  background: linear-gradient(180deg, #E1EEE4 0%, #EEF5EF 100%);
+  background: linear-gradient(155deg, #E3F2DB 0%, #EFF8EA 54%, #F7FCF4 100%);
 }
 
-/* Primary Brand Button (#2F8F5B -> hover #237548) */
+/* Primary Brand Button (Vibrant Leaf-Pista Mix) */
 .btn-primary-sage {
-  background-color: var(--sage-primary);
+  background: linear-gradient(135deg, #3E8E4A 0%, #31773B 100%);
   color: var(--sage-btn-text);
-  border: 1px solid var(--sage-primary);
+  border: 1px solid #368241;
   border-radius: var(--radius-button);
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary-sage:hover {
-  background-color: var(--sage-primary-hover);
+  background: linear-gradient(135deg, #327A3D 0%, #26612F 100%);
   border-color: var(--sage-primary-hover);
   transform: translateY(-1px);
-  box-shadow: var(--sage-shadow);
+  box-shadow: 0 6px 18px rgba(54, 130, 65, 0.22);
 }
 
 /* Secondary Outline Button */
@@ -134,9 +134,9 @@
   box-shadow: var(--sage-shadow);
 }
 
-/* Soft Sage Elevated Card */
+/* Luminous Mixing Pista Green Elevated Card */
 .sage-card {
-  background-color: var(--sage-card);
+  background: linear-gradient(180deg, #F8FDF5 0%, #EEF8E9 100%);
   border: 1px solid var(--sage-border);
   border-radius: var(--radius-card);
   box-shadow: var(--sage-shadow);
@@ -148,7 +148,7 @@
   transform: translateY(-2px);
 }
 
-/* Custom Scrollbar in Soft Sage */
+/* Custom Scrollbar in Pista Green */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -164,6 +164,45 @@
   background: var(--sage-primary);
 }
 
+/* Sticky Header Dynamic Depth */
+#site-header {
+  transition: box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+}
+
+#site-header.is-scrolled {
+  box-shadow: 0 10px 32px rgba(26, 63, 32, 0.16);
+  background: linear-gradient(90deg, rgba(231, 245, 223, 0.96) 0%, rgba(218, 238, 207, 0.96) 50%, rgba(231, 245, 223, 0.96) 100%);
+}
+
+/* Editorial Stacked-Depth Scroll Reveal & Parallax (GPU-Composited) */
+html.scroll-fx-ready [data-reveal] {
+  opacity: 0;
+  transform: perspective(1200px) translate3d(0, 40px, 0) rotateX(4deg) scale(0.95);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+  transform-origin: center top;
+}
+
+html.scroll-fx-ready [data-reveal].is-revealed {
+  opacity: var(--recede-opacity, 1);
+  transform: perspective(1200px)
+    translate3d(0, var(--recede-y, 0px), 0)
+    rotateX(var(--recede-rx, 0deg))
+    scale(var(--recede-scale, 1));
+}
+
+html.scroll-fx-ready [data-reveal].is-revealed.is-receding {
+  transition: opacity 0.14s linear, transform 0.14s linear;
+}
+
+.hero-parallax-media {
+  transform: translate3d(0, var(--hero-parallax-y, 0px), 0) scale(var(--hero-parallax-scale, 1));
+  will-change: transform;
+}
+
 /* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -176,5 +215,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  html.scroll-fx-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

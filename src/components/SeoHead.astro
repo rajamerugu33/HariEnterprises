@@ -6,15 +6,17 @@ export interface Props {
   image?: string;
   type?: string;
   schema?: Record<string, any>;
+  extraSchemas?: Record<string, any>[];
 }
 
 const {
   title = "Safety Nets & Invisible Grills in Chennai | Hari Enterprises",
   description = "Professional balcony safety nets, anti-bird pigeon nets, and Grade 316 stainless steel invisible grills in Chennai. Free doorstep site inspection and measurement.",
   canonical,
-  image = "/images/balcony-safety-nets.webp",
+  image = "/images/invisible-grills.webp",
   type = "website",
-  schema
+  schema,
+  extraSchemas = []
 } = Astro.props;
 
 const siteBase = Astro.site ? Astro.site.toString() : "https://harienterpriseschennai.com";
@@ -51,8 +53,10 @@ const defaultSchema = {
   ],
   "areaServed": [
     { "@type": "City", "name": "Chennai" },
+    { "@type": "Place", "name": "OMR Chennai" },
+    { "@type": "Place", "name": "Navalur" },
+    { "@type": "Place", "name": "Sholinganallur" },
     { "@type": "Place", "name": "Velachery" },
-    { "@type": "Place", "name": "OMR" },
     { "@type": "Place", "name": "Adyar" },
     { "@type": "Place", "name": "Madipakkam" },
     { "@type": "Place", "name": "Medavakkam" },
@@ -65,11 +69,9 @@ const defaultSchema = {
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Balcony Safety Nets" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pigeon & Anti-Bird Nets" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Invisible Grills (Grade 316)" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Children & Pet Safety Nets" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Box Cricket Practice & Sports Nets" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Duct Area & Building Safety Nets" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ceiling Cloth Drying Hangers" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Staircase & Open Terrace Nets" } }
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ceiling Cloth Drying Hangers" } }
     ]
   }
 };
@@ -101,8 +103,9 @@ const defaultSchema = {
 <!-- Geo Meta Tags for Chennai Service Area -->
 <meta name="geo.region" content="IN-TN" />
 <meta name="geo.placename" content="Chennai" />
-<meta name="geo.position" content="12.9815;80.2180" />
-<meta name="ICBM" content="12.9815, 80.2180" />
 
 <!-- Structured Data / JSON-LD -->
 <script type="application/ld+json" set:html={JSON.stringify(schema || defaultSchema)} />
+{extraSchemas.map((extra) => (
+  <script type="application/ld+json" set:html={JSON.stringify(extra)} />
+))}

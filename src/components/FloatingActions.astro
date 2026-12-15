@@ -4,30 +4,17 @@
 <!-- Soft Sage Floating Contact Actions -->
 <div class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 select-none" id="floating-actions-container">
 
-  <!-- Scroll To Top -->
-  <button
-    id="scroll-to-top"
-    type="button"
-    class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#F5FAF6] text-[#1F4D36] hover:bg-[#2F8F5B] hover:text-[#F5FAF6] flex items-center justify-center shadow-[0_6px_24px_rgba(47,143,91,0.10)] border border-[#C9DDCD] transition-all opacity-0 pointer-events-none cursor-pointer"
-    aria-label="Scroll to top"
-    title="Back to top"
-  >
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-    </svg>
-  </button>
-
-  <!-- Direct Phone Call (#2F8F5B -> hover #237548) -->
+  <!-- Direct Phone Call (#368241 -> hover #2B6B34) -->
   <div class="relative group flex items-center">
     <div class="hidden sm:block absolute right-14 pr-2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-      <div class="bg-[#F5FAF6] text-[#1F4D36] text-xs font-medium py-1.5 px-3 rounded-[12px] shadow-[0_6px_24px_rgba(47,143,91,0.10)] whitespace-nowrap border border-[#C9DDCD]">
+      <div class="bg-[#F7FCF4] text-[#1A3F20] text-xs font-medium py-1.5 px-3 rounded-[12px] shadow-[0_6px_24px_rgba(54, 130, 65,0.10)] whitespace-nowrap border border-[#C5DFB9]">
         Call +91 82204 08240
       </div>
     </div>
 
     <a
       href="tel:+918220408240"
-      class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#2F8F5B] hover:bg-[#237548] text-[#F5FAF6] flex items-center justify-center shadow-[0_6px_24px_rgba(47,143,91,0.10)] border border-[#7FC79A] transition-transform duration-200 hover:scale-105"
+      class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#368241] hover:bg-[#2B6B34] text-[#F7FCF4] flex items-center justify-center shadow-[0_6px_24px_rgba(54, 130, 65,0.10)] border border-[#86CC8E] transition-transform duration-200 hover:scale-105"
       aria-label="Call Hari Enterprises at +91 82204 08240"
       title="Call +91 82204 08240"
     >
@@ -40,7 +27,7 @@
   <!-- Official WhatsApp Enquiry (#25D366 preserved) -->
   <div class="relative group flex items-center">
     <div class="hidden sm:block absolute right-14 pr-2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-      <div class="bg-[#F5FAF6] text-[#1F4D36] text-xs font-medium py-1.5 px-3 rounded-[12px] shadow-[0_6px_24px_rgba(47,143,91,0.10)] whitespace-nowrap border border-[#C9DDCD]">
+      <div class="bg-[#F7FCF4] text-[#1A3F20] text-xs font-medium py-1.5 px-3 rounded-[12px] shadow-[0_6px_24px_rgba(54, 130, 65,0.10)] whitespace-nowrap border border-[#C5DFB9]">
         Chat on WhatsApp
       </div>
     </div>
@@ -49,7 +36,7 @@
       href="https://api.whatsapp.com/send?phone=918220408240&text=Hello%20Hari%20Enterprises,%20I%20need%20a%20free%20inspection%20for%20Safety%20Nets%20in%20Chennai"
       target="_blank"
       rel="noopener noreferrer"
-      class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-[#F5FAF6] flex items-center justify-center shadow-[0_6px_24px_rgba(47,143,91,0.10)] transition-transform duration-200 hover:scale-105"
+      class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-[#F7FCF4] flex items-center justify-center shadow-[0_6px_24px_rgba(54, 130, 65,0.10)] transition-transform duration-200 hover:scale-105"
       aria-label="Chat with Hari Enterprises on WhatsApp"
       title="Chat on WhatsApp"
     >
@@ -60,22 +47,3 @@
   </div>
 
 </div>
-
-<script>
-  const scrollBtn = document.getElementById('scroll-to-top');
-
-  window.addEventListener('scroll', () => {
-    if (!scrollBtn) return;
-    if (window.scrollY > 350) {
-      scrollBtn.classList.remove('opacity-0', 'pointer-events-none');
-      scrollBtn.classList.add('opacity-100', 'pointer-events-auto');
-    } else {
-      scrollBtn.classList.add('opacity-0', 'pointer-events-none');
-      scrollBtn.classList.remove('opacity-100', 'pointer-events-auto');
-    }
-  }, { passive: true });
-
-  scrollBtn?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-</script>
